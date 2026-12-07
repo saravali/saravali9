@@ -226,6 +226,28 @@ SidebarPanel *SidebarPanelFactory::createSidebarPanel( wxWindow *parent, Context
 
 		case UranianContext::DirectionChart:
 		case UranianContext::SolarChart:
+			addItemGroup( panel, tr( "Chart" ),
+			{
+				SidebarItem::ChartDivision,
+				SidebarItem::HouseType,
+				SidebarItem::ChartFormulas,
+				SidebarItem::Antiscia,
+			} );
+			addSeparator( panel );
+			addItemGroup( panel, tr( "Events" ),
+			{
+				SidebarItem::MatchDivision,
+				SidebarItem::Orbis,
+				SidebarItem::MatchFormulas,
+				SidebarItem::MatchCountControl,
+			});
+			addSeparator( panel );
+			addItemGroup( panel, tr( "Display filter" ),
+			{
+				SidebarItem::FilterPanel
+			});
+		break;
+
 		case UranianContext::PartnerChart:
 			addItemGroup( panel, tr( "Chart" ),
 			{

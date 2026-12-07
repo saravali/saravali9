@@ -53,7 +53,7 @@
 **
 ******************************************************/
 ChartOptionsUranian::ChartOptionsUranian( wxWindow *parent, ContextProps_ptr props, ChartConfig *cfg )
-	: ChartOptionsPanel( parent, props, cfg )
+	: ChartOptionsPanel( parent, props, ChartConfigId::Uranian, cfg )
 {
 	assert( cfg );
 

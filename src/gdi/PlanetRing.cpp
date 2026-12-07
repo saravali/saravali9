@@ -115,8 +115,10 @@ void PlanetRingItem::writeText()
 #endif
 	HybridChart *chart = ring->getChart();
 	const Viewpoint &viewpoint = chart->getViewpoint();
-	ChartConfig *chartCfg = chart->getChartConfig( chart->getWidgetCategory());
 	const auto & calcCfg = astroconfig->getViewpointConfig( viewpoint ).calculation;
+
+	ChartConfig *chartCfg = ring->getChartConfig();
+	assert( chartCfg );
 
 	PlanetConfig cfg( astroconfig->getViewpointConfig( viewpoint ).planets );
 	cfg.textFormat = chartCfg->textFormat;
@@ -177,7 +179,6 @@ void PlanetRingItem::format( Painter *painter )
 #endif
 
 	HybridChart *chart = ring->getChart();
-	//ChartConfig *cfg = chart->getChartConfig( chart->getWidgetCategory());
 	DocHelper util( painter );
 
 	CgLabelledAnnulus *geom = ring->getGeom();
@@ -192,7 +193,10 @@ void PlanetRingItem::format( Painter *painter )
 		<< " active count " << chart->getActiveTerms().size();
 #endif
 
-	chart->setGraphicFont( painter, baseFontSize );
+	ChartConfig *cfg = ring->getChartConfig();
+	assert( cfg );
+	double fontsize = baseFontSize * cfg->relativeFontSize / 100.0;
+	chart->setGraphicFont( painter, fontsize );
 	util.formatAndFitTextItem( *this );
 
 	if( width <= 0 || height <= 0 ) return;
@@ -220,7 +224,8 @@ void PlanetRingItem::paint( Painter *painter )
 	//format( painter );
 
 	HybridChart *chart = ring->getChart();
-	ChartConfig *cfg = chart->getChartConfig( chart->getWidgetCategory());
+	ChartConfig *cfg = ring->getChartConfig();
+	assert( cfg );
 	DocHelper util( painter );
 
 // paint a rectangle around the item (dev only)
@@ -233,7 +238,8 @@ void PlanetRingItem::paint( Painter *painter )
 	painter->drawLine( rect.x, rect.y + rect.height, rect.x + rect.width, rect.y );
 
 #endif
-	double fontsize = baseFontSize;
+	//double fontsize = baseFontSize;
+	double fontsize = baseFontSize * cfg->relativeFontSize / 100.0;
 
 	// font size for zoomed items
 	if ( cfg->zoomOnMouseOver 
@@ -250,7 +256,7 @@ void PlanetRingItem::paint( Painter *painter )
 	chart->setGraphicFont( painter, fontsize );
 
 	//chart->setGraphicFont( painter, baseFontSize );
-	if ( chart->getChartConfig( chart->getWidgetCategory() )->showPlanetColors && term.isSingleTerm() )
+	if ( cfg->showPlanetColors && term.isSingleTerm() )
 		{ painter->setTextColor( gdiconfig->chartColors.getPlanetColor( term.getFirstPlanet() )); }
 	else
 	{ painter->setTextColor( ring->getTextColor()); }
@@ -322,7 +328,7 @@ void PlanetRing::onCoordinatesChanged()
 
 		for( auto &term : createTerms( role ))
 		{
-			const double longitude = chart->getEffectiveLongitude( term.evaluate( h, viewpoint ) - shiftValues[ i ] );
+			const double longitude = getEffectiveLongitude( term.evaluate( h, viewpoint ) - shiftValues[ i ] );
 			const MComplex p = diskPointToXy( longitude, getLabelRadiusForRoleIndex( i ), shape );
 #ifdef DEBUG_PLANETRING
 	debuglog << "PlanetRing::onCoordinatesChanged role " << role << " longitude " << longitude
@@ -341,9 +347,9 @@ void PlanetRing::onCoordinatesChanged()
 
 */
 
-struct RingCorrectionRuler
+struct RingCorrectionRuler1
 {
-	RingCorrectionRuler()
+	RingCorrectionRuler1()
 	{
 		ruler.fill( 0 );
 	}
@@ -370,6 +376,79 @@ struct RingCorrectionRuler
 
 };
 
+/*
+	ideen:
+	- eigene liste aufbauen (sortierbar) mit den selben Items
+	- vielleicht besser vector, dann stimmt die Reihenfolge
+	- items nach longitude sortieren
+	- der Reihe nach Nachbarn suchen und verschieben
+	- wenn nachbar gefunden: beide verschieben
+*/
+struct RingCorrectionRuler
+{
+	RingCorrectionRuler( const std::list<PlanetRingItem*> origitems )
+	{
+		//assert( origitems.size() > 1 );
+		std::list<PlanetRingItem*> tmpitems;
+
+		for( auto item : origitems )
+		{
+			item->correctedLongitude = item->longitude;
+			tmpitems.push_back( item );
+		}
+		tmpitems.sort( [] ( const PlanetRingItem *i1, const PlanetRingItem *i2 ) { return( i1->longitude < i2->longitude ); });
+		for( const auto a : tmpitems )
+		{
+			items.push_back( a );
+		}
+	}
+
+	void doCorrection()
+	{
+#ifdef DEBUG_PLANETRING
+		debuglog << "RingCorrectionRuler::doCorrection Start " << items.size() << " items";
+#endif
+		if ( items.size() < 2 ) return;
+		for( uint i = 0; i < items.size(); i++ )
+		{
+			const uint j = getNextIndex( i );
+			const double distance = planetDistance( items[i]->correctedLongitude, items[j]->correctedLongitude );
+			if ( distance < tolerance )
+			{
+#ifdef DEBUG_PLANETRING
+				debuglog << "RingCorrectionRuler::doCorrection i " << i << " l " << items[i]->correctedLongitude
+					<< " j " << i << " l " << items[j]->correctedLongitude << " distance " << distance;
+#endif
+				const double shiftValue = distance;
+				shiftItem( i, -shiftValue );
+				shiftItem( j, shiftValue );
+			}
+		}
+	}
+
+	uint getNextIndex( const uint &i )
+	{
+		if ( i < items.size() - 1 ) return i + 1;
+		else return 0;
+	}
+
+	uint getPreviousIndex( const uint &i )
+	{
+		if ( i > 1 ) return i - 1;
+		else return items.size() - 1;
+	}
+
+	// shift item and neighbors by a certain value
+	void shiftItem( const uint &i, const double &d )
+	{
+		items[i]->correctedLongitude = red_deg( items[i]->correctedLongitude + d );
+	}
+
+	constexpr static double tolerance = 2;
+
+	std::vector<PlanetRingItem*> items;
+};
+
 /*****************************************************
 **
 **   PlanetRing   ---   adjustLongitudes
@@ -389,6 +468,8 @@ void PlanetRing::adjustLongitudes( const uint &id )
 #endif
 
 	// TODO correctedLongitude nach Füllstand berechnen
+	RingCorrectionRuler ruler( roleItems );
+	ruler.doCorrection();
 
 	for( auto &item : roleItems )
 	{
@@ -422,20 +503,22 @@ void PlanetRing::paint( Painter *painter, const MRect& /*refreshRect*/ )
 	double p1radius = 0;
 	double p2radius = 0;
 
+	// step 1: print circles for each role > 0
 	for( uint i = 0; i < chartRoles.size(); i++ )
 	{
-		const HoroscopeRole role = chartRoles[i];
-		const double radius = getLabelRadiusForRoleIndex( i );
-
-		// paint disk as level delimiter
-		// TODO remove last disk
-		//if ( ( i > 0 || ! reverseFirstRole ) && i < chartRoles.size() - 1 )
 		if ( i > 0 || ! reverseFirstRole )
 		{
 			painter->setPen( dotPen );
 			paintDisk( painter, getOuterRadiusForRoleIndex( i ));
 			painter->setPen( defaultPen );
 		}
+	}
+
+	// step 2: print connector lines from circle to planet, including buckle if correctedLongitude is relevant
+	for( uint i = 0; i < chartRoles.size(); i++ )
+	{
+		const HoroscopeRole role = chartRoles[i];
+		const double radius = getLabelRadiusForRoleIndex( i );
 
 		for( PlanetRingItem *item : items[ role ] )
 		{
@@ -443,7 +526,7 @@ void PlanetRing::paint( Painter *painter, const MRect& /*refreshRect*/ )
 			p2radius = geom->radius + geom->markerLength;
 			if ( i > 1 )
 			{
-				// buckle in marker begins on outer circle of last role
+				// buckle of connector begins on outer circle of last role
 				p2radius = getOuterRadiusForRoleIndex( i - 1 );
 			}
 			// planets inside for first role (radix)
@@ -457,7 +540,7 @@ void PlanetRing::paint( Painter *painter, const MRect& /*refreshRect*/ )
 			const MComplex p1 = diskPointToXy( item->longitude, p2radius, shape );
 			const MComplex p2 = diskPointToXy( item->correctedLongitude, radius, shape );
 #ifdef DEBUG_PLANETRING
-	debuglog << "PlanetRing::paint role " << role << " p1radius " << p1radius << " p2radius " << p2radius;
+	debuglog << "PlanetRing::paint (1) role " << role << " p1radius " << p1radius << " p2radius " << p2radius;
 #endif
 			painter->drawLine( p0, p1 );
 			painter->drawLine( p1, p2 );
@@ -466,9 +549,47 @@ void PlanetRing::paint( Painter *painter, const MRect& /*refreshRect*/ )
 			{
 				item->format( painter );
 			}
+		}
+	}
+	formatRequired = false;
+
+	// step 3: paint dummies circles to avoid conflict of marker lines and planets
+	painter->setTransparentPen();
+
+	//const MBrush brush ( *wxYELLOW );
+	MBrush brush = chart->getSkinnedBrush();
+	if ( brush.style == wxBRUSHSTYLE_TRANSPARENT )
+	{
+		brush = MBrush( gdiconfig->colors.bgColor );
+	}
+	painter->setBrush( brush );
 #ifdef DEBUG_PLANETRING
-			debuglog << "PlanetRing::paint item " << item->term << " longitude " << item->correctedLongitude
-				<< " point " << item->point << " rect " << item->rect << " tf " << item->tf;
+			debuglog << "PlanetRing::paint (3) brush " << brush;
+#endif
+	for( uint i = 0; i < chartRoles.size(); i++ )
+	{
+		// paint only done if the planet is outside the chart, otherwise it can damage the background of signs etc.
+		if ( i == 0 && reverseFirstRole ) continue;
+
+		const HoroscopeRole role = chartRoles[i];
+		for( PlanetRingItem *item : items[ role ] )
+		{
+			painter->drawEllipse( item->point.real() - .5 * item->width, item->point.imag() - .5 * item->height, item->width, item->height );
+		}
+	}
+	painter->setPen( getPen() );
+	painter->setBrush( getBrush() );
+
+	// step 4: paint planets
+	for( uint i = 0; i < chartRoles.size(); i++ )
+	{
+		const HoroscopeRole role = chartRoles[i];
+		for( PlanetRingItem *item : items[ role ] )
+		{
+#ifdef DEBUG_PLANETRING
+			debuglog << "PlanetRing::paint (4) term " << item->term << " longitude " << item->correctedLongitude
+				<< " point " << item->point << " rect " << item->rect << " width " << item->width << " height " << item->height
+				<< " tf " << item->tf;
 #endif
 
 			//painter->drawEllipse(  item->point.real(), item->point.imag(), 10, 10 );
@@ -483,7 +604,6 @@ void PlanetRing::paint( Painter *painter, const MRect& /*refreshRect*/ )
 			item->paint( painter );
 		}
 	}
-	formatRequired = false;
 	chart->setGraphicFont( painter );
 }
 
@@ -492,7 +612,7 @@ void PlanetRing::paint( Painter *painter, const MRect& /*refreshRect*/ )
 **   PlanetRing   ---   getLabelRadiusForRoleIndex
 **
 ******************************************************/
-double PlanetRing::getLabelRadiusForRoleIndex( const uint &id )
+double PlanetRing::getLabelRadiusForRoleIndex( const uint &id ) const
 {
 	assert( id < chartRoles.size());
 
@@ -531,7 +651,7 @@ double PlanetRing::getLabelRadiusForRoleIndex( const uint &id )
 **   PlanetRing   ---   getOuterRadiusForRoleIndex
 **
 ******************************************************/
-double PlanetRing::getOuterRadiusForRoleIndex( const uint &id )
+double PlanetRing::getOuterRadiusForRoleIndex( const uint &id ) const
 {
 	if ( id >= chartRoles.size()) return 0;
 
@@ -566,7 +686,7 @@ double PlanetRing::getOuterRadiusForRoleIndex( const uint &id )
 **   PlanetRing   ---   getOuterRadius
 **
 ******************************************************/
-double PlanetRing::getOuterRadius()
+double PlanetRing::getOuterRadius() const
 {
 	CgPlanetRing *geom = getGeom();
 	assert( geom );

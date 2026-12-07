@@ -214,6 +214,34 @@ std::vector<WidgetCategory> MultipleViewConfig::extractItems( const DataContext 
 
 /*****************************************************
 **
+**   Gdiconfig   ---   Constructor
+**
+******************************************************/
+Gdiconfig::Gdiconfig()
+{
+	for( const auto a : Enum<ChartConfigId>())
+	{
+		chartConfigs[ a ] = ChartConfig( a );
+	}
+}
+
+/*****************************************************
+**
+**   Gdiconfig   ---   getChartConfig
+**
+******************************************************/
+ChartConfig *Gdiconfig::getChartConfig( const ChartConfigId &id )
+{
+	auto a = chartConfigs.find( id );
+	if ( a != chartConfigs.end())
+	{
+		return &a->second;
+	}
+	return nullptr;
+}
+
+/*****************************************************
+**
 **   Gdiconfig   ---   getActiveNotebookTab
 **
 ******************************************************/
@@ -235,20 +263,6 @@ int Gdiconfig::getActiveNotebookTab( const wxString &key )
 void Gdiconfig::setActiveNotebookTab( const wxString &key, const int &value )
 {
 	prefs.activeNotebookTab[ key ] = value;
-}
-
-/*****************************************************
-**
-**   Gdiconfig   ---   Constructor
-**
-******************************************************/
-Gdiconfig::Gdiconfig()
-{
-	chartWestern = ChartConfig( WidgetCategory::WesternChart );
-	chartUranian = ChartConfig( WidgetCategory::UranianChart );
-	chartVarga = ChartConfig( WidgetCategory::VargaChart );
-	chartSbc = ChartConfig( WidgetCategory::SarvatobhadraChart );
-	chartUniversal = ChartConfig( WidgetCategory::UniversalChart );
 }
 
 /*****************************************************

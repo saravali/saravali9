@@ -44,9 +44,13 @@
 struct ChartConfig : public Jsonable
 {
 	// impl in ChartGeometry.cpp 
-	ChartConfig( const WidgetCategory = WidgetCategory::None );
+	ChartConfig( const ChartConfigId = ChartConfigId::None );
 
 	// json:start
+	wxString geomName;
+
+	uint skin = UINT_FOR_LAZY_WAITING;
+
 	TextFormat textFormat = TextFormat::Long;
 	RetroDisplayStyle retroStyle = RetroDisplayStyle::Symbol;
 	int relativeFontSize = 100;

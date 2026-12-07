@@ -53,6 +53,75 @@ WidgetSkin::WidgetSkin()
 	//brush = MBrush( gdiconfig->colors.bgColor, wxBRUSHSTYLE_SOLID );
 }
 
+/*****************************************************
+**
+**   CategoryHelper   ---   getChartConfigId
+**
+******************************************************/
+ChartConfigId CategoryHelper::getChartConfigId( const WidgetCategory &cat )
+{
+	switch( cat )
+  {
+		case WidgetCategory::WesternChart:
+		case WidgetCategory::WesternChartWidget:
+			return ChartConfigId::Western;
+    break;
+
+		case WidgetCategory::UranianChart:
+		case WidgetCategory::UranianChartWidget:
+    	return ChartConfigId::Uranian;
+    break;
+
+		case WidgetCategory::VargaChart:
+		case WidgetCategory::RasiNavamsaGrid:
+		case WidgetCategory::Varga1Grid:
+		case WidgetCategory::Varga2Grid:
+		case WidgetCategory::Varga3Grid:
+		case WidgetCategory::VargaChartWidget:
+    	return ChartConfigId::Varga;
+    break;
+
+		case WidgetCategory::SarvatobhadraChart:
+		case WidgetCategory::SbcWidget:
+    	return ChartConfigId::Sbc;
+    break;
+
+    default:
+    break;
+  }
+	return ChartConfigId::None;
+}
+	
+
+
+/*****************************************************
+**
+**   CategoryHelper   ---   getWidgetCategory
+**
+******************************************************/
+WidgetCategory CategoryHelper::getWidgetCategory( const ChartConfigId &id )
+{
+	switch( id )
+  {
+    case ChartConfigId::Western:
+      return WidgetCategory::WesternChart;
+    break;
+    case ChartConfigId::Uranian:
+      return WidgetCategory::UranianChart;
+    break;
+    case ChartConfigId::Varga:
+      return WidgetCategory::VargaChart;
+    break;
+    case ChartConfigId::Sbc:
+      return WidgetCategory::SarvatobhadraChart;
+    break;
+    default:
+    break;
+  }
+	return WidgetCategory::None;
+}
+
+#if 0
 WidgetCategory CategoryHelper::getGeomCategory( const WidgetCategory &cat )
 {
 	return getSuperiorCategory( cat );
@@ -84,4 +153,5 @@ WidgetCategory CategoryHelper::getSuperiorCategory( const WidgetCategory &cat )
 	}
 	return cat;
 }
+#endif
 

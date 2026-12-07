@@ -220,7 +220,7 @@ double Horoscope::getLongitude( const PlanetId &p, const Viewpoint &viewpoint )
 		break;
 
 		default:
-			errorlog << "invalid factor id " << p << " int value was " << (int)p;
+			errorlog << "invalid planet id " << p << " int value was " << (int)p;
 			return 0.0;
 		break;
 	}

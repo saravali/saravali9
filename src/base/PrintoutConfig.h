@@ -149,8 +149,9 @@ struct PrintoutConfig : public Jsonable
 
 	// json:start
 	int sheetId = 0;
-	std::map<WidgetCategory,uint> skins;
-  std::map<WidgetCategory,uint> geoms;
+
+	std::map<ChartConfigId,uint> skins;
+  std::map<ChartConfigId,uint> geoms;
 
 	int tableStyleId = 0;
 

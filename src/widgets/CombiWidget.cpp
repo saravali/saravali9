@@ -133,7 +133,7 @@ void CombiWidget::OnDataChanged()
 	}
 
 	wrapper->OnDataChanged();
-	wrapper->Refresh();
+	//wrapper->Refresh();
 
 	MDocument_ptr doc = twidget->getDoc();
 	assert( doc );
@@ -174,21 +174,21 @@ void CombiWidget::OnDataChanged()
 ******************************************************/
 void CombiWidget::recreateChart()
 {
-	WidgetCategory ccat = WidgetCategory::None;
+	ChartConfigId configId = ChartConfigId::None;
 	switch( getViewpoint())
 	{
 		case Viewpoint::Vedic:
-			ccat = WidgetCategory::VargaChart;
+			configId = ChartConfigId::Varga;
 		break;
 
 		case Viewpoint::Western:
 		case Viewpoint::Astronomical:
 		case Viewpoint::Uranian:
 		default:
-			ccat = WidgetCategory::WesternChart;
+			configId = ChartConfigId::Western;
 		break;
 	}
-	HybridChart *chart = new HybridChart( props, ccat, category );
+	HybridChart *chart = new HybridChart( props, configId, Varga::Rasi );
 	wrapper->setWidget( chart );
 }
 

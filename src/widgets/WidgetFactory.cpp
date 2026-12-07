@@ -55,24 +55,24 @@ BasicWidget *WidgetFactory::createWidget( wxWindow* parent, const WidgetCategory
 	{
 		using enum WidgetCategory;
 
-		case UniversalChart:
 		case WesternChart:
-		case VargaChart:
-		case SarvatobhadraChart:
-			widget = createSingleChart( parent, category, varga );
+		case WesternChartWidget:
+			widget = createSingleChart( parent, ChartConfigId::Western, Varga::Rasi );
 		break;
 
-		case UniversalChartWidget:
-			widget = createSingleChart( parent, WidgetCategory::UniversalChart, Varga::Rasi );
+		case UranianChart:
+		case UranianChartWidget:
+			widget = createUranianChartWidget( parent );
 		break;
-		case WesternChartWidget:
-			widget = createSingleChart( parent, WidgetCategory::WesternChart, Varga::Rasi );
-		break;
+
+		case VargaChart:
 		case VargaChartWidget:
-			widget = createSingleChart( parent, WidgetCategory::VargaChart, varga );
+			widget = createSingleChart( parent, ChartConfigId::Varga, varga );
 		break;
+
+		case SarvatobhadraChart:
 		case SbcWidget:
-			widget = createSingleChart( parent, WidgetCategory::SarvatobhadraChart, Varga::Rasi );
+			widget = createSingleChart( parent, ChartConfigId::Sbc, Varga::Rasi );
 		break;
 
 		case TextBaseData:
@@ -125,8 +125,6 @@ BasicWidget *WidgetFactory::createWidget( wxWindow* parent, const WidgetCategory
 		case DasaChartWidget:
 			widget = createDasaChartWidget( parent );
 		break;
-		case UranianChartWidget:
-			widget = createUranianChartWidget( parent );
 		break;
 		case MatchesWidget:
 			widget = createMatchesWidget( parent );

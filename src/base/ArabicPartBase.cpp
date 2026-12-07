@@ -32,7 +32,9 @@
 ************************************************************************/
 
 #include "ArabicPartBase.h"
+#include "enumserializer.h"
 #include "Lang.h"
+#include "logger.h"
 
 /*****************************************************
 **
@@ -44,6 +46,7 @@ wxString ArabicPartsConfig::getPlanetName( const PlanetId &p, const TextFormat &
 	assert( p >= PlanetId::FirstArabic && p <= PlanetId::LastArabic );
 
 	const int index = (int)p - (int)PlanetId::FirstArabic;
+	debuglog << "ArabicPartsConfig::getPlanetName " << p << " index " << index;
   switch ( format )
   {
   case TextFormat::Short:

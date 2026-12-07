@@ -33,6 +33,7 @@
 
 #include "ChartConflet.h"
 
+#include "CategoryHelper.h"
 #include "ChartGeometry.h"
 #include "ChartOptionsSbc.h"
 #include "ChartOptionsUranian.h"
@@ -44,6 +45,7 @@
 #include "ContextProperties.h"
 #include "enumserializer.h"
 #include "gdiconfig.h"
+#include "HybridChart.h"
 #include "logger.h"
 
 #include <wx/checkbox.h>
@@ -68,48 +70,53 @@ enum { CD_CHOICE_GEOMETRY = wxID_HIGHEST + 1,
 	CD_ZOOMFACTOR
 };
 
+#define DEBUG_CHARTCONFLET
+
+/*****************************************************
+**
+**   ChartOptionsPanel   ---   setChartConfig
+**
+******************************************************/
+void ChartOptionsPanel::setChartConfig( ChartConfig *config )
+{
+	cfg = config;
+	assert( chart );
+	chart->setChartConfig( chartConfigId, config );
+}
 
 /*****************************************************
 **
 **   ChartConflet   ---   Constructor
 **
 ******************************************************/
-ChartConflet::ChartConflet( wxWindow *parent, const ConfletId &id )
+ChartConflet::ChartConflet( wxWindow *parent, const ConfletId &id, const ChartConfigId &chartConfigId )
 	: Conflet( parent ),
-	confletId( id )
+	confletId( id ),
+	chartConfigId( chartConfigId ),
+	category( CategoryHelper::getWidgetCategory( chartConfigId ))
 {
 	props = ContextProps_ptr( new ContextProperties );
 	preview = nullptr;
+
+	config2model();
+
 	switch( confletId )
 	{
 		case ConfletId::Sbc:
-			category = WidgetCategory::SarvatobhadraChart;
-			config2model();
 			props->setPreferredViewpoint( Viewpoint::Vedic );
 			optionsPanel = new ChartOptionsSbc( this, props, cfg );
 		break;
 		case ConfletId::VargaChart:
-			category = WidgetCategory::VargaChart;
-			config2model();
 			props->setPreferredViewpoint( Viewpoint::Vedic );
 			optionsPanel = new ChartOptionsVarga( this, props, cfg );
 		break;
 		case ConfletId::UranianChart:
-			category = WidgetCategory::UranianChart;
-			config2model();
 			props->setPreferredViewpoint( Viewpoint::Uranian );
 			optionsPanel = new ChartOptionsUranian( this, props, cfg );
 		break;
 		case ConfletId::WesternChart:
-			category = WidgetCategory::WesternChart;
-			config2model();
 			props->setPreferredViewpoint( Viewpoint::Western );
 			optionsPanel = new ChartOptionsWestern( this, props, cfg );
-		break;
-		case ConfletId::UniversalChart:
-			category = WidgetCategory::UniversalChart;
-			config2model();
-			// there is no options panel
 		break;
 		default:
 			assert( false );
@@ -178,7 +185,7 @@ ChartConflet::ChartConflet( wxWindow *parent, const ConfletId &id )
 	sizer_zoom->Add(label_percent, 0, wxALIGN_CENTER_VERTICAL|wxALL, 3);
 	wxBoxSizer* sizer_right = new wxBoxSizer(wxVERTICAL);
 	sizer_main->Add(sizer_right, 1, wxEXPAND, 0);
-	preview = new ChartPreviewPanel(this, props, cfg, category);
+	preview = new ChartPreviewPanel(this, props, cfg, chartConfigId);
 	sizer_right->Add(preview, 1, wxEXPAND, 0);
 	
 	grid_general->AddGrowableCol(1);
@@ -192,12 +199,15 @@ ChartConflet::ChartConflet( wxWindow *parent, const ConfletId &id )
 	}
 
 	// create data model and setup geom choice
-	geomModel = ChartGeometryLoader::get()->getAllIdsAndNames( category );
+	geomModel = ChartGeometryLoader::get()->getAllIdsAndNames( chartConfigId );
 
+		debuglog << "ChartConflet geom id OTTO " <<cfg->geomName;
 	choice_geometry->Clear();
 	for( const auto &a : geomModel )
 	{
+#ifdef DEBUG_CHARTCONFLET
 		debuglog << "ChartConflet geom id " << a.first << " name " << a.second;
+#endif
 		choice_geometry->Append( a.second );
 	}
 
@@ -206,7 +216,7 @@ ChartConflet::ChartConflet( wxWindow *parent, const ConfletId &id )
 	{
 		choice_skin->Append( name );
 	}
-	setupGeomsAndSkins();
+	selectGeomsAndSkins();
 
 	// validators
 	choice_planetstyle->SetValidator( wxGenericValidator( (int*)&cfg->textFormat ));
@@ -236,24 +246,26 @@ ChartConflet::~ChartConflet()
 
 /*****************************************************
 **
-**   ChartConflet   ---   setupGeomsAndSkins
+**   ChartConflet   ---   selectGeomsAndSkins
 **
 ******************************************************/
-void ChartConflet::setupGeomsAndSkins()
+void ChartConflet::selectGeomsAndSkins()
 {
-	debuglog << "ChartConflet::setupGeomsAndSkins category" << category;
-
 	int sel = 0;
-	const uint geom = props->getGeometry( category );
-
 	for( uint i = 0; i < geomModel.size(); i++ )
 	{
-		if ( geomModel[i].first == geom ) sel = i;
+		if ( geomModel[i].second == cfg->geomName )
+		{
+			sel = i;
+			break;
+		}
 	}
 	choice_geometry->SetSelection( sel );
 
-	choice_skin->SetSelection( props->getSkin( category ));
-	debuglog << "ChartConflet::setupGeomsAndSkins geom " << geom << " sel " << sel;
+	choice_skin->SetSelection( cfg->skin );
+#ifdef DEBUG_CHARTCONFLET
+	debuglog << "ChartConflet::selectGeomsAndSkins chartConfigId " << chartConfigId << " geom " << sel << " geom name " << cfg->geomName;
+#endif
 }
 
 /*****************************************************
@@ -263,17 +275,20 @@ void ChartConflet::setupGeomsAndSkins()
 ******************************************************/
 void ChartConflet::OnCommand( wxCommandEvent &event )
 {
-	debuglog << "ChartConflet::OnCommand ";
 
+	cfg->geomName = choice_geometry->GetStringSelection();
+	
 	const uint geom = choice_geometry->GetSelection();
-	assert( geom < geomModel.size());
-	props->setGeometry( category, geomModel[geom].first );
+	props->setGeometry( chartConfigId, geomModel[geom].first );
 
-	const uint skin = choice_skin->GetSelection();
-	props->setSkin( category, skin );
+	cfg->skin = choice_skin->GetSelection();
+	props->setSkin( chartConfigId, cfg->skin );
 
 	cfg->relativeFontSize = slider_fontsize->GetValue();
 
+#ifdef DEBUG_CHARTCONFLET
+	debuglog << "ChartConflet::OnCommand selected geom " << geom << " geomName " << cfg->geomName;
+#endif
 	preview->OnDataChanged();
 	Conflet::OnCommand( event );
 }
@@ -285,8 +300,10 @@ void ChartConflet::OnCommand( wxCommandEvent &event )
 ******************************************************/
 void ChartConflet::OnChoiceGeometry( wxCommandEvent& )
 {
+#ifdef DEBUG_CHARTCONFLET
 	const uint geom = choice_geometry->GetSelection();
 	debuglog << "ChartConflet::OnChoiceGeometry geom " << geom;
+#endif
 }
 
 /*****************************************************
@@ -296,7 +313,9 @@ void ChartConflet::OnChoiceGeometry( wxCommandEvent& )
 ******************************************************/
 void ChartConflet::OnMouseMotion( wxMouseEvent& )
 {
+#ifdef DEBUG_CHARTCONFLET
 	debuglog << "ChartConflet::OnMouseMotion";
+#endif
 }
 
 /*****************************************************
@@ -306,29 +325,13 @@ void ChartConflet::OnMouseMotion( wxMouseEvent& )
 ******************************************************/
 void ChartConflet::config2model()
 {
+#ifdef DEBUG_CHARTCONFLET
 	debuglog << "ChartConflet::config2model";
+#endif
 	if ( cfg ) delete cfg;
-	switch( category )
-	{
-		case WidgetCategory::WesternChart:
-			cfg = new ChartConfig( gdiconfig->chartWestern );
-		break;
-		case WidgetCategory::UranianChart:
-			cfg = new ChartConfig( gdiconfig->chartUranian );
-		break;
-		case WidgetCategory::VargaChart:
-			cfg = new ChartConfig( gdiconfig->chartVarga );
-		break;
-		case WidgetCategory::SarvatobhadraChart:
-			cfg = new ChartConfig( gdiconfig->chartSbc );
-		break;
-		case WidgetCategory::UniversalChart:
-			cfg = new ChartConfig( gdiconfig->chartUniversal );
-		break;
-		default:
-			assert( false );
-		break;
-	}
+	assert_valid_enum( chartConfigId );
+
+	cfg = new ChartConfig( *gdiconfig->getChartConfig( chartConfigId ));
 	if ( preview ) preview->setChartConfig( cfg );
 }
 
@@ -339,31 +342,10 @@ void ChartConflet::config2model()
 ******************************************************/
 void ChartConflet::model2config()
 {
+#ifdef DEBUG_CHARTCONFLET
 	debuglog << "ChartConflet::model2config";
-	gdiconfig->geoms[ category ] = props->getGeometry( category );
-	gdiconfig->skins[ category ] = props->getSkin( category );
-
-	switch( category )
-	{
-		case WidgetCategory::WesternChart:
-			gdiconfig->chartWestern = *cfg;
-		break;
-		case WidgetCategory::UranianChart:
-			gdiconfig->chartUranian = *cfg;
-		break;
-		case WidgetCategory::VargaChart:
-			gdiconfig->chartVarga = *cfg;
-		break;
-		case WidgetCategory::SarvatobhadraChart:
-			gdiconfig->chartSbc = *cfg;
-		break;
-		case WidgetCategory::UniversalChart:
-			gdiconfig->chartUniversal = *cfg;
-		break;
-		default:
-			assert( false );
-		break;
-	}
+#endif
+	gdiconfig->chartConfigs[ chartConfigId ] = *cfg;
 }
 
 /*****************************************************
@@ -374,7 +356,9 @@ void ChartConflet::model2config()
 void ChartConflet::updateUi()
 {
 	TransferDataFromWindow();
+#ifdef DEBUG_CHARTCONFLET
 	debuglog << "ChartConflet::updateUi";
+#endif
 
 	if ( optionsPanel ) optionsPanel->updateUi();
 	preview->OnDataChanged();
@@ -387,15 +371,16 @@ void ChartConflet::updateUi()
 ******************************************************/
 void ChartConflet::restoreDefaults()
 {
+#ifdef DEBUG_CHARTCONFLET
 	debuglog << "ChartConflet::restoreDefaults";
+#endif
 
-	props->setGeometry( category, 0 );
-	props->setSkin( category, 0 );
+	props->setSkin( chartConfigId, 0 );
 
-	*cfg = ChartConfig( category );
+	*cfg = ChartConfig( chartConfigId );
 
-	props->setGeometry( category, geomModel[0].first );
-	setupGeomsAndSkins();
+	props->setGeometry( chartConfigId, geomModel[0].first );
+	selectGeomsAndSkins();
 	TransferDataToWindow();
 	updateUi();
 }

@@ -448,6 +448,6 @@ void VedicAspectExpert::writeVedicAspectarium( MDocument_ptr doc, Horoscope_ptr 
 ******************************************************/
 ChartConfig *VedicAspectExpert::getChartConfig() const
 {
-	return myChartConfig ? myChartConfig : &gdiconfig->chartVarga;
+	return myChartConfig ? myChartConfig : gdiconfig->getChartConfig( ChartConfigId::Varga );
 }
 

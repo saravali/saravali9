@@ -75,7 +75,7 @@ protected:
 
 		return std::make_pair(
 			std::format( "{} {}", expert->getDasaLordName( expert->getDasaLordByIndex( dasaindex )).toWxString(), years ),
-			chart->getChartConfig( WidgetCategory::WesternChart )->showSignColors ?
+			getChartConfig()->showSignColors ?
 				gdiconfig->chartColors.getSignFgColor( sign )
 				: wxColour() );
 	}
@@ -89,7 +89,7 @@ protected:
 
 	virtual double getSegmentStartLongitude( const int &f )
 	{
-		return red_deg( chart->getAries() + f * NAKSHATRA_LEN );
+		return red_deg( getChartOrigin() + f * NAKSHATRA_LEN );
 	}
 };
 

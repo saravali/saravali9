@@ -39,6 +39,7 @@
 
 struct ChartConfig;
 class ChartPreviewPanel;
+class HybridChart;
 class wxButton;
 class wxCheckBox;
 class wxChoice;
@@ -62,12 +63,15 @@ enum class ConfletId;
 class ChartOptionsPanel : public wxPanel
 {
 public:
-	ChartOptionsPanel( wxWindow *parent, ContextProps_ptr props, ChartConfig *cfg )
+	ChartOptionsPanel( wxWindow *parent, ContextProps_ptr props, const ChartConfigId &id, ChartConfig *cfg )
 	: wxPanel( parent ),
 		props( props ),
+		chartConfigId( id ),
 		cfg( cfg )
 	{
 	}
+
+	void setChartConfig( ChartConfig* );
 
 	virtual void updateUi() {}
 
@@ -75,8 +79,12 @@ protected:
 
 	ContextProps_ptr props;
 
-public:
-	ChartConfig *cfg;
+	const ChartConfigId chartConfigId = ChartConfigId::None;
+
+	ChartConfig *cfg = nullptr;
+
+	HybridChart *chart = nullptr;
+
 };
 
 /*************************************************//**
@@ -90,7 +98,7 @@ public:
 	// begin wxGlade: ChartConflet::ids
 	// end wxGlade
 
-	ChartConflet( wxWindow* parent, const ConfletId& );
+	ChartConflet( wxWindow* parent, const ConfletId&, const ChartConfigId& );
 
 	~ChartConflet();
 
@@ -108,7 +116,11 @@ protected:
 
 	const ConfletId confletId;
 
-	void setupGeomsAndSkins();
+	const ChartConfigId chartConfigId = ChartConfigId::None;
+
+	const WidgetCategory category = WidgetCategory::None;
+
+	void selectGeomsAndSkins();
 
 	void OnCommand( wxCommandEvent& );
 
@@ -117,8 +129,6 @@ protected:
 	void OnMouseMotion( wxMouseEvent& );
 
 	ContextProps_ptr props;
-
-	WidgetCategory category;
 
 	ChartConfig *cfg = nullptr;
 

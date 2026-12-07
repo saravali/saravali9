@@ -67,23 +67,6 @@ public:
 	{
 	}
 
-	/*****************************************************
-	**
-	**   WesternSigns   ---   paint
-	**
-	******************************************************/
-	void paint( Painter *painter, const MRect& refreshRect )
-	{
-		CgLabelledAnnulus *geom = getGeom();
-		assert( geom );
-
-		CeLabelledAnnulus::paint( painter, refreshRect );
-		if ( geom->degreeMarkerCfg.show )
-		{
-			paintDegreeScale( painter, geom->innerRadius, geom->degreeMarkerCfg );
-		}
-	}
-
 protected:
 
 	virtual std::pair<wxString, wxColour> getLabel( const int &f )
@@ -93,7 +76,9 @@ protected:
 		debuglog << "WesternSigns::paint useSymbols " << annulus->useSymbols;
 		const Viewpoint viewpoint = chart->getViewpoint();
 
-		const wxColour color = chart->getChartConfig( WidgetCategory::WesternChart )->showSignColors ?
+		ChartConfig *cfg = getChartConfig();
+		assert( cfg );
+		const wxColour color = cfg->showSignColors ?
 			gdiconfig->chartColors.getSignFgColor( (Sign)f )
 			: wxColour();
 
@@ -119,7 +104,7 @@ protected:
 
 	virtual double getSegmentStartLongitude( const int &f )
 	{
-		return red_deg( chart->getAries() + f * 30 );
+		return red_deg( getChartOrigin() + f * 30 );
 	}
 };
 

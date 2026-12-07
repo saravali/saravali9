@@ -34,10 +34,13 @@
 #include "PlanetRing.h"
 
 #include "ContextProperties.h"
+#include "gdiconfig.h"
 #include "Horoscope.h"
 #include "HybridChart.h"
 #include "mathbase.h"
 #include "Painter.h"
+
+extern Gdiconfig *gdiconfig;
 
 /*************************************************//**
 *
@@ -74,7 +77,7 @@ public:
 
 		setInheritedStyle( painter );
 		const Viewpoint viewpoint = chart->getViewpoint();
-		const double aries = chart->getAries();
+		const double aries = getChartOrigin();
 
 		CgLabelledAnnulus *annulus = getGeom();
 		assert( annulus );
@@ -109,6 +112,8 @@ public:
 		formatRequired = false;
 		chart->setGraphicFont( painter );
 	}
+
+protected:
 
 	/*****************************************************
 	**
@@ -157,12 +162,13 @@ public:
 		}
 	}
 
-	virtual double getOuterRadius() override
+	virtual double getOuterRadius() const override
 	{
 		CgPlanetRing *geom = getGeom();
 		assert( geom );
 		return geom->radius;
 	}
+
 };
 
 /*****************************************************

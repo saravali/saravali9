@@ -114,14 +114,14 @@ protected:
 	*/
 	bool formatRequired = true;
 
-	double getLabelRadiusForRoleIndex( const uint &id );
+	double getLabelRadiusForRoleIndex( const uint &id ) const;
 
-	double getOuterRadiusForRoleIndex( const uint &id );
+	double getOuterRadiusForRoleIndex( const uint &id ) const;
 
 	/**
 	* outer radius of the last role's planets
 	*/
-	virtual double getOuterRadius() override;
+	virtual double getOuterRadius() const override;
 
 	/**
 	* is set true if radix chart is inside the inner circle (mostly in western chart).

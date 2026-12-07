@@ -64,6 +64,7 @@ extern Gdiconfig *gdiconfig;
 enum { TOOLTIP_TIMER = wxID_HIGHEST + 1 };
 
 #define DEBUG_BASICWIDGET
+//#define PAINT_EVENT_MEMBUFFER
 
 /*****************************************************
 **
@@ -77,7 +78,8 @@ BasicWidget::BasicWidget( wxWindow *parent, ContextProps_ptr props, const Widget
 	configkey( enum_to_string( category ))
 {
 	assert( props );
-	debuglog << "CTRL " << (int)toolbarId;
+	//debuglog << "CTRL " << (int)toolbarId;
+	SetBackgroundStyle( wxBG_STYLE_PAINT );
 
 	exportMode = false;
 	dragMode = false;
@@ -122,6 +124,8 @@ BasicWidget::BasicWidget( wxWindow *parent, ContextProps_ptr props, const Widget
 	// Toolbar commands
 	Connect( wxEVT_COMMAND_CHOICE_SELECTED, wxCommandEventHandler( BasicWidget::OnToolbarCommand ));
 	Connect( wxEVT_SPINCTRL, wxCommandEventHandler( BasicWidget::OnToolbarCommand ));
+
+	Connect( wxEVT_ERASE_BACKGROUND, wxEraseEventHandler( BasicWidget::OnEraseBackground ));
 
 	Connect( COMMAND_DIALOGCTRL_CHANGED, wxCommandEventHandler( BasicWidget::OnToolbarCommand ));
 
@@ -397,7 +401,7 @@ void BasicWidget::dispatchResponsiveEvent()
 	if ( wr.coordinatesChanged )
 	{
 		SendSizeEvent();
-		Refresh();
+		//Refresh();
 	}
 	else if ( wr.doRefresh )
 	{
@@ -658,33 +662,27 @@ void BasicWidget::changeZoom()
 ******************************************************/
 void BasicWidget::changeGeometry( const int &offset )
 {
-	const WidgetCategory cat = getWidgetCategory();
-	const WidgetCategory cat2 = CategoryHelper::get()->getGeomCategory( cat );
-	uint geomid = props->getGeometry( cat );
-#ifdef DEBUG_BASICWIDGET
-	debuglog << "BasicWidget::changeGeometry offset " << offset
-		<< " geom id from props " << (int)geomid << " widget category " << cat << " corrected cat " << cat2;
-#endif
 	ChartGeometryLoader *loader = ChartGeometryLoader::get();
-
-	if ( offset < 0 )
+	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( getWidgetCategory() );
+	if ( chartConfigId != ChartConfigId::None )
 	{
-		geomid = loader->findNextGeometry( cat2, geomid );
-	}
-	else
-	{
-		geomid = loader->findPreviousGeometry( cat2, geomid );
-	}
-#ifdef DEBUG_BASICWIDGET
-	debuglog << "BasicWidget::changeGeometry new geom id " << (int)geomid;
-#endif
+		uint geomid = props->getGeometry( chartConfigId );
+		if ( offset < 0 )
+		{
+			geomid = loader->findNextGeometry( chartConfigId, geomid );
+		}
+		else
+		{
+			geomid = loader->findPreviousGeometry( chartConfigId, geomid );
+		}
 
-	props->setGeometry( cat, geomid );
-	OnDataChanged();
+		props->setGeometry( chartConfigId, geomid );
+		OnDataChanged();
 
-	// needed by vedic/WesternChartPanel to change selection in skin choice
-	wxCommandEvent e( COMMAND_CHART_SKIN_CHANGED, GetId());
-	wxPostEvent( GetParent(), e );
+		// needed by vedic/WesternChartPanel to change selection in skin choice
+		wxCommandEvent e( COMMAND_CHART_SKIN_CHANGED, GetId());
+		wxPostEvent( GetParent(), e );
+	}
 }
 
 /*****************************************************
@@ -696,7 +694,9 @@ void BasicWidget::changeSkin( const int &offset )
 {
 	const WidgetCategory cat = getWidgetCategory();
 	const uint num_skins = WidgetSkinLoader::get()->getSize();
-	uint skin = props->getSkin( cat );
+	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( cat );
+	uint skin = props->getSkin( chartConfigId );
+
 #ifdef DEBUG_BASICWIDGET
 	debuglog << "BasicWidget::changeSkin skin " << skin << " offset " << offset;
 #endif
@@ -713,7 +713,7 @@ void BasicWidget::changeSkin( const int &offset )
 #ifdef DEBUG_BASICWIDGET
 	debuglog << "BasicWidget::changeSkin NEW skin " << skin;
 #endif
-	props->setSkin( cat, skin );
+	props->setSkin( chartConfigId, skin );
 
 	// needed by vedic/WesternChartPanel to change selection in skin choice
 	wxCommandEvent e( COMMAND_CHART_SKIN_CHANGED, GetId());
@@ -784,7 +784,40 @@ void BasicWidget::OnPaint( wxPaintEvent& )
 	debuglog << "BasicWidget::createPainter -- REFRESHRECT: " << r << " vx " << vx << " vy " << vy;
 #endif
 
-	wxPaintDC dc( this );
+#ifdef PAINT_EVENT_MEMBUFFER
+	wxBitmap bitmap( GetSize() );
+	{
+		wxMemoryDC memdc;
+		memdc.SelectObject( bitmap );
+		wxGraphicsContext *memgc = wxGraphicsContext::Create( memdc );
+		assert( memgc );
+		//memgc->Translate(-vx, -vy);
+
+		Painter *mempainter = PainterFactory().createGcPainter( memgc );
+		assert( mempainter );
+		doPaint( mempainter, refreshRect );
+
+		delete mempainter;
+		delete memgc;
+	}
+	{
+		wxPaintDC paintDc( this );
+		wxGraphicsContext *paintGc = wxGraphicsContext::Create( paintDc );
+		assert( paintGc );
+		paintGc->Translate(-vx, -vy);
+
+		Painter *dcPainter = PainterFactory().createGcPainter( paintGc );
+		assert( dcPainter );
+		dcPainter->drawBitmap( bitmap, -vx, -vy );
+
+		delete dcPainter;
+		delete paintGc;
+	}
+
+#else
+
+	//wxPaintDC dc( this );
+	wxBufferedPaintDC dc( this );
 	wxGraphicsContext *gc = wxGraphicsContext::Create( dc );
 	assert( gc );
 	Painter *painter = PainterFactory().createGcPainter( gc );
@@ -794,6 +827,7 @@ void BasicWidget::OnPaint( wxPaintEvent& )
 	doPaint( painter, r );
 	delete painter;
 	delete gc;
+#endif
 }
 
 /*****************************************************
@@ -805,6 +839,7 @@ void BasicWidget::OnCommand( wxCommandEvent &event )
 {
 	bool datachanged = false;
 	bool finished = false;
+	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( getWidgetCategory() );
 
 	const CommandId command = (CommandId)event.GetId();
 #ifdef DEBUG_BASICWIDGET
@@ -865,22 +900,22 @@ void BasicWidget::OnCommand( wxCommandEvent &event )
 		break;
 
     case CommandId::NextSkin:
-      props->increaseSkin( getWidgetCategory(), 1 );
+      props->increaseSkin( chartConfigId, 1 );
 			OnDataChanged();
 			finished = true;
     break;
     case CommandId::PreviousSkin:
-      props->increaseSkin( getWidgetCategory(), -1 );
+      props->increaseSkin( chartConfigId, -1 );
 			OnDataChanged();
 			finished = true;
     break;
     case CommandId::NextGeometry:
-      props->increaseGeometry( getWidgetCategory(), 1 );
+      props->increaseGeometry( chartConfigId, 1 );
 			OnDataChanged();
 			finished = true;
     break;
     case CommandId::PreviousGeometry:
-      props->increaseGeometry( getWidgetCategory(), -1 );
+      props->increaseGeometry( chartConfigId, -1 );
 			OnDataChanged();
 			finished = true;
     break;
@@ -902,19 +937,14 @@ void BasicWidget::OnCommand( wxCommandEvent &event )
 			// chart geometry
 			if ( command >= CommandId::ChartGeom && command <= CommandId::ChartGeomLast )
 			{
-				const WidgetCategory cat = getWidgetCategory();
-				const WidgetCategory cat2 = CategoryHelper::get()->getGeomCategory( cat );
-
-#ifdef DEBUG_BASICWIDGET
-				debuglog << "BasicWidget::OnCommand GEOM " << event.GetId();
-#endif
+				const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( getWidgetCategory() );
 				const std::vector<std::pair<uint,wxString>> ids
-					= ChartGeometryLoader::get()->getAllIdsAndNames( cat2 );
+					= ChartGeometryLoader::get()->getAllIdsAndNames( chartConfigId );
+
 				const int index = (int)command - (int)CommandId::ChartGeom;
 				assert( index < (int)ids.size());
 
-				//props->setGeometry( getWidgetCategory(), ids[index].first );
-				props->setGeometry( cat, ids[index].first );
+				props->setGeometry( chartConfigId, ids[index].first );
 				datachanged = true;
 				finished = true;
 			}
@@ -924,7 +954,7 @@ void BasicWidget::OnCommand( wxCommandEvent &event )
 #ifdef DEBUG_BASICWIDGET
 				debuglog << "BasicWidget::OnCommand SKIN " << event.GetId();
 #endif
-				props->setSkin( getWidgetCategory(), (int)command - (int)CommandId::ChartSkin );
+				props->setSkin( chartConfigId, (int)command - (int)CommandId::ChartSkin );
 
 				// only refresh in this case and no propagation to parent
 				Refresh();

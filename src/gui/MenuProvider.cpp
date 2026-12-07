@@ -733,13 +733,14 @@ MyMenu *ContextMenuProvider::getGeomMenu( ContextProps_ptr props, const WidgetCa
 {
 	MyMenu *menu = new MyMenu( tr( "Geometry" ));
 
-	const WidgetCategory supercat = CategoryHelper::get()->getGeomCategory( category );
-	const uint checked_geom = props->getGeometry( category );
+	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( category );
+	const uint checked_geom = props->getGeometry( chartConfigId );
 #ifdef DEBUG_MENUPROVIDER
-	debuglog << "ContextMenuProvider::getGeomMenu geom " << checked_geom;
+	debuglog << "ContextMenuProvider::getGeomMenu category " << category << " chartConfigId " << chartConfigId
+		<< " geom " << checked_geom;
 #endif	
 
-  const std::vector<std::pair<uint,wxString>> l = ChartGeometryLoader::get()->getAllIdsAndNames( supercat );
+  const std::vector<std::pair<uint,wxString>> l = ChartGeometryLoader::get()->getAllIdsAndNames( chartConfigId );
 	for( uint i = 0; i < l.size(); i++ )
 	{
 #ifdef DEBUG_MENUPROVIDER
@@ -762,12 +763,13 @@ MyMenu *ContextMenuProvider::getGeomMenu( ContextProps_ptr props, const WidgetCa
 ***************************************************************/
 MyMenu *ContextMenuProvider::getSkinMenu( ContextProps_ptr props, const WidgetCategory &category )
 {
+	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( category );
 	MyMenu *menu = new MyMenu( tr( "Skin" ));
 
 	const std::vector<wxString> l = WidgetSkinLoader::get()->getNames();
 	for( uint i = 0; i < l.size(); i++ )
 	{
-		menu->addCheckItem( CommandId::ChartSkin + i, l[i], i == props->getSkin( category ));
+		menu->addCheckItem( CommandId::ChartSkin + i, l[i], i == props->getSkin( chartConfigId ));
 	}
 
 	menu->AppendSeparator();

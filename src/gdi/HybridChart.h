@@ -36,19 +36,15 @@
 
 #include "ChartConfig.h"
 #include "ChartElement.h"
-#include "ChartField.h"
 #include "GdiWidget.h"
 #include "Term.h"
 #include "Viewpoint.h"
 
 class AshtakavargaExpert;
-
-class ChartElementBase;
-class Painter;
-
-struct WidgetSkin;
 struct ChartConfig;
 struct ChartGeometry;
+class Painter;
+struct WidgetSkin;
 
 typedef std::pair<MTerm, HoroscopeRole> ActiveTerm;
 
@@ -66,17 +62,21 @@ typedef std::pair<MTerm, HoroscopeRole> ActiveTerm;
 * items like Planets, torus segments or field grids.
 * ChartElements can be mixed, so elements of Western and Vedic astrology can appear in the same chart.
 *
+* Important attributes are
+* - WidgetCategory: like WesternChart, Vargachart etc (like every GdiWidget)
+* - ChartConfig: is a property of each ChartElement (m:n relationship with category)
+* - UranianSection: only set for Uranian charts, contains properties like division etc.
+* - 
+*
 *
 ******************************************************/
 class HybridChart : public GdiWidget
 {
 public:
 
-	HybridChart( ContextProps_ptr, const WidgetCategory&, const Varga& );
+	HybridChart( ContextProps_ptr, const ChartConfigId&, const Varga& );
 
-	HybridChart( ContextProps_ptr, const WidgetCategory&, const WidgetCategory parentCategory = WidgetCategory::None );
-
-	HybridChart( ContextProps_ptr, const WidgetCategory&, UranianSection* );
+	HybridChart( ContextProps_ptr, const ChartConfigId&, UranianSection* );
 
 	HybridChart( ContextProps_ptr, AshtakavargaExpert*, const AvType&, const PlanetId& );
 
@@ -122,14 +122,14 @@ public:
 	/**
 	* This feature is used by ChartPreviewPanel: ChartConfig can be overriden by a temporary value.
 	*/
-	void setChartConfig( const WidgetCategory &cat, ChartConfig *cfg )
+	void setChartConfig( const ChartConfigId &id, ChartConfig *cfg )
 	{
-		overiddenChartConfig = std::make_pair( cat, cfg );
+		overiddenChartConfig = std::make_pair( id, cfg );
 	}
 
-	ChartConfig *getChartConfig( const WidgetCategory& ) const;
+	ChartConfigId getChartConfigId( const CgElementType& ) const;
 
-	ChartConfig *getChartConfig() const { return getChartConfig( category ); }
+	ChartConfig *getChartConfig( const CgElementType& );
 
 	MComplex getCenter() const { return center; }
 
@@ -137,21 +137,9 @@ public:
 
 	double getRMax() const { return rmax; }
 
-	double getAries() const { return aries; }
-
-	/**
-	* Calculates the effective lontitude of a planet, i.e. the longitude where it has to be painted.
-	* Zero means the right middle part of the chart (like in normal coordinate system).
-	*
-	* Division is integrated (if any) and the chart origins of western and uranian chart.
-	*/
-	double getEffectiveLongitude( const double& );
-
 	double getAyanamsa() const;
 
 	const ChartGeometry &getGeometry();
-
-	virtual double getRelativeFontSize() const override;
 
 	/**
 	*  Leading active term is the term with mouse focus (WesternChart)
@@ -202,11 +190,11 @@ protected:
 
 	void paintWidgets( Painter*, const MRect& refreshRect );
 
-	double calculateAries();
-
 	ActiveTerm leadingActiveTerm;
 
 	std::list<ActiveTerm> activeTerms;
+
+	ChartConfigId chartConfigId = ChartConfigId::None;
 
 	// Ashtakavarga
 	AshtakavargaExpert *avexpert = nullptr;
@@ -219,7 +207,7 @@ protected:
 
 	const WidgetCategory parentCategory = WidgetCategory::None;
 
-	std::pair<WidgetCategory, ChartConfig*> overiddenChartConfig = std::make_pair( WidgetCategory::None, nullptr );
+	std::pair<ChartConfigId, ChartConfig*> overiddenChartConfig = std::make_pair( ChartConfigId::None, nullptr );;
 
 	std::vector<HoroscopeRole> chartRoles;
 
@@ -229,14 +217,13 @@ protected:
 
 	MComplex center = 0.0;
 
-	double aries = 0.0;
-
 	std::list<ChartElementBase_ptr> elements;
 
 private:
 
 	// avoid calls to ChartGeometryLoader::findFirstGeometry
-	std::map<WidgetCategory,uint> geomCache;
+	//std::map<WidgetCategory,uint> geomCache;
+	std::map<ChartConfigId,uint> geomCache;
 
 };
 

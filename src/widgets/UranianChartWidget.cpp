@@ -77,7 +77,7 @@ public:
 
 		leftpanel = SidebarPanelFactory().createSidebarPanel( this, props, usetting, usection );
 
-		chart = new HybridChart( props, WidgetCategory::UranianChart, usection );
+		chart = new HybridChart( props, ChartConfigId::Uranian, usection );
 		wrapper = new GdiWidgetWrapper( this, chart );
 		wrapper->setChartActions();
 
@@ -169,6 +169,7 @@ public:
 			}
 		}
 
+		//BasicWidget::OnDataChanged();
 		wrapper->OnDataChanged();
 		wrapper->Refresh();
 	}

@@ -103,7 +103,9 @@ public:
 		UranianSection *usection = expert->getUranianSection();
 		assert( usection );
 
-		if ( ! chart->getChartConfig()->showMatchesOnMouseOver ) return;
+		ChartConfig *cfg = getChartConfig();
+		assert( cfg );
+		if ( ! cfg->showMatchesOnMouseOver ) return;
 
 		// typedef std::pair<MTerm, HoroscopeRole> ActiveTerm;
 		const ActiveTerm at = chart->getLeadingActiveTerm();
@@ -269,18 +271,18 @@ protected:
 						<< " division " << match.division;
 #endif
 
-		const MComplex proot = diskPointToXy( chart->getEffectiveLongitude( match.e1->longitude ), disc->radius, disc->geometryType );
+		const MComplex proot = diskPointToXy( getEffectiveLongitude( match.e1->longitude ), disc->radius, disc->geometryType );
 		MComplex p1 = 0;
 		MComplex p2 = 0;
 		if ( match.e2->formula->isSingleTerm())
 		{
-			p1 = diskPointToXy( chart->getEffectiveLongitude( match.e2->longitude ), disc->radius, disc->geometryType );
+			p1 = diskPointToXy( getEffectiveLongitude( match.e2->longitude ), disc->radius, disc->geometryType );
 		}
 		else
 		{
-			const double a = chart->getEffectiveLongitude( horoscope->getLongitude( match.e2->formula->getFirstPlanet(), viewpoint ));
+			const double a = getEffectiveLongitude( horoscope->getLongitude( match.e2->formula->getFirstPlanet(), viewpoint ));
 			p1 = diskPointToXy( a, disc->radius, disc->geometryType );
-			const double b = chart->getEffectiveLongitude( horoscope->getLongitude( match.e2->formula->getSecondPlanet(), viewpoint ));
+			const double b = getEffectiveLongitude( horoscope->getLongitude( match.e2->formula->getSecondPlanet(), viewpoint ));
 			p2 = diskPointToXy( b, disc->radius, disc->geometryType );
 		}
 		AspectPaintHelper( painter ).paintUranianAspect(
@@ -291,8 +293,6 @@ protected:
 			match.division,
 			match.orbis );
 	}
-
-protected:
 
 	UranianExpert *expert = nullptr;
 

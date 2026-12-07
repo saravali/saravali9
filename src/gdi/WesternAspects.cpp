@@ -73,9 +73,10 @@ public:
 		WesternAspectConfig &wacfg = gdiconfig->westernAspects;
 		if ( ! wacfg.showAspects ) return;
 
-		const double aries = chart->getAries();
+		const double aries = getChartOrigin();
 		ContextProps_ptr props = chart->getProps();
-		ChartConfig *cfg = chart->getChartConfig( WidgetCategory::WesternChart );
+		ChartConfig *cfg = getChartConfig();
+		assert( cfg );
 
 		std::vector<HoroscopeRole> roles = chart->getChartRoles();
 		debuglog << "WesternAspects::paint";

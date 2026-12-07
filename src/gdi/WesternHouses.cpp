@@ -87,7 +87,9 @@ protected:
 
 	virtual std::pair<wxString, wxColour> getLabel( const int &f ) override
 	{
-		ChartConfig *cfg = chart->getChartConfig( WidgetCategory::WesternChart );
+		ChartConfig *cfg = getChartConfig();
+		assert( cfg );
+
 		return std::make_pair(
 			getHouseNumberFormatted( (House)f, cfg->houseNumberStyle ),
 				cfg->showHouseColors ?
@@ -111,7 +113,7 @@ protected:
 	{
 		assert( f >= 0 && f < 12 );
 
-		return red_deg( chart->getAries() + houses[f] );
+		return red_deg( getChartOrigin() + houses[f] );
 	}
 
 	std::array<double, 12 > houses = { 0.0 };

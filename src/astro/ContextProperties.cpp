@@ -41,14 +41,12 @@
 #include "gdiconfig.h"
 #include "Horoscope.h"
 #include "logger.h"
-#include "constants.h"
 #include "mathbase.h"
-#include "Viewpoint.h"
 
 extern Astroconfig *astroconfig;
 extern Gdiconfig *gdiconfig;
 
-//#define DEBUG_CONTEXTPROPERTIES
+#define DEBUG_CONTEXTPROPERTIES
 
 /*****************************************************
 **
@@ -60,11 +58,50 @@ ContextProperties::ContextProperties()
 	animated = false;
 	valid = true;
 	datacontext = DataContext::Radix;
+	ChartGeometryLoader *loader = ChartGeometryLoader::get();
 
 	preferredViewpoint = astroconfig->general.defaultViewpoint;
 
-	skins = gdiconfig->skins;
-	geoms = gdiconfig->geoms;
+	for( const ChartConfigId e : Enum<ChartConfigId>())
+	{
+		const ChartConfig *chartConfig = gdiconfig->getChartConfig( e );
+		assert( chartConfig );
+
+		// extract geom from ChartConnfig
+		if ( ! chartConfig->geomName.IsEmpty())
+		{
+			auto i = loader->getIndexByName( chartConfig->geomName );
+			if ( i != UINT_FOR_NOT_FOUND )
+			{
+				auto item = &loader->getConfig( i );
+				if ( item && item->matchesChartConfigId( e ))
+				{
+#ifdef DEBUG_CONTEXTPROPERTIES
+		debuglog << "ContextProperties: setting geom for ChartConfigId " << e << " to " << i;
+#endif
+					geoms[e] = i;
+				}
+			}
+		}
+
+		// finally get skin from ChartConnfig
+		skins[e] = chartConfig->skin;
+	}
+
+	{
+		// House keeping: eliminate wrong geoms
+		std::list<ChartConfigId> eliminateGeoms;
+		for( const auto a : geoms )
+		{
+			ChartGeometry &geom = loader->getConfig( a.second );
+			if ( ! geom.matchesChartConfigId( a.first ))
+			{
+				warnlog << "ContextProperties found invalid geometry config id for ConfigId " << a.first << " at position " << a.second << ", replacing by default.";
+				eliminateGeoms.push_back( a.first );
+			}
+		}
+		for( const auto id : eliminateGeoms ) geoms.erase( id );
+	}
 
 	for( const Viewpoint v : Enum<Viewpoint>())
 	{
@@ -182,10 +219,23 @@ Planets ContextProperties::getPlanets( const Viewpoint &viewpoint, const std::se
 		if ( a.second )
 		{
 			if ( PlanetHelper::planetMatchesFilter( a.first, filter )) continue;
-			l.push_back( a.first );
+			if ( a.first == PlanetId::ArabicParts )
+			{
+				const std::list<int> arabisParts = astroconfig->getViewpointConfig( viewpoint ).planets.arabicParts;
+				for( const auto i :  astroconfig->getViewpointConfig( viewpoint ).planets.arabicParts )
+				{
+#ifdef DEBUG_CONTEXTPROPERTIES
+					debuglog << "ContextProperties::getPlanets Arabic part " << i;
+#endif
+					l.push_back( PlanetId::FirstArabic + i );
+				}
+			}
+			else
+			{
+				l.push_back( a.first );
+			}
 		}
 	}
-	//assert( PlanetHelper::isExpanded( l ));
 	return l;
 }
 
@@ -279,17 +329,18 @@ void ContextProperties::toggleColumnGroups( const ColumnGroup &group, const View
 **   ContextProperties   ---   getSkin
 **
 ******************************************************/
-uint ContextProperties::getSkin( const WidgetCategory &cat )
+uint ContextProperties::getSkin( const ChartConfigId &chartConfigId )
 {
-	assert_valid_enum<WidgetCategory>( cat );
-	const WidgetCategory cat2 = CategoryHelper::get()->getSkinCategory( cat );
 #ifdef DEBUG_CONTEXTPROPERTIES
-	debuglog << "ContextProperties::getSkin category " << cat << " superior cat " << cat2;
+	debuglog << "ContextProperties::getSkin chartConfigId " << chartConfigId;
 #endif
 
-	const auto &skin = skins.find( cat2 );
-	if ( skin != skins.end() ) return skin->second;
-	else return 0;
+	if ( is_valid_enum( chartConfigId ))
+	{
+		const auto &skin = skins.find( chartConfigId );
+		if ( skin != skins.end() ) return skin->second;
+	}
+	return 0;
 }
 
 /*****************************************************
@@ -297,15 +348,14 @@ uint ContextProperties::getSkin( const WidgetCategory &cat )
 **   ContextProperties   ---   setSkin
 **
 ******************************************************/
-void ContextProperties::setSkin( const WidgetCategory &cat, const uint &skin )
+void ContextProperties::setSkin( const ChartConfigId &chartConfigId, const uint &skin )
 {
-	assert_valid_enum<WidgetCategory>( cat );
-	const WidgetCategory cat2 = CategoryHelper::get()->getSkinCategory( cat );
+	assert_valid_enum( chartConfigId );
 #ifdef DEBUG_CONTEXTPROPERTIES
-	debuglog << "ContextProperties::setSkin category " << cat << " superior cat " << cat2;
+	debuglog << "ContextProperties::setSkin chartConfigId " << chartConfigId;
 #endif
 
-	skins[cat2] = skin;
+	skins[chartConfigId] = skin;
 }
 
 /*****************************************************
@@ -313,19 +363,17 @@ void ContextProperties::setSkin( const WidgetCategory &cat, const uint &skin )
 **   ContextProperties   ---   increaseSkin
 **
 ******************************************************/
-uint ContextProperties::increaseSkin( const WidgetCategory &cat, const int &i )
+uint ContextProperties::increaseSkin( const ChartConfigId &chartConfigId, const int &i )
 {
 	const uint skincount = WidgetSkinLoader::get()->getSize();
 	assert( skincount );
 
-	const WidgetCategory cat2 = CategoryHelper::get()->getSkinCategory( cat );
-
 	uint newskin = 0;
-	const auto &skin = skins.find( cat2 );
+	const auto &skin = skins.find( chartConfigId );
 	if ( skin != skins.end() )
 	{
 		newskin = ( skin->second + i ) % skincount;
-		skins[cat2] = newskin;
+		skins[chartConfigId] = newskin;
 	}
 	return newskin;
 }
@@ -335,16 +383,23 @@ uint ContextProperties::increaseSkin( const WidgetCategory &cat, const int &i )
 **   ContextProperties   ---   getGeometry
 **
 ******************************************************/
-uint ContextProperties::getGeometry( const WidgetCategory &cat )
+uint ContextProperties::getGeometry( const ChartConfigId &configId )
 {
-	assert_valid_enum<WidgetCategory>( cat );
-	const WidgetCategory cat2 = CategoryHelper::get()->getGeomCategory( cat );
-
 #ifdef DEBUG_CONTEXTPROPERTIES
-	debuglog << "ContextProperties::getGeometry category " << cat << " superior cat " << cat2;
+	debuglog << "ContextProperties::getGeometry configId " << configId;
 #endif
-	const auto &geom = geoms.find( cat2 );
-	if ( geom != geoms.end()) { return geom->second; }
+
+	if ( is_valid_enum( configId ))
+	{
+		const auto &geom = geoms.find( configId );
+		if ( geom != geoms.end())
+		{
+	#ifdef DEBUG_CONTEXTPROPERTIES
+		debuglog << "ContextProperties::getGeometry found config a pos " << geom->second << " configId " << configId;
+	#endif
+			return geom->second;
+		}
+	}
 	return UINT_FOR_LAZY_WAITING;
 }
 
@@ -353,14 +408,10 @@ uint ContextProperties::getGeometry( const WidgetCategory &cat )
 **   ContextProperties   ---   setGeometry
 **
 ******************************************************/
-void ContextProperties::setGeometry( const WidgetCategory &cat, const uint &g )
+void ContextProperties::setGeometry( const ChartConfigId &configId, const uint &g )
 {
-	assert_valid_enum<WidgetCategory>( cat );
-	const WidgetCategory cat2 = CategoryHelper::get()->getGeomCategory( cat );
-#ifdef DEBUG_CONTEXTPROPERTIES
-	debuglog << "ContextProperties::setGeometry category " << cat << " superior cat " << cat2;
-#endif
-	geoms[cat2] = g;
+	assert_valid_enum( configId );
+	geoms[configId] = g;
 }
 
 /*****************************************************
@@ -368,49 +419,44 @@ void ContextProperties::setGeometry( const WidgetCategory &cat, const uint &g )
 **   ContextProperties   ---   increaseGeometry
 **
 ******************************************************/
-uint ContextProperties::increaseGeometry( const WidgetCategory &cat, const int &i )
+uint ContextProperties::increaseGeometry( const ChartConfigId &chartConfigId, const int &i )
 {
-	if ( i == 0 ) return 0;
-
 	ChartGeometryLoader *loader = ChartGeometryLoader::get();
-	const uint geomcount = loader->getSize();
-	assert( geomcount );
-
-	const WidgetCategory cat2 = CategoryHelper::get()->getGeomCategory( cat );
-
 	uint newgeom = 0;
-	const auto &geom = geoms.find( cat2 );
+
+	const auto &geom = geoms.find( chartConfigId );
 	if ( geom != geoms.end() )
 	{
 		newgeom = geom->second;
 		if ( newgeom == UINT_FOR_LAZY_WAITING || newgeom == UINT_FOR_NOT_FOUND )
     {
-			newgeom = loader->findFirstGeometry( cat, 0 );
+			newgeom = loader->findFirstGeometry( chartConfigId, 0 );
 		}
 
 #ifdef DEBUG_CONTEXTPROPERTIES
-		debuglog << "ContextProperties::increaseGeometry category " << cat << " superior cat " << cat2 << " increase " << i
-			<< " geomcount " << geomcount << " geom " << newgeom;
+		debuglog << "ContextProperties::increaseGeometry chartConfig " << chartConfigId << " increase " << i
+			<< " geomcount " << loader->getSize() << " geom " << newgeom;
 #endif
 
 		if ( i > 0 )
 		{
 			for( int j = 0; j < i; j++ )
 			{
-				newgeom = loader->findNextGeometry( cat2, newgeom );
+				newgeom = loader->findNextGeometry( chartConfigId, newgeom );
 			}
 		}
 		else
 		{
 			for( int j = 0; j < -i; j++ )
 			{
-				newgeom = loader->findPreviousGeometry( cat2, newgeom );
+				newgeom = loader->findPreviousGeometry( chartConfigId, newgeom );
 			}
 		}
-		geoms[cat2] = newgeom;
+		geoms[chartConfigId] = newgeom;
 	}
+
 #ifdef DEBUG_CONTEXTPROPERTIES
-	debuglog << "ContextProperties::increaseGeometry category " << cat2 << " newgeom " << newgeom;
+	debuglog << "ContextProperties::increaseGeometry chartConfig " << chartConfigId << " newgeom " << newgeom;
 #endif
 	return newgeom;
 }

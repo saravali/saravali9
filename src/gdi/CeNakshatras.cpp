@@ -72,7 +72,7 @@ protected:
 
 		return std::make_pair(
 			Lang().getNakshatra27Name( (Nakshatra27)f, annulus->textLength ),
-			chart->getChartConfig( WidgetCategory::VargaChart )->showSignColors ?
+			getChartConfig()->showSignColors ?
 				gdiconfig->chartColors.getSignFgColor( sign )
 				: wxColour() );
 	}
@@ -86,7 +86,7 @@ protected:
 
 	virtual double getSegmentStartLongitude( const int &f )
 	{
-		return red_deg( chart->getAries() + f * NAKSHATRA_LEN );
+		return red_deg( getChartOrigin() + f * NAKSHATRA_LEN );
 	}
 };
 

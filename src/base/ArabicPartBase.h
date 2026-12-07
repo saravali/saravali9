@@ -148,8 +148,14 @@ class ArabicPartsConfig
 {
 public:
 
+	/**
+	* PlanetId must be between PlanetId::FirstArabis and PlanetId::LastArabic
+	*/
 	static wxString getPlanetName( const PlanetId &p, const TextFormat &format );
 
+	/**
+	* Index must be between 0 and MAX_ARABIC_PARTS - 1
+	*/
 	static ArabicPartDef getPart( const int &i );
 
 };

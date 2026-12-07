@@ -47,7 +47,7 @@
 
 extern Gdiconfig *gdiconfig;
 
-//#define DEBUG_CEFIELDGRID
+#define DEBUG_CEFIELDGRID
 
 /*****************************************************
 **
@@ -123,27 +123,36 @@ void CeFieldGrid::onCoordinatesChanged()
 void CeFieldGrid::paint( Painter *painter, const MRect &refreshRect )
 {
 	uint i;
-	ChartConfig *cfg = chart->getChartConfig();
+	ChartConfig *cfg = getChartConfig();
+	assert( cfg );
 	ContextProps_ptr props = chart->getProps();
 
-	CgVedicChartGrid *cg = getGeom();
+	CgVedicChartGrid *geom = getGeom();
 #ifdef DEBUG_CEFIELDGRID
-	debuglog << "CeFieldGrid::paint geom " << (int)cg->geometryType
-		<< " field status " << debugFieldStatus( fieldStatus ) << " rect " << refreshRect;
+	debuglog << "CeFieldGrid::paint geom " << (int)geom->geometryType
+		<< " field status " << debugFieldStatus( fieldStatus ) << " rect " << refreshRect
+		<< " showOuterFrame " << std::boolalpha << geom->showOuterFrame;
 #endif
-	if ( ! cg->show ) return;
+	if ( ! geom->show ) return;
 
 	startPaint( painter );
 	
 	setInheritedStyle( painter );
 	painter->setTransparentBrush();
-	paintDisk( painter, *cg );
-
+	if ( geom->showOuterFrame )
+	{
+		if ( geom->outerFramePen.IsOk())
+		{
+			painter->setPen( geom->outerFramePen );
+		}
+		paintDisk( painter, *geom );
+	}
 	painter->setPen( getPen() );
 
 	// zoom av
 	double zoom = chart->isAshtakavargaChart() ? 150 : 100;
-	chart->setGraphicFont( painter, zoom );
+	//chart->setGraphicFont( painter, zoom );
+	chart->setGraphicFont( painter, zoom * cfg->relativeFontSize / 100.0 );
 
 	const bool isDoubleChart = chart->isDoubleChart();
 
@@ -576,7 +585,7 @@ void CeFieldGrid::addKeybordModifierOptions( const int &id )
 ******************************************************/
 void CeFieldGrid::calculateFieldStatus( const MComplex &p, const int &keymod )
 {
-	ChartConfig *cfg = chart->getChartConfig();
+	ChartConfig *cfg = getChartConfig();
 	const DataContext charttype = chart->getProps()->getDataContext();
 	fieldStatus.clear();
 
@@ -609,7 +618,7 @@ void CeFieldGrid::setAspectPainterStyle( Painter *painter, const std::pair<bool,
 {
 	wxPenStyle style;
   wxColour color;
-	switch( chart->getChartConfig( WidgetCategory::VargaChart )->beneficMaleficDisplay )
+	switch( getChartConfig()->beneficMaleficDisplay )
 	{
 		case 0: // specific
 			if ( aspect_type.first ) color = gdiconfig->colors.beneficFgColor;
@@ -683,7 +692,7 @@ void VedicChartGrid::updateAspects( Horoscope_ptr aspecting_h, Horoscope_ptr asp
 
 	ContextProps_ptr props = chart->getProps();
 
-	ChartConfig *vargaChartConfig = chart->getChartConfig ( WidgetCategory::VargaChart );
+	ChartConfig *vargaChartConfig = getChartConfig();
 #ifdef DEBUG_CEFIELDGRID
 	debuglog << "vargaChartConfig aspectType " << vargaChartConfig->aspectType;
 #endif

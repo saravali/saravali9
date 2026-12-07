@@ -52,7 +52,7 @@ enum { CP_BENEFIC = wxID_HIGHEST + 3000, CP_DEVANAGARI };
 **
 ******************************************************/
 ChartOptionsSbc::ChartOptionsSbc( wxWindow *parent, ContextProps_ptr props, ChartConfig *cfg )
-	: ChartOptionsPanel( parent, props, cfg )
+	: ChartOptionsPanel( parent, props, ChartConfigId::Sbc, cfg )
 {
 	assert( cfg );
 

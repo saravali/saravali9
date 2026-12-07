@@ -34,13 +34,11 @@
 #ifndef _CONTEXTPROPERTIES_H_
 #define _CONTEXTPROPERTIES_H_
 
-#include "bootstrap.h"
 #include "constants.h"
 #include "Planet.h"
 #include "Viewpoint.h"
 
 #include <array>
-#include <list>
 #include <set>
 #include <vector>
 
@@ -50,7 +48,7 @@
 *
 * Context semantic is used
 * - globally in pure text mode and gdi mode
-* - per view in full graphical mode, so each view can its own context properties (e.g. data type or column groups)
+* - per view in full graphical mode, so each view has its own context properties (e.g. data type or column groups)
 *
 ******************************************************/
 class ContextProperties
@@ -66,8 +64,15 @@ public:
 
 	Viewpoint getEffectiveViewpoint( const Viewpoint &stickyVp ) const;
 
+	/**
+	* Returns a list of planets for the viven viewpoint. Only enabled planets are included - and exclude filter can
+	* reduce list as well.
+	*/
 	Planets getPlanets( const Viewpoint&, const std::set<FilterGroup> excludes = {} );
 
+	/**
+	* Toggles the enabled status for the given planet, i.e. enabled planets will be disabled and vice versa.
+	*/
 	void togglePlanetId( const PlanetId&, const Viewpoint& );
 
 	bool hasPlanetId( const PlanetId&, const Viewpoint& ) const;
@@ -79,22 +84,54 @@ public:
 	// column style
 	const std::vector<std::pair<ColumnGroup,bool>> &getColumnGroups( const Viewpoint &v ) const { return columnGroups[(int)v]; }
 
+	/**
+	* Overrides the whole column group configuration fot the given viewpoint.
+	*/
 	void setColumnGroups( const std::vector<std::pair<ColumnGroup,bool>> &groups, const Viewpoint &v )
 	{
 		assert_valid_enum<Viewpoint>( v );
 		columnGroups[(int)v] = groups;
 	}
  
+	/**
+	* Toggles the enabled status for the given column group, i.e. enabled group will be disabled and vice versa.
+	*/
 	void toggleColumnGroups( const ColumnGroup&, const Viewpoint& );
 
-	uint getSkin( const WidgetCategory& );
-	void setSkin( const WidgetCategory&, const uint &skin );
-	uint increaseSkin( const WidgetCategory&, const int& );
-	std::map<WidgetCategory, uint> &getSkins() { return skins; }
+	/**
+	* Returns the active skin for the given ChartConfigId.
+	*/
+	uint getSkin( const ChartConfigId& );
 
-	uint getGeometry( const WidgetCategory& );
-	void setGeometry( const WidgetCategory&, const uint& );
-	uint increaseGeometry( const WidgetCategory&, const int& );
+	/**
+	* Overrides the current skin for the given ChartConfigId (e.g. triggered by Shift+mouse wheel event).
+	*/
+	void setSkin( const ChartConfigId&, const uint &skin );
+
+	/**
+	* Increase the current skin for the given ChartConfigId by i items. Counting will wrap on the end of the list
+	* (i.e. is continued at the top item).
+	*/
+	uint increaseSkin( const ChartConfigId&, const int &i );
+
+	/**
+	* get the current geometry for the given category. This may by the item from gdiconfig (configured in ChartConflet)
+	* or the overriden one (e.g. if changed by mouse wheel event).
+	*/
+	uint getGeometry( const ChartConfigId& );
+
+	/**
+	* Override the geometry for the given category.
+	*/
+	void setGeometry( const ChartConfigId&, const uint& );
+
+public:
+
+	/**
+	* Increase the chart geometry by i items. Only matching geomtries
+	* are counted.
+	*/
+	uint increaseGeometry( const ChartConfigId&, const int &i );
 
 	bool isAnimated() const { return animated; }
 	void setAnimated( const bool &b ) { animated = b; }
@@ -157,9 +194,9 @@ private:
 
 	std::vector<std::pair<ColumnGroup,bool>> columnGroups[VIEWPOINT_ARRAY_SIZE];
 
-	std::map<WidgetCategory, uint> skins;
+	std::map<ChartConfigId, uint> skins;
 
-  std::map<WidgetCategory,uint> geoms;
+  std::map<ChartConfigId,uint> geoms;
 };
 
 

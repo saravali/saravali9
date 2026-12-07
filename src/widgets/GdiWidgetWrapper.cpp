@@ -33,6 +33,7 @@
 
 #include "GdiWidgetWrapper.h"
 
+#include "CategoryHelper.h"
 #include "ConfigLoaderImpls.h"
 #include "ContextProperties.h"
 #include "enumserializer.h"
@@ -215,7 +216,7 @@ void GdiWidgetWrapper::OnSize( wxSizeEvent &event )
 #endif
 
 	layoutValid = false;
-	Refresh();
+	//Refresh();
 	//event.Skip();
 }
 
@@ -235,6 +236,7 @@ void GdiWidgetWrapper::doPaint( Painter *painter, const MRect &refreshRect )
 	assert( widget );
 	StopWatch sw;
 	const WidgetCategory cat = getWidgetCategory();
+	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( cat );
 
 	if ( ! layoutValid )
 	{
@@ -251,10 +253,10 @@ void GdiWidgetWrapper::doPaint( Painter *painter, const MRect &refreshRect )
 
 	if( doPaintBackground )
 	{
-		const uint skinId = props->getSkin( cat );
+		const uint skinId = props->getSkin( chartConfigId );
 		const WidgetSkin &skin = WidgetSkinLoader::get()->getConfig( skinId );
 
-		debuglog << "GdiWidgetWrapper::onPaint category " << cat << " skin " <<  props->getSkin( cat )
+		debuglog << "GdiWidgetWrapper::onPaint chartConfigId " << chartConfigId << " skin " <<  props->getSkin( chartConfigId )
 			<< " brush ok " << skin.brush.isOk() << " brush transparent " << ( skin.brush.style != wxBRUSHSTYLE_TRANSPARENT )
 			<< " repaint background rect on " << refreshRect;
 

@@ -134,9 +134,6 @@ struct ViewPreferencesConfig : public Jsonable
 	// Hora widget
 	int horaTimezone = 0;
 
-	// printout conflet
-	int printoutConfletSelectedCategory = 0;
-
 	// chart preview Conflet
 	bool chartPreviewShowTransits = false;
 	int chartPreviewDivision = 1;
@@ -315,6 +312,8 @@ struct Gdiconfig : public Jsonable
 	void load();
 	void save();
 
+	ChartConfig *getChartConfig( const ChartConfigId& );
+
 	int getActiveNotebookTab( const wxString &key );
 	void setActiveNotebookTab( const wxString &key, const int &value );
 
@@ -323,20 +322,13 @@ struct Gdiconfig : public Jsonable
 
 	WesternAspectConfig westernAspects;
 
-  std::map<WidgetCategory,uint> skins;
-  std::map<WidgetCategory,uint> geoms;
-
 	ColorConfig colors;
 	ChartColorConfig chartColors;
 	BarDiagramConfig bardiagram;
 
 	int tableStyleId = 0;
 
-	ChartConfig chartWestern;
-	ChartConfig chartUranian;
-	ChartConfig chartVarga;
-	ChartConfig chartSbc;
-	ChartConfig chartUniversal;
+	std::map<ChartConfigId,ChartConfig> chartConfigs;
 
 	ViewPreferencesConfig prefs;
 	ViewConfig view;

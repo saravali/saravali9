@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: maitreya 6-fr 1.0\n"
 "Report-Msgid-Bugs-To: http://saravali.github.io/about.html\n"
-"POT-Creation-Date: 2026-11-26 07:28+0100\n"
+"POT-Creation-Date: 2026-12-07 14:06+0100\n"
 "PO-Revision-Date: 2012-07-20 13:12+0100\n"
 "Last-Translator: Luc Meche <eclipse@magic.fr>\n"
 "Language-Team: Lem <eclipse@magic.fr>\n"
@@ -182,7 +182,7 @@ msgstr "Fiancé"
 msgid "Bride"
 msgstr "Fiancée"
 
-#: src/astro/Ashtakoota.cpp:310 src/dialogs/Sidebar.cpp:876
+#: src/astro/Ashtakoota.cpp:310 src/dialogs/Sidebar.cpp:898
 msgid "Result"
 msgstr ""
 
@@ -655,7 +655,7 @@ msgid "Location"
 msgstr "Localité"
 
 #: src/astro/Ephemeris.cpp:735 src/astro/Shadbala.cpp:157
-#: src/dialogs/ChartOptionsWestern.cpp:92 src/dialogs/KalavelaConflet.cpp:77
+#: src/dialogs/ChartOptionsWestern.cpp:94 src/dialogs/KalavelaConflet.cpp:77
 #: src/dialogs/PlanetFilterDialog.cpp:78
 msgid "None"
 msgstr "Aucun"
@@ -756,8 +756,8 @@ msgstr "Conjonctions"
 #: src/astro/Formulary.cpp:111 src/astro/MatchWriter.cpp:202
 #: src/base/Lang.cpp:290 src/base/Lang.cpp:310
 #: src/dialogs/ChartColorConflet.cpp:156
-#: src/dialogs/ChartOptionsWestern.cpp:101 src/gui/MenuProvider.cpp:643
-#: src/gui/MenuProvider.cpp:788
+#: src/dialogs/ChartOptionsWestern.cpp:103 src/gui/MenuProvider.cpp:643
+#: src/gui/MenuProvider.cpp:790
 msgid "Planets"
 msgstr "Planètes"
 
@@ -930,12 +930,12 @@ msgid "filtered"
 msgstr "Filtre"
 
 #: src/astro/MatchWriter.cpp:207 src/astro/WesternAspect.cpp:432
-#: src/dialogs/Sidebar.cpp:648 src/dialogs/UranianControls.cpp:151
+#: src/dialogs/Sidebar.cpp:670 src/dialogs/UranianControls.cpp:151
 #: src/dialogs/WesternAspectConflet.cpp:153
 msgid "Orbis"
 msgstr "Orbe"
 
-#: src/astro/MatchWriter.cpp:208 src/dialogs/Sidebar.cpp:521
+#: src/astro/MatchWriter.cpp:208 src/dialogs/Sidebar.cpp:543
 msgid "Residuum"
 msgstr ""
 
@@ -945,7 +945,7 @@ msgstr ""
 msgid "deg/day"
 msgstr "Vitesse (deg/jour)"
 
-#: src/astro/MatchWriter.cpp:210 src/dialogs/Sidebar.cpp:509
+#: src/astro/MatchWriter.cpp:210 src/dialogs/Sidebar.cpp:531
 #: src/dialogs/UranianControls.cpp:172
 #, fuzzy
 msgid "Due Date"
@@ -1300,7 +1300,7 @@ msgstr ""
 
 #: src/astro/SpWriter.cpp:111 src/base/Commands.cpp:300 src/base/Lang.cpp:156
 #: src/base/Lang.cpp:222 src/dialogs/PlanetPropertyConflet.cpp:146
-#: src/dialogs/Sidebar.cpp:526 src/dialogs/ToolbarConflet.cpp:112
+#: src/dialogs/Sidebar.cpp:548 src/dialogs/ToolbarConflet.cpp:112
 #: src/widgets/AshtakavargaWidget.cpp:108 src/widgets/ShadbalaWidget.cpp:145
 msgid "Text"
 msgstr "Texte"
@@ -1466,7 +1466,7 @@ msgstr "Données de naissance"
 msgid "Pada Portion"
 msgstr "Part de portion"
 
-#: src/astro/TableWriter.cpp:776 src/base/ArabicPartBase.cpp:201
+#: src/astro/TableWriter.cpp:776 src/base/ArabicPartBase.cpp:204
 msgid "Influence"
 msgstr "Influence"
 
@@ -1652,8 +1652,8 @@ msgid "Direction"
 msgstr "Directions"
 
 #: src/astro/WesternAspect.cpp:396 src/astro/WesternAspect.cpp:412
-#: src/astro/WesternAspect.cpp:428 src/dialogs/ChartConflet.cpp:147
-#: src/dialogs/ChartConflet.cpp:160 src/dialogs/ChartOptionsVarga.cpp:77
+#: src/astro/WesternAspect.cpp:428 src/dialogs/ChartConflet.cpp:154
+#: src/dialogs/ChartConflet.cpp:167 src/dialogs/ChartOptionsVarga.cpp:77
 #: src/dialogs/PlanetConflet.cpp:95 src/dialogs/PlanetPropertyConflet.cpp:96
 #: src/dialogs/PlanetPropertyConflet.cpp:145
 msgid "Symbol"
@@ -1684,710 +1684,710 @@ msgstr "Source"
 msgid "No matching Yogas found."
 msgstr "Pas de Yoga correspondant"
 
-#: src/base/ArabicPartBase.cpp:70 src/base/ArabicPartBase.cpp:79
+#: src/base/ArabicPartBase.cpp:73 src/base/ArabicPartBase.cpp:82
 msgid "Fortune"
 msgstr "Fortune"
 
-#: src/base/ArabicPartBase.cpp:80
+#: src/base/ArabicPartBase.cpp:83
 msgid "Spirit"
 msgstr "Esprit"
 
-#: src/base/ArabicPartBase.cpp:81
+#: src/base/ArabicPartBase.cpp:84
 msgid "Victory"
 msgstr "Victoire"
 
-#: src/base/ArabicPartBase.cpp:82
+#: src/base/ArabicPartBase.cpp:85
 msgid "Valor and Bravery"
 msgstr "Valeur et bravoure"
 
-#: src/base/ArabicPartBase.cpp:83
+#: src/base/ArabicPartBase.cpp:86
 msgid "Mind and Administrators"
 msgstr "Esprit et administrateurs"
 
-#: src/base/ArabicPartBase.cpp:84
+#: src/base/ArabicPartBase.cpp:87
 msgid "Property and Goods"
 msgstr "Propriété et Biens"
 
-#: src/base/ArabicPartBase.cpp:85
+#: src/base/ArabicPartBase.cpp:88
 msgid "Siblings"
 msgstr "Fratries"
 
-#: src/base/ArabicPartBase.cpp:86
+#: src/base/ArabicPartBase.cpp:89
 msgid "Death of Siblings"
 msgstr "Mort des fratries"
 
-#: src/base/ArabicPartBase.cpp:87
+#: src/base/ArabicPartBase.cpp:90
 msgid "Death of Parents"
 msgstr "Mort des parents"
 
-#: src/base/ArabicPartBase.cpp:88
+#: src/base/ArabicPartBase.cpp:91
 msgid "Grandparents"
 msgstr "Grands-parents"
 
-#: src/base/ArabicPartBase.cpp:89
+#: src/base/ArabicPartBase.cpp:92
 msgid "Real Estate"
 msgstr "Immobilier"
 
-#: src/base/ArabicPartBase.cpp:90
+#: src/base/ArabicPartBase.cpp:93
 msgid "Children and Life"
 msgstr "Enfants et vie"
 
-#: src/base/ArabicPartBase.cpp:91
+#: src/base/ArabicPartBase.cpp:94
 msgid "Expected Birth"
 msgstr "Naissance attendue"
 
-#: src/base/ArabicPartBase.cpp:92
+#: src/base/ArabicPartBase.cpp:95
 msgid "Disease and Defects (1)"
 msgstr "Maladie et défauts (1)"
 
-#: src/base/ArabicPartBase.cpp:93
+#: src/base/ArabicPartBase.cpp:96
 msgid "Disease and Defects (2)"
 msgstr "Maladie et défauts (2)"
 
-#: src/base/ArabicPartBase.cpp:94
+#: src/base/ArabicPartBase.cpp:97
 msgid "Captivity"
 msgstr "Captivité"
 
-#: src/base/ArabicPartBase.cpp:95
+#: src/base/ArabicPartBase.cpp:98
 msgid "Servants"
 msgstr "Serviteurs"
 
-#: src/base/ArabicPartBase.cpp:96
+#: src/base/ArabicPartBase.cpp:99
 msgid "Partners"
 msgstr "Partenaires"
 
-#: src/base/ArabicPartBase.cpp:97
+#: src/base/ArabicPartBase.cpp:100
 msgid "Death"
 msgstr "Mort"
 
-#: src/base/ArabicPartBase.cpp:98
+#: src/base/ArabicPartBase.cpp:101
 msgid "Sickness and Murder"
 msgstr "Folie et meurtre"
 
-#: src/base/ArabicPartBase.cpp:99
+#: src/base/ArabicPartBase.cpp:102
 msgid "Danger, Violence and Debt"
 msgstr "Danger, violence et dette"
 
-#: src/base/ArabicPartBase.cpp:100
+#: src/base/ArabicPartBase.cpp:103
 msgid "Journeys"
 msgstr "Voyages"
 
-#: src/base/ArabicPartBase.cpp:101
+#: src/base/ArabicPartBase.cpp:104
 msgid "Travel by Water"
 msgstr "Voyage par mer"
 
-#: src/base/ArabicPartBase.cpp:102
+#: src/base/ArabicPartBase.cpp:105
 msgid "Faith, Trust and Belief"
 msgstr "Foi, confiance et croyance"
 
-#: src/base/ArabicPartBase.cpp:103
+#: src/base/ArabicPartBase.cpp:106
 msgid "Deep Reflection"
 msgstr "Réflexion profonde"
 
-#: src/base/ArabicPartBase.cpp:104
+#: src/base/ArabicPartBase.cpp:107
 msgid "Understanding and Wisdom"
 msgstr "Compréhension et sagesse"
 
-#: src/base/ArabicPartBase.cpp:105
+#: src/base/ArabicPartBase.cpp:108
 msgid "Fame and Recognition"
 msgstr "Renommée et reconnaissance"
 
-#: src/base/ArabicPartBase.cpp:106
+#: src/base/ArabicPartBase.cpp:109
 msgid "Rulers and Disassociation"
 msgstr "Gouvernants et dissociation"
 
-#: src/base/ArabicPartBase.cpp:107
+#: src/base/ArabicPartBase.cpp:110
 msgid "Father, Fate and Karma"
 msgstr "Père, Destin et Karma"
 
-#: src/base/ArabicPartBase.cpp:108
+#: src/base/ArabicPartBase.cpp:111
 msgid "Sudden Advancement"
 msgstr "Progrès soudain"
 
-#: src/base/ArabicPartBase.cpp:109
+#: src/base/ArabicPartBase.cpp:112
 msgid "Celebrity of Rank"
 msgstr "Célébrité de classe"
 
-#: src/base/ArabicPartBase.cpp:110
+#: src/base/ArabicPartBase.cpp:113
 msgid "Surgery and Accident"
 msgstr "Chirurgie et accident"
 
-#: src/base/ArabicPartBase.cpp:111
+#: src/base/ArabicPartBase.cpp:114
 msgid "Merchants and Their Work"
 msgstr "Marchands et leur travail"
 
-#: src/base/ArabicPartBase.cpp:112
+#: src/base/ArabicPartBase.cpp:115
 msgid "Merchandise (Exchange)"
 msgstr "Marchandise (commerce)"
 
-#: src/base/ArabicPartBase.cpp:113
+#: src/base/ArabicPartBase.cpp:116
 msgid "Mother"
 msgstr "Mère"
 
-#: src/base/ArabicPartBase.cpp:114
+#: src/base/ArabicPartBase.cpp:117
 msgid "Glory and Constancy"
 msgstr "Gloire et constance"
 
-#: src/base/ArabicPartBase.cpp:115
+#: src/base/ArabicPartBase.cpp:118
 msgid "Honorable Acquaintances"
 msgstr "Relations honorables"
 
-#: src/base/ArabicPartBase.cpp:116
+#: src/base/ArabicPartBase.cpp:119
 msgid "Success"
 msgstr "Succès"
 
-#: src/base/ArabicPartBase.cpp:117
+#: src/base/ArabicPartBase.cpp:120
 msgid "Worldliness"
 msgstr "Mondanités"
 
-#: src/base/ArabicPartBase.cpp:118
+#: src/base/ArabicPartBase.cpp:121
 msgid "Acquaintances"
 msgstr "Relations"
 
-#: src/base/ArabicPartBase.cpp:119
+#: src/base/ArabicPartBase.cpp:122
 msgid "Violence"
 msgstr "Violence"
 
-#: src/base/ArabicPartBase.cpp:120
+#: src/base/ArabicPartBase.cpp:123
 msgid "Liberty of Person"
 msgstr "Liberté personnelle"
 
-#: src/base/ArabicPartBase.cpp:121
+#: src/base/ArabicPartBase.cpp:124
 msgid "Praise and Acceptance"
 msgstr "Eloge et consentement"
 
-#: src/base/ArabicPartBase.cpp:122
+#: src/base/ArabicPartBase.cpp:125
 msgid "Enmity"
 msgstr "Inimitié"
 
-#: src/base/ArabicPartBase.cpp:123
+#: src/base/ArabicPartBase.cpp:126
 msgid "Bad Luck"
 msgstr "Malchance"
 
-#: src/base/ArabicPartBase.cpp:124
+#: src/base/ArabicPartBase.cpp:127
 msgid "Debilitated Bodies"
 msgstr "Corps affaiblis"
 
-#: src/base/ArabicPartBase.cpp:125
+#: src/base/ArabicPartBase.cpp:128
 msgid "Boldness and Violence"
 msgstr "Audace et violence"
 
-#: src/base/ArabicPartBase.cpp:126
+#: src/base/ArabicPartBase.cpp:129
 msgid "Trickery and Deceit"
 msgstr "Ruse et tromperie"
 
-#: src/base/ArabicPartBase.cpp:127
+#: src/base/ArabicPartBase.cpp:130
 msgid "Necessities"
 msgstr "Nécessités"
 
-#: src/base/ArabicPartBase.cpp:128
+#: src/base/ArabicPartBase.cpp:131
 msgid "Realization of Needs"
 msgstr "Réalisation des besoins"
 
-#: src/base/ArabicPartBase.cpp:129
+#: src/base/ArabicPartBase.cpp:132
 msgid "Retribution"
 msgstr "Rétribution"
 
-#: src/base/ArabicPartBase.cpp:130
+#: src/base/ArabicPartBase.cpp:133
 msgid "Children (Male)"
 msgstr "Enfants (mâles)"
 
-#: src/base/ArabicPartBase.cpp:131
+#: src/base/ArabicPartBase.cpp:134
 msgid "Children (Female)"
 msgstr "Enfants (femelles)"
 
-#: src/base/ArabicPartBase.cpp:132
+#: src/base/ArabicPartBase.cpp:135
 msgid "Play and Variety"
 msgstr "Jeu et diversité"
 
-#: src/base/ArabicPartBase.cpp:133
+#: src/base/ArabicPartBase.cpp:136
 msgid "Stability"
 msgstr "Stabilité"
 
-#: src/base/ArabicPartBase.cpp:134
+#: src/base/ArabicPartBase.cpp:137
 msgid "Speculation"
 msgstr "Spéculation"
 
-#: src/base/ArabicPartBase.cpp:135
+#: src/base/ArabicPartBase.cpp:138
 msgid "Art"
 msgstr "Art"
 
-#: src/base/ArabicPartBase.cpp:136
+#: src/base/ArabicPartBase.cpp:139
 msgid "Sexual Attraction"
 msgstr "Attirance sexuelle"
 
-#: src/base/ArabicPartBase.cpp:137
+#: src/base/ArabicPartBase.cpp:140
 msgid "Sex Drive and Stimulation"
 msgstr "Acte sexuel et stimulation"
 
-#: src/base/ArabicPartBase.cpp:138
+#: src/base/ArabicPartBase.cpp:141
 msgid "Passion"
 msgstr "Passion"
 
-#: src/base/ArabicPartBase.cpp:139
+#: src/base/ArabicPartBase.cpp:142
 msgid "Emotion and Affection"
 msgstr "Emotion et Affection"
 
-#: src/base/ArabicPartBase.cpp:140
+#: src/base/ArabicPartBase.cpp:143
 msgid "Most Perilous Year"
 msgstr "Année très dangereuse"
 
-#: src/base/ArabicPartBase.cpp:141
+#: src/base/ArabicPartBase.cpp:144
 msgid "Peril"
 msgstr "Péril"
 
-#: src/base/ArabicPartBase.cpp:142
+#: src/base/ArabicPartBase.cpp:145
 msgid "Occultism"
 msgstr "Occultisme"
 
-#: src/base/ArabicPartBase.cpp:143
+#: src/base/ArabicPartBase.cpp:146
 msgid "Commerce"
 msgstr "Commerce"
 
-#: src/base/ArabicPartBase.cpp:144
+#: src/base/ArabicPartBase.cpp:147
 msgid "Marriage Contracts"
 msgstr "Mariages"
 
-#: src/base/ArabicPartBase.cpp:145
+#: src/base/ArabicPartBase.cpp:148
 msgid "Travel by Land"
 msgstr "Voyage par terre"
 
-#: src/base/ArabicPartBase.cpp:146
+#: src/base/ArabicPartBase.cpp:149
 msgid "Travel by Air"
 msgstr "Voyage par air"
 
-#: src/base/ArabicPartBase.cpp:147
+#: src/base/ArabicPartBase.cpp:150
 msgid "Destiny"
 msgstr "Destinée"
 
-#: src/base/ArabicPartBase.cpp:148
+#: src/base/ArabicPartBase.cpp:151
 msgid "Vocation and Status"
 msgstr "Vocation et position"
 
-#: src/base/ArabicPartBase.cpp:149
+#: src/base/ArabicPartBase.cpp:152
 msgid "Honor, Nobility (Day)"
 msgstr "Honneur, noblesse (jour)"
 
-#: src/base/ArabicPartBase.cpp:150
+#: src/base/ArabicPartBase.cpp:153
 msgid "Honor, Nobility (Night)"
 msgstr "Honneur, noblesse (nuit)"
 
-#: src/base/ArabicPartBase.cpp:151
+#: src/base/ArabicPartBase.cpp:154
 msgid "Organization"
 msgstr "Organisation"
 
-#: src/base/ArabicPartBase.cpp:152
+#: src/base/ArabicPartBase.cpp:155
 msgid "Divorce"
 msgstr "Divorce"
 
-#: src/base/ArabicPartBase.cpp:153
+#: src/base/ArabicPartBase.cpp:156
 msgid "Ostracism and Loss"
 msgstr "Ostracisme et perte"
 
-#: src/base/ArabicPartBase.cpp:154
+#: src/base/ArabicPartBase.cpp:157
 msgid "Friends"
 msgstr "Amis"
 
-#: src/base/ArabicPartBase.cpp:155
+#: src/base/ArabicPartBase.cpp:158
 msgid "Tragedy and Brethren"
 msgstr "Tragédie et camarades"
 
-#: src/base/ArabicPartBase.cpp:156
+#: src/base/ArabicPartBase.cpp:159
 msgid "Race (Consciousness)"
 msgstr "Race (conscience)"
 
-#: src/base/ArabicPartBase.cpp:157
+#: src/base/ArabicPartBase.cpp:160
 msgid "Bondage and Slavery"
 msgstr "Asservissement et esclavage"
 
-#: src/base/ArabicPartBase.cpp:158
+#: src/base/ArabicPartBase.cpp:161
 msgid "Imprisonment and Sorrow"
 msgstr "Emprisonnelent et chagrin"
 
-#: src/base/ArabicPartBase.cpp:159
+#: src/base/ArabicPartBase.cpp:162
 msgid "Perversion"
 msgstr "Perversion"
 
-#: src/base/ArabicPartBase.cpp:160
+#: src/base/ArabicPartBase.cpp:163
 msgid "Self-Undoing"
 msgstr "Ruine personnelle"
 
-#: src/base/ArabicPartBase.cpp:161
+#: src/base/ArabicPartBase.cpp:164
 msgid "Treachery and Entrapment"
 msgstr "Traitrise et piège"
 
-#: src/base/ArabicPartBase.cpp:162
+#: src/base/ArabicPartBase.cpp:165
 msgid "Bereavement"
 msgstr "Deuil"
 
-#: src/base/ArabicPartBase.cpp:163
+#: src/base/ArabicPartBase.cpp:166
 msgid "Suicide (Yang)"
 msgstr "Suicide (Yang)"
 
-#: src/base/ArabicPartBase.cpp:164
+#: src/base/ArabicPartBase.cpp:167
 msgid "Suicide (Yin)"
 msgstr "Suicide (Yin)"
 
-#: src/base/ArabicPartBase.cpp:165
+#: src/base/ArabicPartBase.cpp:168
 msgid "Depression"
 msgstr "Dépression"
 
-#: src/base/ArabicPartBase.cpp:166
+#: src/base/ArabicPartBase.cpp:169
 msgid "Assassination (Yang)"
 msgstr "Assassinat (Yang)"
 
-#: src/base/ArabicPartBase.cpp:167
+#: src/base/ArabicPartBase.cpp:170
 msgid "Assassination (Yin)"
 msgstr "Assassinat (Yin)"
 
-#: src/base/ArabicPartBase.cpp:168
+#: src/base/ArabicPartBase.cpp:171
 msgid "Cancer (Disease)"
 msgstr "Cancer (maladie)"
 
-#: src/base/ArabicPartBase.cpp:169
+#: src/base/ArabicPartBase.cpp:172
 msgid "Catastrophe"
 msgstr "Catastrophe"
 
-#: src/base/ArabicPartBase.cpp:170
+#: src/base/ArabicPartBase.cpp:173
 msgid "Foolhardiness"
 msgstr "Témérité"
 
-#: src/base/ArabicPartBase.cpp:171
+#: src/base/ArabicPartBase.cpp:174
 msgid "Release and Luck"
 msgstr "Libération et chance"
 
-#: src/base/ArabicPartBase.cpp:172
+#: src/base/ArabicPartBase.cpp:175
 msgid "Benevolence and Assurance"
 msgstr "Bienveillance et conviction"
 
-#: src/base/ArabicPartBase.cpp:173
+#: src/base/ArabicPartBase.cpp:176
 msgid "Hope and Sensitivity"
 msgstr "Espoir et sensibilité"
 
-#: src/base/ArabicPartBase.cpp:174
+#: src/base/ArabicPartBase.cpp:177
 msgid "Aptness and Aloofness"
 msgstr "Justesse et réserve"
 
-#: src/base/ArabicPartBase.cpp:175
+#: src/base/ArabicPartBase.cpp:178
 msgid "Charm and Personality"
 msgstr "Charme et personnalité"
 
-#: src/base/ArabicPartBase.cpp:176
+#: src/base/ArabicPartBase.cpp:179
 msgid "Faith and Good Manners"
 msgstr "Foi et bonnes manières"
 
-#: src/base/ArabicPartBase.cpp:177
+#: src/base/ArabicPartBase.cpp:180
 msgid "Temperament"
 msgstr "Tempérament"
 
-#: src/base/ArabicPartBase.cpp:178
+#: src/base/ArabicPartBase.cpp:181
 msgid "Security and Treasure"
 msgstr "Sécurité et richesse"
 
-#: src/base/ArabicPartBase.cpp:179
+#: src/base/ArabicPartBase.cpp:182
 msgid "Originality"
 msgstr "Originalité"
 
-#: src/base/ArabicPartBase.cpp:180
+#: src/base/ArabicPartBase.cpp:183
 msgid "Eccentricity, Astrology"
 msgstr "Excentricité, astrologie"
 
-#: src/base/ArabicPartBase.cpp:181
+#: src/base/ArabicPartBase.cpp:184
 msgid "Divination"
 msgstr "Divination"
 
-#: src/base/ArabicPartBase.cpp:182
+#: src/base/ArabicPartBase.cpp:185
 msgid "Intrusion"
 msgstr "Intrusion"
 
-#: src/base/ArabicPartBase.cpp:183
+#: src/base/ArabicPartBase.cpp:186
 msgid "Negotiation"
 msgstr "Négotiation"
 
-#: src/base/ArabicPartBase.cpp:184
+#: src/base/ArabicPartBase.cpp:187
 msgid "Discord and Controversy"
 msgstr "Discorde et controverse"
 
-#: src/base/ArabicPartBase.cpp:185
+#: src/base/ArabicPartBase.cpp:188
 msgid "Coincidence"
 msgstr "Coincidence"
 
-#: src/base/ArabicPartBase.cpp:186
+#: src/base/ArabicPartBase.cpp:189
 msgid "Unpreparedness"
 msgstr "Impréparation"
 
-#: src/base/ArabicPartBase.cpp:187
+#: src/base/ArabicPartBase.cpp:190
 msgid "Popularity"
 msgstr "Popularité"
 
-#: src/base/ArabicPartBase.cpp:188
+#: src/base/ArabicPartBase.cpp:191
 msgid "Misunderstanding"
 msgstr "Malentendu"
 
-#: src/base/ArabicPartBase.cpp:189
+#: src/base/ArabicPartBase.cpp:192
 msgid "Sentiment and Marriage"
 msgstr "Sentiment et mariage"
 
-#: src/base/ArabicPartBase.cpp:190
+#: src/base/ArabicPartBase.cpp:193
 msgid "Loneliness"
 msgstr "Solitude"
 
-#: src/base/ArabicPartBase.cpp:191
+#: src/base/ArabicPartBase.cpp:194
 msgid "Success in Investment"
 msgstr "Succès financier"
 
-#: src/base/ArabicPartBase.cpp:192
+#: src/base/ArabicPartBase.cpp:195
 msgid "Frugality and Labor"
 msgstr "Frugalité et travail"
 
-#: src/base/ArabicPartBase.cpp:193
+#: src/base/ArabicPartBase.cpp:196
 msgid "Wastefulness"
 msgstr "Gaspillage"
 
-#: src/base/ArabicPartBase.cpp:194
+#: src/base/ArabicPartBase.cpp:197
 msgid "Vanity"
 msgstr "Vanité"
 
-#: src/base/ArabicPartBase.cpp:195
+#: src/base/ArabicPartBase.cpp:198
 msgid "Corruptness"
 msgstr "Corruption"
 
-#: src/base/ArabicPartBase.cpp:196
+#: src/base/ArabicPartBase.cpp:199
 msgid "Initiative"
 msgstr "Initiative"
 
-#: src/base/ArabicPartBase.cpp:197
+#: src/base/ArabicPartBase.cpp:200
 msgid "Memory"
 msgstr "Mémoire"
 
-#: src/base/ArabicPartBase.cpp:198
+#: src/base/ArabicPartBase.cpp:201
 msgid "Love, Beauty and Peace"
 msgstr "Amour, beauté et paix"
 
-#: src/base/ArabicPartBase.cpp:199
+#: src/base/ArabicPartBase.cpp:202
 msgid "Disinterest and Boredom"
 msgstr "Désintérêt et ennui"
 
-#: src/base/ArabicPartBase.cpp:200
+#: src/base/ArabicPartBase.cpp:203
 msgid "Accomplishment"
 msgstr "Accomplissement"
 
-#: src/base/ArabicPartBase.cpp:202
+#: src/base/ArabicPartBase.cpp:205
 msgid "Increase and Impression"
 msgstr "Croissance et empreinte"
 
-#: src/base/ArabicPartBase.cpp:203
+#: src/base/ArabicPartBase.cpp:206
 msgid "Caution"
 msgstr "Prudence"
 
-#: src/base/ArabicPartBase.cpp:204
+#: src/base/ArabicPartBase.cpp:207
 msgid "Timidity"
 msgstr "Timidité"
 
-#: src/base/ArabicPartBase.cpp:205
+#: src/base/ArabicPartBase.cpp:208
 msgid "Entertainment"
 msgstr "Divertissement"
 
-#: src/base/ArabicPartBase.cpp:206
+#: src/base/ArabicPartBase.cpp:209
 msgid "Bequest"
 msgstr "Legs"
 
-#: src/base/ArabicPartBase.cpp:207
+#: src/base/ArabicPartBase.cpp:210
 msgid "Genius"
 msgstr "Génie"
 
-#: src/base/ArabicPartBase.cpp:208
+#: src/base/ArabicPartBase.cpp:211
 msgid "Revelation"
 msgstr "Révélation"
 
-#: src/base/ArabicPartBase.cpp:209
+#: src/base/ArabicPartBase.cpp:212
 msgid "Delusion"
 msgstr "Illusion"
 
-#: src/base/ArabicPartBase.cpp:210
+#: src/base/ArabicPartBase.cpp:213
 msgid "Misinterpretation"
 msgstr "Contresens"
 
-#: src/base/ArabicPartBase.cpp:211
+#: src/base/ArabicPartBase.cpp:214
 msgid "Intellectuality"
 msgstr "Intellectualisation"
 
-#: src/base/ArabicPartBase.cpp:212 src/base/Lang.cpp:684 src/base/Lang.cpp:1393
+#: src/base/ArabicPartBase.cpp:215 src/base/Lang.cpp:684 src/base/Lang.cpp:1393
 #: src/dialogs/ChartColorConflet.cpp:182 src/dialogs/ChartColorConflet.cpp:207
 msgid "Earth"
 msgstr "Terre"
 
-#: src/base/ArabicPartBase.cpp:213 src/base/Lang.cpp:1399
+#: src/base/ArabicPartBase.cpp:216 src/base/Lang.cpp:1399
 #: src/dialogs/ChartColorConflet.cpp:184 src/dialogs/ChartColorConflet.cpp:209
 msgid "Water"
 msgstr "Eau"
 
-#: src/base/ArabicPartBase.cpp:214
+#: src/base/ArabicPartBase.cpp:217
 msgid "Air and Wind"
 msgstr "Air et vent"
 
-#: src/base/ArabicPartBase.cpp:215 src/base/Lang.cpp:1390
+#: src/base/ArabicPartBase.cpp:218 src/base/Lang.cpp:1390
 #: src/dialogs/ChartColorConflet.cpp:181 src/dialogs/ChartColorConflet.cpp:206
 msgid "Fire"
 msgstr "Feu"
 
-#: src/base/ArabicPartBase.cpp:216
+#: src/base/ArabicPartBase.cpp:219
 msgid "Clouds"
 msgstr "Nuages"
 
-#: src/base/ArabicPartBase.cpp:217
+#: src/base/ArabicPartBase.cpp:220
 msgid "Rains"
 msgstr "Pluie"
 
-#: src/base/ArabicPartBase.cpp:218
+#: src/base/ArabicPartBase.cpp:221
 msgid "Cold"
 msgstr "Froid"
 
-#: src/base/ArabicPartBase.cpp:219
+#: src/base/ArabicPartBase.cpp:222
 msgid "Wheat"
 msgstr "Blé"
 
-#: src/base/ArabicPartBase.cpp:220
+#: src/base/ArabicPartBase.cpp:223
 msgid "Barley and Meats"
 msgstr "Orge et viandes"
 
-#: src/base/ArabicPartBase.cpp:221
+#: src/base/ArabicPartBase.cpp:224
 msgid "Rice and Millet"
 msgstr "Riz et millet"
 
-#: src/base/ArabicPartBase.cpp:222
+#: src/base/ArabicPartBase.cpp:225
 msgid "Corn"
 msgstr "Maïs"
 
-#: src/base/ArabicPartBase.cpp:223
+#: src/base/ArabicPartBase.cpp:226
 msgid "Lentils, Iron, Pungents"
 msgstr "Lentilles, fer, épices"
 
-#: src/base/ArabicPartBase.cpp:224
+#: src/base/ArabicPartBase.cpp:227
 msgid "Beans and Onions"
 msgstr "Haricots et oignons"
 
-#: src/base/ArabicPartBase.cpp:225
+#: src/base/ArabicPartBase.cpp:228
 msgid "Chick Peas"
 msgstr "Pois-chiches"
 
-#: src/base/ArabicPartBase.cpp:226
+#: src/base/ArabicPartBase.cpp:229
 msgid "Sesame and Grapes"
 msgstr "Sésame et raisins"
 
-#: src/base/ArabicPartBase.cpp:227
+#: src/base/ArabicPartBase.cpp:230
 msgid "Sugar and Legumes"
 msgstr "Sucre et légumes"
 
-#: src/base/ArabicPartBase.cpp:228
+#: src/base/ArabicPartBase.cpp:231
 msgid "Honey"
 msgstr "Miel"
 
-#: src/base/ArabicPartBase.cpp:229
+#: src/base/ArabicPartBase.cpp:232
 msgid "Oils"
 msgstr "Huiles"
 
-#: src/base/ArabicPartBase.cpp:230
+#: src/base/ArabicPartBase.cpp:233
 msgid "Nuts and Flax"
 msgstr "Noix et lin"
 
-#: src/base/ArabicPartBase.cpp:231
+#: src/base/ArabicPartBase.cpp:234
 msgid "Olives"
 msgstr "Olives"
 
-#: src/base/ArabicPartBase.cpp:232
+#: src/base/ArabicPartBase.cpp:235
 msgid "Apricots and Peaches"
 msgstr "Abricots et pêches"
 
-#: src/base/ArabicPartBase.cpp:233
+#: src/base/ArabicPartBase.cpp:236
 msgid "Melons"
 msgstr "Melons"
 
-#: src/base/ArabicPartBase.cpp:234
+#: src/base/ArabicPartBase.cpp:237
 msgid "Salt"
 msgstr "Sel"
 
-#: src/base/ArabicPartBase.cpp:235
+#: src/base/ArabicPartBase.cpp:238
 msgid "Sweets"
 msgstr "Bonbons"
 
-#: src/base/ArabicPartBase.cpp:236
+#: src/base/ArabicPartBase.cpp:239
 msgid "Astrigents and Purgatives"
 msgstr "Astringents et purgatifs"
 
-#: src/base/ArabicPartBase.cpp:237
+#: src/base/ArabicPartBase.cpp:240
 msgid "Silk and Cotton"
 msgstr "Soie et coton"
 
-#: src/base/ArabicPartBase.cpp:238
+#: src/base/ArabicPartBase.cpp:241
 msgid "Purgatives (Bitter)"
 msgstr "Purgatifs (amers)"
 
-#: src/base/ArabicPartBase.cpp:239
+#: src/base/ArabicPartBase.cpp:242
 msgid "Purgatives (Acid)"
 msgstr "Purgatifs (acides)"
 
-#: src/base/ArabicPartBase.cpp:240
+#: src/base/ArabicPartBase.cpp:243
 msgid "Secrets"
 msgstr "Secrets"
 
-#: src/base/ArabicPartBase.cpp:241
+#: src/base/ArabicPartBase.cpp:244
 msgid "Information True/False"
 msgstr "Information vrai/faux"
 
-#: src/base/ArabicPartBase.cpp:242
+#: src/base/ArabicPartBase.cpp:245
 msgid "Injury to Business"
 msgstr "Accident du travail"
 
-#: src/base/ArabicPartBase.cpp:243
+#: src/base/ArabicPartBase.cpp:246
 msgid "Freedmen and Servants"
 msgstr "Affranchis et serviteurs"
 
-#: src/base/ArabicPartBase.cpp:244
+#: src/base/ArabicPartBase.cpp:247
 msgid "Employers"
 msgstr "Patrons"
 
-#: src/base/ArabicPartBase.cpp:245 src/base/Lang.cpp:841
+#: src/base/ArabicPartBase.cpp:248 src/base/Lang.cpp:841
 msgid "Marriage"
 msgstr "Mariage"
 
-#: src/base/ArabicPartBase.cpp:246
+#: src/base/ArabicPartBase.cpp:249
 msgid "Time for Action/Success"
 msgstr "Heure pour l'action/Succès"
 
-#: src/base/ArabicPartBase.cpp:247
+#: src/base/ArabicPartBase.cpp:250
 msgid "Time Occupied in Action"
 msgstr "Durée de l'Action"
 
-#: src/base/ArabicPartBase.cpp:248
+#: src/base/ArabicPartBase.cpp:251
 msgid "Dismissal and Resignation"
 msgstr "Rejet et résignation"
 
-#: src/base/ArabicPartBase.cpp:249
+#: src/base/ArabicPartBase.cpp:252
 msgid "Life/Death of Absentee"
 msgstr "Vie/mort des absents"
 
-#: src/base/ArabicPartBase.cpp:250
+#: src/base/ArabicPartBase.cpp:253
 msgid "Lost Animal (Light)"
 msgstr "Animal perdu (lumière)"
 
-#: src/base/ArabicPartBase.cpp:251
+#: src/base/ArabicPartBase.cpp:254
 msgid "Lost Animal (Dark)"
 msgstr "Animal perdu (ombre)"
 
-#: src/base/ArabicPartBase.cpp:252
+#: src/base/ArabicPartBase.cpp:255
 msgid "Lawsuit"
 msgstr "Procès"
 
-#: src/base/ArabicPartBase.cpp:253
+#: src/base/ArabicPartBase.cpp:256
 msgid "Decapitation"
 msgstr "Décapitation"
 
-#: src/base/ArabicPartBase.cpp:254
+#: src/base/ArabicPartBase.cpp:257
 msgid "Torture"
 msgstr "Torture"
 
-#: src/base/ArabicPartBase.cpp:255
+#: src/base/ArabicPartBase.cpp:258
 msgid "Lost Objects"
 msgstr "Objets perdus"
 
@@ -2429,7 +2429,7 @@ msgstr "Total annulaire"
 msgid "unknown"
 msgstr "Inconnu"
 
-#: src/base/ChartGeometry.cpp:628
+#: src/base/ChartGeometry.cpp:593
 #, fuzzy
 msgid "Unknown"
 msgstr "Inconnu"
@@ -2534,7 +2534,7 @@ msgstr "Vue résumé Varga"
 msgid "Shadbala"
 msgstr "Vue Shadbala"
 
-#: src/base/Commands.cpp:309 src/dialogs/ConfletFactory.cpp:160
+#: src/base/Commands.cpp:309
 #, fuzzy
 msgid "Universal Chart"
 msgstr "Universel"
@@ -2544,7 +2544,7 @@ msgstr "Universel"
 msgid "UniChart"
 msgstr "Carte"
 
-#: src/base/Commands.cpp:310 src/dialogs/PrintoutConflet.cpp:126
+#: src/base/Commands.cpp:310
 msgid "Western Chart"
 msgstr "Carte occidentale"
 
@@ -2572,7 +2572,7 @@ msgstr "Mi-points (%s)"
 msgid "EventFinder"
 msgstr ""
 
-#: src/base/Commands.cpp:317 src/dialogs/PrintoutConflet.cpp:127
+#: src/base/Commands.cpp:317
 #, fuzzy
 msgid "Uranian Chart"
 msgstr "Imprimer la carte"
@@ -3041,7 +3041,8 @@ msgstr "PPl"
 
 #: src/base/Lang.cpp:136 src/base/Lang.cpp:201
 #: src/dialogs/ChartOptionsUranian.cpp:86 src/dialogs/Sidebar.cpp:207
-#: src/dialogs/Sidebar.cpp:239 src/dialogs/Sidebar.cpp:317
+#: src/dialogs/Sidebar.cpp:237 src/dialogs/Sidebar.cpp:261
+#: src/dialogs/Sidebar.cpp:339
 #, fuzzy
 msgid "Events"
 msgstr "Evénement"
@@ -3166,7 +3167,8 @@ msgstr "Dasa (court)"
 msgid "Vedic"
 msgstr "Védique"
 
-#: src/base/Lang.cpp:287 src/dialogs/GeneralConfigConflet.cpp:85
+#: src/base/Lang.cpp:287 src/dialogs/ConfletFactory.cpp:467
+#: src/dialogs/GeneralConfigConflet.cpp:85
 msgid "Astronomical"
 msgstr "Astronomique"
 
@@ -4946,7 +4948,7 @@ msgstr "Conjonctions"
 msgid "Declination"
 msgstr "Déclinaison"
 
-#: src/base/Viewpoint.cpp:636 src/dialogs/Sidebar.cpp:518
+#: src/base/Viewpoint.cpp:636 src/dialogs/Sidebar.cpp:540
 #: src/dialogs/UranianControls.cpp:166
 msgid "Speed"
 msgstr ""
@@ -5058,7 +5060,7 @@ msgstr "Version"
 #: src/dialogs/CalculationConflet.cpp:104 src/dialogs/ChartColorConflet.cpp:159
 #: src/dialogs/ChartColorConflet.cpp:160 src/dialogs/ChartColorConflet.cpp:161
 #: src/dialogs/ChartColorConflet.cpp:162 src/dialogs/ChartColorConflet.cpp:163
-#: src/dialogs/ChartConflet.cpp:130 src/dialogs/ChartConflet.cpp:137
+#: src/dialogs/ChartConflet.cpp:137 src/dialogs/ChartConflet.cpp:144
 #: src/dialogs/FontConflet.cpp:105 src/dialogs/FontConflet.cpp:114
 #: src/dialogs/FontConflet.cpp:133 src/dialogs/FontConflet.cpp:152
 #: src/dialogs/GeneralConfigConflet.cpp:107
@@ -5072,14 +5074,15 @@ msgstr "Version"
 #: src/dialogs/MultipleViewConflet.cpp:77
 #: src/dialogs/MultipleViewConflet.cpp:78
 #: src/dialogs/MultipleViewConflet.cpp:79 src/dialogs/PageConflet.cpp:73
-#: src/dialogs/PrintoutConflet.cpp:136 src/dialogs/PrintoutConflet.cpp:144
-#: src/dialogs/PrintoutConflet.cpp:152 src/dialogs/StyleManagerDialog.cpp:69
-#: src/dialogs/TableStyleConflet.cpp:102 src/dialogs/TableStyleConflet.cpp:103
-#: src/dialogs/TableStyleConflet.cpp:104 src/dialogs/TableStyleConflet.cpp:105
-#: src/dialogs/UranianConflet.cpp:223 src/dialogs/YogaEditorPanel.cpp:115
-#: src/dialogs/YogaEditorPanel.cpp:128 src/widgets/DasaTreeWidget.cpp:89
-#: src/widgets/DasaTreeWidget.cpp:96 src/widgets/DasaTreeWidget.cpp:97
-#: src/widgets/DasaTreeWidget.cpp:98 src/widgets/DasaTreeWidget.cpp:99
+#: src/dialogs/PrintoutConflet.cpp:126 src/dialogs/PrintoutConflet.cpp:133
+#: src/dialogs/PrintoutConflet.cpp:141 src/dialogs/PrintoutConflet.cpp:149
+#: src/dialogs/StyleManagerDialog.cpp:69 src/dialogs/TableStyleConflet.cpp:102
+#: src/dialogs/TableStyleConflet.cpp:103 src/dialogs/TableStyleConflet.cpp:104
+#: src/dialogs/TableStyleConflet.cpp:105 src/dialogs/UranianConflet.cpp:223
+#: src/dialogs/YogaEditorPanel.cpp:115 src/dialogs/YogaEditorPanel.cpp:128
+#: src/widgets/DasaTreeWidget.cpp:89 src/widgets/DasaTreeWidget.cpp:96
+#: src/widgets/DasaTreeWidget.cpp:97 src/widgets/DasaTreeWidget.cpp:98
+#: src/widgets/DasaTreeWidget.cpp:99
 msgid "dummy"
 msgstr "Factice"
 
@@ -5506,7 +5509,7 @@ msgstr "Sampat"
 msgid "Select Builtin Ayanamsa"
 msgstr "Ayanamsa occidental"
 
-#: src/dialogs/BardiagramConflet.cpp:193 src/dialogs/ChartConflet.cpp:141
+#: src/dialogs/BardiagramConflet.cpp:193 src/dialogs/ChartConflet.cpp:148
 #, fuzzy
 msgid "Planet Style"
 msgstr "Haricots et oignons"
@@ -5546,7 +5549,7 @@ msgstr "Rayon de l'angle"
 
 #: src/dialogs/BardiagramConflet.cpp:233 src/dialogs/BasedataConflet.cpp:87
 #: src/dialogs/ChartColorConflet.cpp:174 src/dialogs/ChartColorConflet.cpp:199
-#: src/dialogs/ChartColorConflet.cpp:224 src/dialogs/ChartPreviewPanel.cpp:277
+#: src/dialogs/ChartColorConflet.cpp:224 src/dialogs/ChartPreviewPanel.cpp:278
 #: src/dialogs/PlanetConflet.cpp:148 src/dialogs/PlanetPropertyConflet.cpp:165
 #: src/dialogs/TableStyleConflet.cpp:164
 #: src/dialogs/UranianAspectConflet.cpp:173
@@ -5787,7 +5790,7 @@ msgid "Tropical (None)"
 msgstr "Graphique"
 
 #: src/dialogs/ChartColorConflet.cpp:178
-#: src/dialogs/ChartOptionsWestern.cpp:103
+#: src/dialogs/ChartOptionsWestern.cpp:105
 msgid "Signs"
 msgstr "Signes"
 
@@ -5801,84 +5804,84 @@ msgstr ""
 msgid "Change Brush ..."
 msgstr "Changer les pays..."
 
-#: src/dialogs/ChartColorConflet.cpp:203 src/dialogs/Sidebar.cpp:634
+#: src/dialogs/ChartColorConflet.cpp:203 src/dialogs/Sidebar.cpp:656
 msgid "Houses"
 msgstr "Maisons"
 
-#: src/dialogs/ChartConflet.cpp:123
+#: src/dialogs/ChartConflet.cpp:130
 #, fuzzy
 msgid "General Configuration"
 msgstr "Sauvegarder Configuration"
 
-#: src/dialogs/ChartConflet.cpp:127 src/dialogs/PrintoutConflet.cpp:133
+#: src/dialogs/ChartConflet.cpp:134 src/dialogs/PrintoutConflet.cpp:130
 #: src/gui/MenuProvider.cpp:655 src/gui/MenuProvider.cpp:734
 msgid "Geometry"
 msgstr ""
 
-#: src/dialogs/ChartConflet.cpp:134 src/dialogs/PrintoutConflet.cpp:141
-#: src/gui/MenuProvider.cpp:649 src/gui/MenuProvider.cpp:765
+#: src/dialogs/ChartConflet.cpp:141 src/dialogs/PrintoutConflet.cpp:138
+#: src/gui/MenuProvider.cpp:649 src/gui/MenuProvider.cpp:767
 msgid "Skin"
 msgstr "Apparence"
 
-#: src/dialogs/ChartConflet.cpp:144 src/dialogs/PlanetConflet.cpp:92
+#: src/dialogs/ChartConflet.cpp:151 src/dialogs/PlanetConflet.cpp:92
 #: src/dialogs/PlanetPropertyConflet.cpp:93
 #: src/dialogs/PlanetPropertyConflet.cpp:158
 #, fuzzy
 msgid "Short Text"
 msgstr "Enregistrer texte"
 
-#: src/dialogs/ChartConflet.cpp:145 src/dialogs/PlanetConflet.cpp:93
+#: src/dialogs/ChartConflet.cpp:152 src/dialogs/PlanetConflet.cpp:93
 #: src/dialogs/PlanetPropertyConflet.cpp:94
 #: src/dialogs/PlanetPropertyConflet.cpp:159
 #, fuzzy
 msgid "Medium Text"
 msgstr "Moyen"
 
-#: src/dialogs/ChartConflet.cpp:146 src/dialogs/PlanetConflet.cpp:94
+#: src/dialogs/ChartConflet.cpp:153 src/dialogs/PlanetConflet.cpp:94
 #: src/dialogs/PlanetPropertyConflet.cpp:95
 #: src/dialogs/PlanetPropertyConflet.cpp:160
 #, fuzzy
 msgid "Long Text"
 msgstr "Enregistrer texte"
 
-#: src/dialogs/ChartConflet.cpp:152 src/dialogs/FontConflet.cpp:139
+#: src/dialogs/ChartConflet.cpp:159 src/dialogs/FontConflet.cpp:139
 #, fuzzy
 msgid "Font Size"
 msgstr "Taille Horizontale"
 
-#: src/dialogs/ChartConflet.cpp:156
+#: src/dialogs/ChartConflet.cpp:163
 #, fuzzy
 msgid "Retrogression Style"
 msgstr "Montrer rétrogrades (R)"
 
-#: src/dialogs/ChartConflet.cpp:159 src/dialogs/ChartOptionsUranian.cpp:78
+#: src/dialogs/ChartConflet.cpp:166 src/dialogs/ChartOptionsUranian.cpp:78
 #: src/dialogs/ChartOptionsVarga.cpp:95
 msgid "Nothing"
 msgstr "Rien"
 
-#: src/dialogs/ChartConflet.cpp:161
+#: src/dialogs/ChartConflet.cpp:168
 #, fuzzy
 msgid "Planet+R"
 msgstr "Planète"
 
-#: src/dialogs/ChartConflet.cpp:162
+#: src/dialogs/ChartConflet.cpp:169
 #, fuzzy
 msgid "(Planet)"
 msgstr "Planète"
 
-#: src/dialogs/ChartConflet.cpp:167
+#: src/dialogs/ChartConflet.cpp:174
 msgid "Behavior on Mouseover"
 msgstr ""
 
-#: src/dialogs/ChartConflet.cpp:169
+#: src/dialogs/ChartConflet.cpp:176
 msgid "Highlight"
 msgstr ""
 
-#: src/dialogs/ChartConflet.cpp:173
+#: src/dialogs/ChartConflet.cpp:180
 msgid "Zoom"
 msgstr "Zoom"
 
-#: src/dialogs/ChartConflet.cpp:177 src/dialogs/UranianConflet.cpp:194
+#: src/dialogs/ChartConflet.cpp:184 src/dialogs/UranianConflet.cpp:194
 msgid "%"
 msgstr ""
 
@@ -6058,100 +6061,100 @@ msgstr ""
 msgid "Include Angles in Aspects"
 msgstr "Objets"
 
-#: src/dialogs/ChartOptionsWestern.cpp:66
+#: src/dialogs/ChartOptionsWestern.cpp:68
 #, fuzzy
 msgid "Western Chart Options"
 msgstr "Carte occidentale"
 
-#: src/dialogs/ChartOptionsWestern.cpp:70
+#: src/dialogs/ChartOptionsWestern.cpp:72
 #, fuzzy
 msgid "Chart Orientation"
 msgstr "Orientation"
 
-#: src/dialogs/ChartOptionsWestern.cpp:73
+#: src/dialogs/ChartOptionsWestern.cpp:75
 #, fuzzy
 msgid "Ascendant left"
 msgstr "Seulement l'ascendant"
 
-#: src/dialogs/ChartOptionsWestern.cpp:74
+#: src/dialogs/ChartOptionsWestern.cpp:76
 msgid "1st House left"
 msgstr ""
 
-#: src/dialogs/ChartOptionsWestern.cpp:75
+#: src/dialogs/ChartOptionsWestern.cpp:77
 #, fuzzy
 msgid "Meridian top"
 msgstr "Meridien"
 
-#: src/dialogs/ChartOptionsWestern.cpp:76
+#: src/dialogs/ChartOptionsWestern.cpp:78
 #, fuzzy
 msgid "0 Aries top"
 msgstr "Bélier 0"
 
-#: src/dialogs/ChartOptionsWestern.cpp:77
+#: src/dialogs/ChartOptionsWestern.cpp:79
 #, fuzzy
 msgid "15 Aries top"
 msgstr "Bélier 0"
 
-#: src/dialogs/ChartOptionsWestern.cpp:78
+#: src/dialogs/ChartOptionsWestern.cpp:80
 #, fuzzy
 msgid "0 Cancer top"
 msgstr "Cancer 0"
 
-#: src/dialogs/ChartOptionsWestern.cpp:79
+#: src/dialogs/ChartOptionsWestern.cpp:81
 #, fuzzy
 msgid "15 Cancer top"
 msgstr "Cancer 0"
 
-#: src/dialogs/ChartOptionsWestern.cpp:80
+#: src/dialogs/ChartOptionsWestern.cpp:82
 msgid "0 Leo top"
 msgstr ""
 
-#: src/dialogs/ChartOptionsWestern.cpp:81
+#: src/dialogs/ChartOptionsWestern.cpp:83
 #, fuzzy
 msgid "0 Libra top"
 msgstr "Balance 0"
 
-#: src/dialogs/ChartOptionsWestern.cpp:82
+#: src/dialogs/ChartOptionsWestern.cpp:84
 #, fuzzy
 msgid "15 Libra top"
 msgstr "Balance 0"
 
-#: src/dialogs/ChartOptionsWestern.cpp:83
+#: src/dialogs/ChartOptionsWestern.cpp:85
 #, fuzzy
 msgid "0 Capricorn top"
 msgstr "Capricorne 0"
 
-#: src/dialogs/ChartOptionsWestern.cpp:84
+#: src/dialogs/ChartOptionsWestern.cpp:86
 #, fuzzy
 msgid "15 Capricorn top"
 msgstr "Capricorne 0"
 
-#: src/dialogs/ChartOptionsWestern.cpp:89
+#: src/dialogs/ChartOptionsWestern.cpp:91
 #, fuzzy
 msgid "House Number Style"
 msgstr "Système domification"
 
-#: src/dialogs/ChartOptionsWestern.cpp:93
+#: src/dialogs/ChartOptionsWestern.cpp:95
 #, fuzzy
 msgid "Arabic"
 msgstr "Parts Arabes"
 
-#: src/dialogs/ChartOptionsWestern.cpp:94
+#: src/dialogs/ChartOptionsWestern.cpp:96
 #, fuzzy
 msgid "Roman"
 msgstr "Roumain"
 
-#: src/dialogs/ChartOptionsWestern.cpp:99
+#: src/dialogs/ChartOptionsWestern.cpp:101
 #, fuzzy
 msgid "Use Colors for"
 msgstr "Utiliser les couleurs pour les symboles planétaires"
 
-#: src/dialogs/ChartOptionsWestern.cpp:105
+#: src/dialogs/ChartOptionsWestern.cpp:107
 #, fuzzy
 msgid "House Numbers"
 msgstr "Système domification"
 
-#: src/dialogs/ChartPreviewPanel.cpp:94
+#: src/dialogs/ChartPreviewPanel.cpp:95
 #, fuzzy
 msgid "Show Secondary Chart"
 msgstr "Afficher dans la carte"
@@ -6216,7 +6219,7 @@ msgstr "Chercher localité"
 msgid "Toolbar"
 msgstr "Barre d'outils"
 
-#: src/dialogs/ConfletFactory.cpp:100 src/dialogs/ConfletFactory.cpp:416
+#: src/dialogs/ConfletFactory.cpp:100 src/dialogs/ConfletFactory.cpp:421
 #, fuzzy
 msgid "Printout"
 msgstr "Imprimer"
@@ -6259,7 +6262,7 @@ msgstr "Diagramme Rasi"
 msgid "Fonts"
 msgstr "Polices"
 
-#: src/dialogs/ConfletFactory.cpp:128 src/dialogs/PrintoutConflet.cpp:149
+#: src/dialogs/ConfletFactory.cpp:128 src/dialogs/PrintoutConflet.cpp:146
 #, fuzzy
 msgid "Table Style"
 msgstr "Style"
@@ -6284,7 +6287,7 @@ msgstr "Données de base"
 msgid "Varga Charts"
 msgstr "Carte Varga"
 
-#: src/dialogs/ConfletFactory.cpp:136 src/dialogs/PrintoutConflet.cpp:128
+#: src/dialogs/ConfletFactory.cpp:136
 #, fuzzy
 msgid "Sarvatobhadra Chart"
 msgstr "Montrer dans la carte Sarvatobhadra"
@@ -6294,8 +6297,8 @@ msgid "Western Planets"
 msgstr "Planètes occidentales"
 
 #: src/dialogs/ConfletFactory.cpp:143 src/dialogs/ConfletFactory.cpp:151
-#: src/dialogs/Sidebar.cpp:199 src/dialogs/Sidebar.cpp:230
-#: src/dialogs/Sidebar.cpp:309
+#: src/dialogs/Sidebar.cpp:199 src/dialogs/Sidebar.cpp:229
+#: src/dialogs/Sidebar.cpp:252 src/dialogs/Sidebar.cpp:331
 msgid "Chart"
 msgstr "Carte"
 
@@ -6304,45 +6307,46 @@ msgstr "Carte"
 msgid "Uranian Planets"
 msgstr "Transits"
 
-#: src/dialogs/ConfletFactory.cpp:155 src/dialogs/MiscellaneousConflet.cpp:68
-msgid "Miscellaneous"
-msgstr "Divers"
-
-#: src/dialogs/ConfletFactory.cpp:156
+#: src/dialogs/ConfletFactory.cpp:155
 #, fuzzy
 msgid "Astronomical Planets"
 msgstr "Astronomique"
 
-#: src/dialogs/ConfletFactory.cpp:157
+#: src/dialogs/ConfletFactory.cpp:156
 #, fuzzy
 msgid "Astronomical Calculation"
 msgstr "Astronomique"
 
-#: src/dialogs/ConfletFactory.cpp:158
+#: src/dialogs/ConfletFactory.cpp:157
 #, fuzzy
 msgid "Astronomical Planet Properties"
 msgstr "Astronomique"
 
-#: src/dialogs/ConfletFactory.cpp:159
+#: src/dialogs/ConfletFactory.cpp:158
 #, fuzzy
 msgid "Astronomical Base Data"
 msgstr "Astronomique"
 
-#: src/dialogs/ConfletFactory.cpp:431
+#: src/dialogs/ConfletFactory.cpp:160 src/dialogs/ConfletFactory.cpp:473
+#: src/dialogs/MiscellaneousConflet.cpp:68
+msgid "Miscellaneous"
+msgstr "Divers"
+
+#: src/dialogs/ConfletFactory.cpp:436
 msgid "User Interface"
 msgstr ""
 
-#: src/dialogs/ConfletFactory.cpp:438
+#: src/dialogs/ConfletFactory.cpp:443
 #, fuzzy
 msgid "Vedic Tradition"
 msgstr "Noms des signes"
 
-#: src/dialogs/ConfletFactory.cpp:446
+#: src/dialogs/ConfletFactory.cpp:451
 #, fuzzy
 msgid "Western Tradition"
 msgstr "Carte occidentale"
 
-#: src/dialogs/ConfletFactory.cpp:454
+#: src/dialogs/ConfletFactory.cpp:459
 #, fuzzy
 msgid "Uranian Tradition"
 msgstr "Options graphiques"
@@ -6461,7 +6465,7 @@ msgstr ""
 msgid "Choose a directory"
 msgstr "Choisissez un répertoire"
 
-#: src/dialogs/ExportDialog.cpp:58 src/widgets/BasicWidget.cpp:1153
+#: src/dialogs/ExportDialog.cpp:58 src/widgets/BasicWidget.cpp:1183
 msgid "Export Picture"
 msgstr "Export Image"
 
@@ -7040,7 +7044,7 @@ msgstr "Tout"
 msgid "Matching Side"
 msgstr "Correspondance"
 
-#: src/dialogs/PlanetFilterDialog.cpp:91 src/dialogs/Sidebar.cpp:627
+#: src/dialogs/PlanetFilterDialog.cpp:91 src/dialogs/Sidebar.cpp:649
 msgid "Both"
 msgstr "les deux"
 
@@ -7069,8 +7073,8 @@ msgstr "Filtrer"
 msgid "Configure active planets"
 msgstr "Filtrer"
 
-#: src/dialogs/PlanetPropertyConflet.cpp:80 src/dialogs/Sidebar.cpp:502
-#: src/gui/MenuProvider.cpp:661 src/gui/MenuProvider.cpp:810
+#: src/dialogs/PlanetPropertyConflet.cpp:80 src/dialogs/Sidebar.cpp:524
+#: src/gui/MenuProvider.cpp:661 src/gui/MenuProvider.cpp:812
 msgid "Columns"
 msgstr "Colonnes"
 
@@ -7212,14 +7216,11 @@ msgid "Chart Styles"
 msgstr "Droite"
 
 #: src/dialogs/PrintoutConflet.cpp:123
-msgid "Category"
-msgstr ""
+#, fuzzy
+msgid "Chart Type"
+msgstr "Type de carte"
 
-#: src/dialogs/PrintoutConflet.cpp:129
-msgid "Varga Chart"
-msgstr "Carte Varga"
-
-#: src/dialogs/PrintoutConflet.cpp:157
+#: src/dialogs/PrintoutConflet.cpp:154
 msgid "Print Test Page"
 msgstr ""
 
@@ -7236,9 +7237,9 @@ msgid "Move current item down"
 msgstr "Déplacer Yoga actuel vers le bas"
 
 #: src/dialogs/Sidebar.cpp:143 src/dialogs/Sidebar.cpp:182
-#: src/dialogs/Sidebar.cpp:253 src/dialogs/Sidebar.cpp:272
-#: src/dialogs/Sidebar.cpp:291 src/dialogs/Sidebar.cpp:332
-#: src/dialogs/Sidebar.cpp:350 src/dialogs/Sidebar.cpp:368
+#: src/dialogs/Sidebar.cpp:275 src/dialogs/Sidebar.cpp:294
+#: src/dialogs/Sidebar.cpp:313 src/dialogs/Sidebar.cpp:354
+#: src/dialogs/Sidebar.cpp:372 src/dialogs/Sidebar.cpp:390
 msgid "Options"
 msgstr "Options"
 
@@ -7253,10 +7254,10 @@ msgstr "Options de calcul"
 msgid "Update"
 msgstr "Date événement"
 
-#: src/dialogs/Sidebar.cpp:215 src/dialogs/Sidebar.cpp:247
-#: src/dialogs/Sidebar.cpp:266 src/dialogs/Sidebar.cpp:284
-#: src/dialogs/Sidebar.cpp:302 src/dialogs/Sidebar.cpp:362
-#: src/dialogs/Sidebar.cpp:379
+#: src/dialogs/Sidebar.cpp:215 src/dialogs/Sidebar.cpp:245
+#: src/dialogs/Sidebar.cpp:269 src/dialogs/Sidebar.cpp:288
+#: src/dialogs/Sidebar.cpp:306 src/dialogs/Sidebar.cpp:324
+#: src/dialogs/Sidebar.cpp:384 src/dialogs/Sidebar.cpp:401
 #, fuzzy
 msgid "Display filter"
 msgstr "Affichage des aspects"
@@ -7266,98 +7267,98 @@ msgstr "Affichage des aspects"
 msgid "Offset"
 msgstr "Décalage fuseau horaire"
 
-#: src/dialogs/Sidebar.cpp:325 src/dialogs/Sidebar.cpp:343
+#: src/dialogs/Sidebar.cpp:347 src/dialogs/Sidebar.cpp:365
 #, fuzzy
 #| msgid "Filter"
 msgid "Filters"
 msgstr "Filtre"
 
-#: src/dialogs/Sidebar.cpp:466
+#: src/dialogs/Sidebar.cpp:488
 #, fuzzy
 msgid "Include Antiscia"
 msgstr "Objets"
 
-#: src/dialogs/Sidebar.cpp:469
+#: src/dialogs/Sidebar.cpp:491
 #, fuzzy
 msgid "LR Permutations"
 msgstr "Rétribution"
 
-#: src/dialogs/Sidebar.cpp:486
+#: src/dialogs/Sidebar.cpp:508
 msgid "Activate Offset"
-msgstr ""
-
-#: src/dialogs/Sidebar.cpp:513
-#, fuzzy
-msgid "Show Time in Due Date"
-msgstr "Afficher dans la carte"
-
-#: src/dialogs/Sidebar.cpp:522
-msgid "Roles"
 msgstr ""
 
 #: src/dialogs/Sidebar.cpp:535
 #, fuzzy
+msgid "Show Time in Due Date"
+msgstr "Afficher dans la carte"
+
+#: src/dialogs/Sidebar.cpp:544
+msgid "Roles"
+msgstr ""
+
+#: src/dialogs/Sidebar.cpp:557
+#, fuzzy
 msgid "Pp Options"
 msgstr "Options"
 
-#: src/dialogs/Sidebar.cpp:536
+#: src/dialogs/Sidebar.cpp:558
 #, fuzzy
 #| msgid "Longitude"
 msgid "Show Longitude"
 msgstr "Longitude"
 
-#: src/dialogs/Sidebar.cpp:537
+#: src/dialogs/Sidebar.cpp:559
 #, fuzzy
 msgid "Show Score"
 msgstr "Montrer les aspects"
 
-#: src/dialogs/Sidebar.cpp:560 src/widgets/EventFinderWidget.cpp:189
+#: src/dialogs/Sidebar.cpp:582 src/widgets/EventFinderWidget.cpp:189
 #: src/widgets/EventFinderWidget.cpp:237
 #, fuzzy
 #| msgid "Start Date"
 msgid "Start Update"
 msgstr "Date Début"
 
-#: src/dialogs/Sidebar.cpp:599
+#: src/dialogs/Sidebar.cpp:621
 msgid "Dial"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:607 src/dialogs/UranianConflet.cpp:298
+#: src/dialogs/Sidebar.cpp:629 src/dialogs/UranianConflet.cpp:298
 #: src/dialogs/UranianControls.cpp:160 src/dialogs/UranianControls.cpp:478
 #: src/gui/ToolPanel.cpp:273
 msgid "Division"
 msgstr "Division"
 
-#: src/dialogs/Sidebar.cpp:615
+#: src/dialogs/Sidebar.cpp:637
 msgid "Order"
 msgstr "Ordre"
 
-#: src/dialogs/Sidebar.cpp:622
+#: src/dialogs/Sidebar.cpp:644
 #, fuzzy
 msgid "Progression Mode"
 msgstr "Progressif"
 
-#: src/dialogs/Sidebar.cpp:625
+#: src/dialogs/Sidebar.cpp:647
 #, fuzzy
 msgid "Radix-Progression"
 msgstr "Montrer rétrogrades (R)"
 
-#: src/dialogs/Sidebar.cpp:626
+#: src/dialogs/Sidebar.cpp:648
 #, fuzzy
 msgid "Progression only"
 msgstr "Progressif"
 
-#: src/dialogs/Sidebar.cpp:653
+#: src/dialogs/Sidebar.cpp:675
 #, fuzzy
 msgid "min"
 msgstr "Gémeaux"
 
-#: src/dialogs/Sidebar.cpp:876
+#: src/dialogs/Sidebar.cpp:898
 #, fuzzy
 msgid "matches"
 msgstr "Correspondance"
 
-#: src/dialogs/Sidebar.cpp:880
+#: src/dialogs/Sidebar.cpp:902
 #, fuzzy
 msgid "WARN: too many matches"
 msgstr "Pas de correspondance"
@@ -8104,7 +8105,7 @@ msgid "&Help"
 msgstr "&Aide"
 
 #: src/gui/MenuProvider.cpp:579 src/gui/MenuProvider.cpp:608
-#: src/gui/MenuProvider.cpp:899
+#: src/gui/MenuProvider.cpp:901
 msgid "New View"
 msgstr "Nouvelle vue"
 
@@ -8255,21 +8256,21 @@ msgstr "Diagramme Rasi"
 msgid "Pinda Diagram"
 msgstr "Diagramme Pinda"
 
-#: src/widgets/BasicWidget.cpp:1029
+#: src/widgets/BasicWidget.cpp:1059
 #, fuzzy
 msgid "Export as Pdf"
 msgstr "Export Image"
 
-#: src/widgets/BasicWidget.cpp:1112
+#: src/widgets/BasicWidget.cpp:1142
 #, fuzzy
 msgid "Image exported to clipboard"
 msgstr "Texte exporté vers %s"
 
-#: src/widgets/BasicWidget.cpp:1172
+#: src/widgets/BasicWidget.cpp:1202
 msgid "Cannot export image, wrong image extension"
 msgstr ""
 
-#: src/widgets/BasicWidget.cpp:1184
+#: src/widgets/BasicWidget.cpp:1214
 #, fuzzy
 msgid "Image exported to"
 msgstr "Texte exporté vers %s"
@@ -8427,6 +8428,9 @@ msgstr "Tous les groupes"
 #: src/widgets/YogaWidget.cpp:84
 msgid "All Sources"
 msgstr "Toutes les sources"
+
+#~ msgid "Varga Chart"
+#~ msgstr "Carte Varga"
 
 #, fuzzy
 #~ msgid "Shifted Charts"
@@ -9110,10 +9114,6 @@ msgstr "Toutes les sources"
 
 #~ msgid "Url"
 #~ msgstr "Url"
-
-#, fuzzy
-#~ msgid "Chart Type"
-#~ msgstr "Type de carte"
 
 #~ msgid "Compiled by"
 #~ msgstr "Compilé par"

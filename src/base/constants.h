@@ -342,6 +342,18 @@ enum class UranianMatchFormat
 	Last = Numbers
 };
 
+enum class ChartConfigId
+{
+	// json:enum
+  None = -1,
+  Western = 0,
+  Uranian,
+	Varga,
+  Sbc,
+  First = Western,
+  Last = Sbc
+};
+
 enum class TermId
 {
 	// json:enum

@@ -109,10 +109,9 @@ enum class ConfletId
 	AstronomicalPlanets,
 	AstronomicalPlanetProperties,
 	AstronomicalBasedata,
-	UniversalChart,
 
 	First = General,
-	Last = UniversalChart
+	Last = AstronomicalBasedata,
 };
 
 /*************************************************//**

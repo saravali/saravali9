@@ -33,6 +33,7 @@
 
 #include "ChartPreviewPanel.h"
 
+#include "CategoryHelper.h"
 #include "ChartGeometry.h"
 #include "ConfigListItems.h"
 #include "ContextProperties.h"
@@ -60,16 +61,16 @@ extern Gdiconfig *gdiconfig;
 **
 ******************************************************/
 ChartPreviewPanel::ChartPreviewPanel( wxWindow* parent, ContextProps_ptr props,
-	ChartConfig* chartConfig, const WidgetCategory &category )
+	ChartConfig* chartConfig, const ChartConfigId &chartConfigId )
 	: wxPanel( parent, wxID_ANY, wxDefaultPosition, wxDefaultSize,
 			wxTAB_TRAVERSAL | wxBORDER_SUNKEN | wxFULL_REPAINT_ON_RESIZE ),
 			props( props ),
-			category( category ),
-	cfg( chartConfig )
+			cfg( chartConfig ),
+			chartConfigId( chartConfigId )
 {
 	directionExpert = new DirectionExpert( props );
 
-	if ( category == WidgetCategory::UranianChart )
+	if ( chartConfigId == ChartConfigId::Uranian )
 	{
 		usection = new UranianSection;
 	}
@@ -79,11 +80,11 @@ ChartPreviewPanel::ChartPreviewPanel( wxWindow* parent, ContextProps_ptr props,
 	horoscope->update();
 
 	hdirection = Horoscope_ptr( new Horoscope(
-		category == WidgetCategory::UranianChart ? HoroscopeRole::SolarArc : HoroscopeRole::Transit ));
+		chartConfigId == ChartConfigId::Uranian ? HoroscopeRole::SolarArc : HoroscopeRole::Transit ));
 
 	props->setDataContext( DataContext::Radix );
 
-	chart = new HybridChart( props, category, usection );
+	chart = new HybridChart( props, chartConfigId, usection );
 	setChartConfig( cfg );
 
 	cw = new GdiWidgetWrapper( this, chart );
@@ -94,7 +95,7 @@ ChartPreviewPanel::ChartPreviewPanel( wxWindow* parent, ContextProps_ptr props,
 	check_secondchart = new wxCheckBox(this, CD_SHOW_SECONDCHART, _("Show Secondary Chart"));
 	check_secondchart->SetValue( gdiconfig->prefs.chartPreviewShowTransits );
 
-	if ( category == WidgetCategory::UranianChart )
+	if ( chartConfigId == ChartConfigId::Uranian )
 	{
 		assert( usection );
 		usection->chartDivision = gdiconfig->prefs.chartPreviewDivision;
@@ -132,7 +133,7 @@ ChartPreviewPanel::~ChartPreviewPanel()
 ******************************************************/
 void ChartPreviewPanel::setChartConfig( ChartConfig *cfg )
 {
-	chart->setChartConfig( category, cfg );
+	chart->setChartConfig( chartConfigId, cfg );
 }
 
 /*****************************************************
@@ -190,7 +191,7 @@ void ChartPreviewPanel::recreateChart()
 	debuglog << "ChartPreviewPanel::recreateChart isDirection " << isDirection;
 	const DataContext datatype = isDirection ? DataContext::Direction: DataContext::Radix;
 
-	const HoroscopeRole role2 = ( category == WidgetCategory::UranianChart ? HoroscopeRole::SolarArc : HoroscopeRole::Transit );
+	const HoroscopeRole role2 = ( chartConfigId == ChartConfigId::Uranian ? HoroscopeRole::SolarArc : HoroscopeRole::Transit );
 
 	props->setDataContext( datatype );
 	props->setRadixHoroscope( horoscope );

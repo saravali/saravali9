@@ -51,8 +51,6 @@ struct ChartGeometry : public Jsonable
 
 	ChartGeometry( const ChartGeometry& );
 
-	//ChartGeometry( ChartGeometry&& );
-
 	virtual ~ChartGeometry();
 
 	void removeElements();
@@ -68,9 +66,9 @@ struct ChartGeometry : public Jsonable
 	/**
 	* Calls findWidgetCategory and updates the matchingCategories set.
 	*/
-	void updateMatchingCategories();
+	void updateMatchingChartConfigIds();
 
-	bool matchesWidgetCategory( const WidgetCategory &cat ) const { return matchingCategories.contains( cat ); }
+	bool matchesChartConfigId( const ChartConfigId& ) const;
 
 	/**
 	* Interates through the elements and finds out if any of them matches the given category.
@@ -84,9 +82,14 @@ struct ChartGeometry : public Jsonable
 	std::set<WidgetCategory> matchingCategories;
 
 	[[=skip_json]]
+	std::set<ChartConfigId> matchingChartConfigIds;
+
+	[[=skip_json]]
 	std::map<CgElementType, CgElement*> elements;
 #else
 	std::set<WidgetCategory> matchingCategories;
+
+	std::set<ChartConfigId> matchingChartConfigIds;
 
 	std::map<CgElementType, CgElement*> elements;
 #endif
@@ -113,13 +116,13 @@ public:
 
 	std::pair<wxString,wxString> getNameAndDescription( const uint &g );
 
-	std::vector<std::pair<uint,wxString>> getAllIdsAndNames( const WidgetCategory& );
+	std::vector<std::pair<uint,wxString>> getAllIdsAndNames( const ChartConfigId& );
 
-	uint findNextGeometry( const WidgetCategory&, const uint &geom );
+	uint findFirstGeometry( const ChartConfigId&, const uint &geom );
 
-	uint findFirstGeometry( const WidgetCategory&, const uint &geom );
+	uint findNextGeometry( const ChartConfigId&, const uint &geom );
 
-	uint findPreviousGeometry( const WidgetCategory&, const uint &geom );
+	uint findPreviousGeometry( const ChartConfigId&, const uint &geom );
 
 private:
 

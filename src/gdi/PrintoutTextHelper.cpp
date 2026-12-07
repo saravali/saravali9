@@ -119,8 +119,8 @@ MDocument_ptr  PrintoutTextHelper::generateDocument( const SheetSpec &sheetSpec 
 			case SheetItemType::UranianChart:
 			case SheetItemType::WesternChart:
 			{
-					SheetItemChart *chartitem = dynamic_cast<SheetItemChart*>( sheetitem );
-					assert( chartitem );
+				SheetItemChart *chartitem = dynamic_cast<SheetItemChart*>( sheetitem );
+				assert( chartitem );
 
 				DocItemChart *docitem = new DocItemChart;
 				docitem->category = chartitem->category;

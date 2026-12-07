@@ -32,6 +32,7 @@
 ************************************************************************/
 
 #include "astroconfig.h"
+#include "CategoryHelper.h"
 #include "ChartGeometry.h"
 #include "ChartGeometry.h"
 #include "constants.h"
@@ -93,7 +94,6 @@ static const wxCmdLineEntryDesc cmdLineDesc[] =
   { wxCMD_LINE_SWITCH, "", "westernchart", "Create Western chart", wxCMD_LINE_VAL_NONE, wxCMD_LINE_PARAM_OPTIONAL },
   { wxCMD_LINE_SWITCH, "", "sbc", "Create Sarvatobhadra chart", wxCMD_LINE_VAL_NONE, wxCMD_LINE_PARAM_OPTIONAL },
   { wxCMD_LINE_SWITCH, "", "uranianchart", "Create Uranian chart", wxCMD_LINE_VAL_NONE, wxCMD_LINE_PARAM_OPTIONAL },
-  { wxCMD_LINE_SWITCH, "", "universalchart", "Create Universal chart", wxCMD_LINE_VAL_NONE, wxCMD_LINE_PARAM_OPTIONAL },
 
   { wxCMD_LINE_OPTION, "", "xsize", "Set x size of output to <id> (default 800)", wxCMD_LINE_VAL_NUMBER, wxCMD_LINE_PARAM_OPTIONAL },
   { wxCMD_LINE_OPTION, "", "ysize", "Set y size of output to <id> ( default 800)", wxCMD_LINE_VAL_NUMBER, wxCMD_LINE_PARAM_OPTIONAL },
@@ -235,11 +235,10 @@ public:
 		}
 		h->update();
 
-		if ( parser.Found( "vargachart", &p )) create_chart( WidgetCategory::VargaChart, (Varga)p );
-		if ( parser.Found( "westernchart" )) create_chart( WidgetCategory::WesternChart );
-		if ( parser.Found( "sbc" )) create_chart( WidgetCategory::SarvatobhadraChart );
-		if ( parser.Found( "uranianchart" )) create_chart( WidgetCategory::UranianChart );
-		if ( parser.Found( "universalchart" )) create_chart( WidgetCategory::UniversalChart );
+		if ( parser.Found( "vargachart", &p )) create_chart( ChartConfigId::Varga, (Varga)p );
+		if ( parser.Found( "westernchart" )) create_chart( ChartConfigId::Western );
+		if ( parser.Found( "sbc" )) create_chart( ChartConfigId::Sbc );
+		if ( parser.Found( "uranianchart" )) create_chart( ChartConfigId::Uranian );
 
 		if ( parser.Found( "printout", &p )) print_pdftestpage( p ); 
 		if ( parser.Found( "printout-list" )) show_printoutlist(); 
@@ -457,11 +456,11 @@ protected:
 	*     GdiTextclient   ---   create_chart
 	**
 	******************************************************/
-	void create_chart( const WidgetCategory &category, const Varga varga = Varga::Rasi )
+	void create_chart( const ChartConfigId &chartConfigId, const Varga varga = Varga::Rasi )
 	{
 		writecount++;
-		debuglog << "Start create chart category " << category
-			<< " varga " << varga << " x " << xsize << " y " << xsize;
+		debuglog << "Start create chart chartConfigId " << chartConfigId
+				<< " varga " << varga << " x " << xsize << " y " << xsize;
 
 		wxBitmap bitmap( xsize, ysize );
     wxMemoryDC dc;
@@ -473,17 +472,17 @@ protected:
 		assert( painter );
 
 		ChartGeometryLoader *gloader = ChartGeometryLoader::get();
-		const std::vector<std::pair<uint,wxString>> a = gloader->getAllIdsAndNames( category );
+		const std::vector<std::pair<uint,wxString>> a = gloader->getAllIdsAndNames( chartConfigId );
 		const int gg = ( geom >= 0 && geom < (int)a.size() ) ? a[geom].first : a[0].first;
 
-		props->setGeometry( category, gg );
+		props->setGeometry( chartConfigId, gg );
 		debuglog << "GdiTextclient: chart geom id " << geom << " sup id " << gg
 			<< " has name " << gloader->getConfig( gg ).name;
-		props->setSkin( category, skin );
+		props->setSkin( chartConfigId, skin );
 
 		// flood fill
 		WidgetSkinLoader *skinloader = WidgetSkinLoader::get();
-		const WidgetSkin &skin = skinloader->getConfig( props->getSkin( category ));
+		const WidgetSkin &skin = skinloader->getConfig( props->getSkin( chartConfigId ));
 		if ( skin.brush.isOk() && skin.brush.style != wxBRUSHSTYLE_TRANSPARENT )
 		{
 			painter->setBrush( skin.brush );
@@ -495,8 +494,8 @@ protected:
 		painter->drawRectangle( MRect( 0, 0, xsize, ysize ));
 
 		{
-			//HybridChart *chart = new HybridChart( props, category, varga );
-			GdiWidget *chart = new HybridChart( props, category, varga );
+			//GdiWidget *chart = new HybridChart( props, chartConfigId, varga );
+			GdiWidget *chart = new HybridChart( props, chartConfigId, varga );
 			chart->OnDataChanged();
 			chart->doLayout( painter, MRect( 0, 0, xsize, ysize ));
 			chart->doPaint( painter, chart->getRect() );

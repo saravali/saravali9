@@ -49,10 +49,9 @@ enum class CgElementType
 	Nakshatras,
 	DasaLords,
 
-	WesternSigns,
 	WesternPlanetRing,
-	Angles,
-	Aspects,
+	WesternAngles,
+	WesternAspects,
 	Image,
 
 	UranianDisk,
@@ -214,18 +213,15 @@ public:
 		const ChartShape geom = ChartShape::Inherited )
 	 : CgDisk( type, radius, geom )
 	 {
-			straightFrame = false;
-			showFieldNames = false;
 	 }
 
 	virtual CgElement* clone() override { return new CgVedicChartGrid( *this ); }
 
 	// json:start
-	// TODO was macht der noch mal? es ging um die durchgezeichneten Linien bei Eastindan Chart
-	bool straightFrame;
+	// only grid will be painted if set to false
+	bool showOuterFrame = true;
 
-	// i.e. sign or Nakshatra name
-	bool showFieldNames;
+	wxPen outerFramePen;
 
 	// impls in jsonstubs.cpp
 	virtual void fromJsonValue( const Json::Value&, JsonHandler& ) override;
@@ -313,6 +309,8 @@ public:
 		: CgAnnulus( type, radius, innerRadius, geom ),
 		rLabels( rLabels )
 	{
+		degreeMarkerCfg.radius = innerRadius;
+		degreeMarkerCfg.show = false;
 	}
 
 	virtual CgElement* clone() override { return new CgLabelledAnnulus( *this ); }

@@ -63,21 +63,21 @@ public:
 	{
 		fields =
 		{
-			ChartField( chart, Align::South, FieldType::Full ),
-			ChartField( chart, Align::SouthEast, FieldType::NorthEast ),
-			ChartField( chart, Align::SouthEast, FieldType::SouthWest ),
+			ChartField( this, Align::South, FieldType::Full ),
+			ChartField( this, Align::SouthEast, FieldType::NorthEast ),
+			ChartField( this, Align::SouthEast, FieldType::SouthWest ),
 
-			ChartField( chart, Align::East, FieldType::Full),
-			ChartField( chart, Align::NorthEast, FieldType::NorthWest ),
-			ChartField( chart, Align::NorthEast, FieldType::SouthEast ),
+			ChartField( this, Align::East, FieldType::Full),
+			ChartField( this, Align::NorthEast, FieldType::NorthWest ),
+			ChartField( this, Align::NorthEast, FieldType::SouthEast ),
 
-			ChartField( chart, Align::North, FieldType::Full),
-			ChartField( chart, Align::NorthWest, FieldType::SouthWest ),
-			ChartField( chart, Align::NorthWest, FieldType::NorthEast ),
+			ChartField( this, Align::North, FieldType::Full),
+			ChartField( this, Align::NorthWest, FieldType::SouthWest ),
+			ChartField( this, Align::NorthWest, FieldType::NorthEast ),
 
-			ChartField( chart, Align::West, FieldType::Full),
-			ChartField( chart, Align::SouthWest, FieldType::SouthEast),
-			ChartField( chart, Align::SouthWest, FieldType::NorthWest )
+			ChartField( this, Align::West, FieldType::Full),
+			ChartField( this, Align::SouthWest, FieldType::SouthEast),
+			ChartField( this, Align::SouthWest, FieldType::NorthWest )
 		};
 	}
 

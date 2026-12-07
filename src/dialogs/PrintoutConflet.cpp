@@ -120,16 +120,13 @@ PrintoutConflet::PrintoutConflet( wxWindow *parent  )
 	sizer_bottom->Add(sizer_chartstyles, 0, wxEXPAND, 0);
 	wxFlexGridSizer* grid_chartstyles = new wxFlexGridSizer(4, 2, 0, 0);
 	sizer_chartstyles->Add(grid_chartstyles, 1, wxALL|wxEXPAND, 3);
-	wxStaticText* label_category = new wxStaticText(sizer_chartstyles->GetStaticBox(), wxID_ANY, _("Category"));
-	grid_chartstyles->Add(label_category, 0, wxALIGN_CENTER_VERTICAL|wxALL, 3);
-	const wxString choice_category_choices[] = {
-		_("Western Chart"),
-		_("Uranian Chart"),
-		_("Sarvatobhadra Chart"),
-		_("Varga Chart"),
+	wxStaticText* label_charttype = new wxStaticText(sizer_chartstyles->GetStaticBox(), wxID_ANY, _("Chart Type"));
+	grid_chartstyles->Add(label_charttype, 0, wxALIGN_CENTER_VERTICAL|wxALL, 3);
+	const wxString choice_charttype_choices[] = {
+		_("dummy"),
 	};
-	choice_category = new wxChoice(sizer_chartstyles->GetStaticBox(), CD_CHOICE_CATEGORY, wxDefaultPosition, wxDefaultSize, 4, choice_category_choices);
-	grid_chartstyles->Add(choice_category, 0, wxALL|wxEXPAND, 3);
+	choice_charttype = new wxChoice(sizer_chartstyles->GetStaticBox(), CD_CHOICE_CATEGORY, wxDefaultPosition, wxDefaultSize, 1, choice_charttype_choices);
+	grid_chartstyles->Add(choice_charttype, 0, wxALL|wxEXPAND, 3);
 	wxStaticText* label_geom = new wxStaticText(sizer_chartstyles->GetStaticBox(), wxID_ANY, _("Geometry"));
 	grid_chartstyles->Add(label_geom, 0, wxALIGN_CENTER_VERTICAL|wxALL, 3);
 	const wxString choice_geom_choices[] = {
@@ -163,13 +160,19 @@ PrintoutConflet::PrintoutConflet( wxWindow *parent  )
 	// end wxGlade
 
 	choice_printout_type->Clear();
+
 	for( auto name : SheetSpecLoader::get()->getNames())
 	{
 		choice_printout_type->Append( name );
 	}
 	choice_printout_type->SetValidator( wxGenericValidator( &cfg.sheetId ));
 
-	choice_category->SetSelection( gdiconfig->prefs.printoutConfletSelectedCategory );
+	choice_charttype->Clear();
+	for( const auto a : Enum<ChartConfigId>())
+	{
+		choice_charttype->Append( enum_to_string( a ));
+	}
+	choice_charttype->SetSelection( 0 );
 
 	choice_skin->Clear();
 	for( const auto &name : WidgetSkinLoader::get()->getNames())
@@ -185,22 +188,12 @@ PrintoutConflet::PrintoutConflet( wxWindow *parent  )
 	}
 
 	choice_tablestyle->SetValidator( wxGenericValidator( &cfg.tableStyleId ));
-	updateCategoryDepChoices();
+	updateChartIdChoices();
 
 	Connect( CD_PRINT_TEST_PAGE, wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( PrintoutConflet::OnPrintTestPage ));
 	Connect( CD_CHOICE_CATEGORY, wxEVT_COMMAND_CHOICE_SELECTED, wxCommandEventHandler( PrintoutConflet::OnChoiceCategory ));
 	Connect( CD_CHOICE_GEOM, wxEVT_COMMAND_CHOICE_SELECTED, wxCommandEventHandler( PrintoutConflet::OnChoiceGeom ));
 	Connect( CD_CHOICE_SKIN, wxEVT_COMMAND_CHOICE_SELECTED, wxCommandEventHandler( PrintoutConflet::OnChoiceSkin ));
-}
-
-/*****************************************************
-**
-**   PrintoutConflet   ---   Destructor
-**
-******************************************************/
-PrintoutConflet::~PrintoutConflet()
-{
-	gdiconfig->prefs.printoutConfletSelectedCategory = choice_category->GetSelection();
 }
 
 /*****************************************************
@@ -228,14 +221,14 @@ void PrintoutConflet::updateUi()
 
 /*****************************************************
 **
-**   PrintoutConflet   ---   updateCategoryDepChoices
+**   PrintoutConflet   ---   updateChartIdChoices
 **
 ******************************************************/
-void PrintoutConflet::updateCategoryDepChoices()
+void PrintoutConflet::updateChartIdChoices()
 {
-	const WidgetCategory category = (WidgetCategory)( choice_category->GetSelection() + 1 );
-	debuglog << "PrintoutConflet::updateCategoryDepChoices " << category;
-	assert( category >= WidgetCategory::WesternChart && category <= WidgetCategory::VargaChart );
+	const ChartConfigId chartConfigId = (ChartConfigId)( choice_charttype->GetSelection());
+	debuglog << "PrintoutConflet::updateChartIdChoices " << chartConfigId;
+	assert_valid_enum( chartConfigId );
 
 	// setup geom choice with new contents and set selection if available
 	{
@@ -243,9 +236,9 @@ void PrintoutConflet::updateCategoryDepChoices()
 		geom_mapping.clear();
 
 		int selgeom = 0;
-		const int geomId = cfg.geoms.find( category ) != cfg.geoms.end() ? cfg.geoms[ category ] : -1;
+		const int geomId = cfg.geoms.find( chartConfigId ) != cfg.geoms.end() ? cfg.geoms[ chartConfigId ] : -1;
 
-		const auto geomIds = ChartGeometryLoader::get()->getAllIdsAndNames( category );
+		const auto geomIds = ChartGeometryLoader::get()->getAllIdsAndNames( chartConfigId );
 		for( int i = 0;  i < (int)geomIds.size(); i++ )
 		{
 			choice_geom->Append( geomIds[i].second );
@@ -257,9 +250,9 @@ void PrintoutConflet::updateCategoryDepChoices()
 	}
 
 	// set new selection on skin choice
-	if ( cfg.skins.find( category ) != cfg.skins.end())
+	if ( cfg.skins.find( chartConfigId ) != cfg.skins.end())
 	{
-		choice_skin->SetSelection( cfg.skins.at( category ));
+		choice_skin->SetSelection( cfg.skins.at( chartConfigId ));
 	}
 	else choice_skin->SetSelection( 0 );
 }
@@ -271,14 +264,14 @@ void PrintoutConflet::updateCategoryDepChoices()
 ******************************************************/
 void PrintoutConflet:: OnChoiceGeom( wxCommandEvent& )
 {
-	const WidgetCategory category = (WidgetCategory)( choice_category->GetSelection() + 1 );
+	const ChartConfigId chartConfigId = (ChartConfigId)( choice_charttype->GetSelection());
+	assert_valid_enum( chartConfigId );
 	const int sel = choice_geom->GetSelection();
 
-	debuglog << "PrintoutConflet::OnChoiceGeom category " << category << " selection " << sel;
-	assert( category >= WidgetCategory::WesternChart && category <= WidgetCategory::VargaChart );
+	debuglog << "PrintoutConflet::OnChoiceGeom chartConfigId " << chartConfigId << " selection " << sel;
 	assert( geom_mapping.size() == choice_geom->GetCount());
 
-	cfg.geoms[ category ] = geom_mapping[ sel ];
+	cfg.geoms[ chartConfigId ] = geom_mapping[ sel ];
 	guiHasChanged();
 }
 
@@ -289,13 +282,13 @@ void PrintoutConflet:: OnChoiceGeom( wxCommandEvent& )
 ******************************************************/
 void PrintoutConflet::OnChoiceSkin( wxCommandEvent& )
 {
-	const WidgetCategory category = (WidgetCategory)( choice_category->GetSelection() + 1 );
+	const ChartConfigId chartConfigId = (ChartConfigId)( choice_charttype->GetSelection());
+	assert_valid_enum( chartConfigId );
+
 	const int sel = choice_skin->GetSelection();
+	debuglog << "PrintoutConflet::OnChoiceSkin chartConfigId " << chartConfigId << " selection " << sel;
 
-	debuglog << "PrintoutConflet::OnChoiceSkin category " << category << " selection " << sel;
-	assert( category >= WidgetCategory::WesternChart && category <= WidgetCategory::VargaChart );
-
-	cfg.skins[ category ] = sel;
+	cfg.skins[ chartConfigId ] = sel;
 	guiHasChanged();
 }
 
@@ -324,6 +317,6 @@ void PrintoutConflet::OnPrintTestPage( wxCommandEvent& )
 void PrintoutConflet::restoreDefaults()
 {
 	cfg = PrintoutConfig();
-	updateCategoryDepChoices();
+	updateChartIdChoices();
 }
 

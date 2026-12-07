@@ -119,7 +119,7 @@ public:
 		}
 	}
 
-	virtual void setLogLevel( const LogLevel &level ) override
+	virtual void setLogLevel( const LogLevel& ) override
 	{
 	}
 

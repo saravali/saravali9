@@ -73,7 +73,7 @@ public:
 
 		for( const Varga varga : VargaExpert::getVargaIdList( group ))
 		{
-			addWidget( new HybridChart( props, WidgetCategory::VargaChart, varga ));
+			addWidget( new HybridChart( props, ChartConfigId::Varga, varga ));
 		}
 		setChartActions();
 		OnDataChanged();
@@ -86,7 +86,7 @@ public:
 		debuglog << "VargaGridWidget create for category " << category;
 		for( const Varga varga : vargas )
 		{
-			addWidget( new HybridChart( props, WidgetCategory::VargaChart, varga ));
+			addWidget( new HybridChart( props, ChartConfigId::Varga, varga ));
 		}
 		setChartActions();
 		OnDataChanged();

@@ -84,7 +84,7 @@ public:
 			else if ( i >= (int)Nakshatra28::Anuradha && i <= (int)Nakshatra28::Sravana ) { gravitation = Align::East; }
 			else { gravitation = Align::South; }
 
-			fields.push_back( ChartField( chart, gravitation ));
+			fields.push_back( ChartField( this, gravitation ));
 		}
 
 		// reset mark state
@@ -159,7 +159,7 @@ protected:
 		Lang lang;
 		ContextProps_ptr props = chart->getProps();
 		std::vector<NakshatraProperties> nakshatraProps;
-		ChartConfig *cfg = chart->getChartConfig();
+		ChartConfig *cfg = getChartConfig();
 
 		Horoscope_ptr horoscope = chart->getFirstHoroscope();
 		const bool showProps = ( horoscope && cfg->showSbcNakshatraQuality );
@@ -248,7 +248,7 @@ protected:
 
 
 		// top line (corners only)
-		const bool devasymbol = chart->getChartConfig()->showSbcDevanagariCharacters;
+		const bool devasymbol = getChartConfig()->showSbcDevanagariCharacters;
 		drawFieldSymbol( painter, refreshRect, devasymbol ? wxT("\u0908") : wxT("ee"), 0, 0 );
 		drawFieldSymbol( painter, refreshRect, devasymbol ? wxT("\u0905") : wxT("a"), 8, 0 );
 
@@ -312,7 +312,7 @@ protected:
 		drawFieldSymbol(painter, refreshRect, devasymbol ? wxT("\u0906") : wxT("aa"), 8, 8);
 
 		// Signs
-		const bool useSymbols = chart->getChartConfig()->textFormat == TextFormat::Symbol;
+		const bool useSymbols = getChartConfig()->textFormat == TextFormat::Symbol;
 		if ( useSymbols ) chart->setSymbolFont( painter );
 		drawSignSymbol( painter, refreshRect, Sign::Aries, 5, 2 );
 		drawSignSymbol( painter, refreshRect, Sign::Taurus, 6, 3 );
@@ -337,7 +337,7 @@ protected:
 	******************************************************/
 	void drawSignSymbol( Painter *painter, const MRect &refreshRect, const Sign &sign, const int &col, const int &row )
 	{
-		const TextFormat format = chart->getChartConfig()->textFormat;
+		const TextFormat format = getChartConfig()->textFormat;
 		const Viewpoint viewpoint = chart->getViewpoint();
 
 		const MRect fieldrect = getFieldCoord( col, row );

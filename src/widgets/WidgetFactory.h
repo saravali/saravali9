@@ -61,7 +61,7 @@ public:
 
 protected:
 
-	BasicWidget *createSingleChart( wxWindow*, const WidgetCategory&, const Varga& );
+	BasicWidget *createSingleChart( wxWindow*, const ChartConfigId&, const Varga& );
 
 	BasicWidget *createRasiNavamsaGrid( wxWindow* );
 

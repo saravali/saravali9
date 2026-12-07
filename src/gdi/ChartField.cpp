@@ -54,8 +54,8 @@ extern Gdiconfig *gdiconfig;
 **   ChartField   ---   Constructor
 **
 ******************************************************/
-ChartField::ChartField( HybridChart *chart, const MRect &r, const Align &grav, const FieldType type )
-	: chart( chart )
+ChartField::ChartField( ChartElementBase *e, const MRect &r, const Align &grav, const FieldType type )
+	: elem( e )
 {
 	rect = r;
 	gravitation = grav;
@@ -70,9 +70,10 @@ ChartField::ChartField( HybridChart *chart, const MRect &r, const Align &grav, c
 **   ChartField   ---   Constructor
 **
 ******************************************************/
-ChartField::ChartField( HybridChart *chart, const Align &grav, const FieldType type )
-	: chart( chart )
+ChartField::ChartField( ChartElementBase *e, const Align &grav, const FieldType type )
+	: elem( e )
 {
+	assert( elem );
 	gravitation = grav;
 	fieldtype = type;
 	
@@ -105,8 +106,8 @@ void ChartField::paint( Painter *painter, const bool doZoom )
 	{
 		const double avgSize  = .5 * ( rr.width + rr.height );
 
-		assert( chart );
-		double newSize  = avgSize * chart->getChartConfig( chart->getWidgetCategory() )->zoomFactor;
+		assert( elem );
+		double newSize  = avgSize * elem->getChartConfig()->zoomFactor;
 		newSize /= 100.0;
 		const double a = newSize - avgSize;
 		rr.x -= .5 * a;
@@ -241,6 +242,8 @@ void ChartField::paint( Painter *painter, const bool doZoom )
 void ChartField::drawText( Painter *painter, const FieldPart part, const MComplex baseOuterMargin )
 {
 
+	HybridChart *chart = elem->getChart();
+	assert( chart );
 	const MString &tf = getContents( part == FieldPart::Outer ? chart->getSecondRole() : chart->getFirstRole() );
 	if (! tf.isEmpty())
 	{
@@ -255,7 +258,7 @@ void ChartField::drawText( Painter *painter, const FieldPart part, const MComple
 		painter->drawRectangle( r );
 #endif
 
-		ChartConfig *cfg = chart->getChartConfig( chart->getWidgetCategory());
+		ChartConfig *cfg = elem->getChartConfig();
 		if ( cfg->showPlanetColors )
 		{
 			// TODO das geht gar nicht, weil die Planeten separate Farben brauchen.
@@ -287,6 +290,7 @@ void ChartField::drawLabel( Painter *painter )
 ******************************************************/
 MString &ChartField::getContents( const HoroscopeRole &role )
 {
+	HybridChart *chart = elem->getChart();
 	assert( chart );
 	return( role == chart->getFirstRole() ? contents : tcontents );
 }

@@ -38,7 +38,6 @@
 #include "DocHelper.h"
 #include "enumserializer.h"
 #include "Formulary.h"
-#include "gdiconfig.h"
 #include "Horoscope.h"
 #include "HybridChart.h"
 #include "mathbase.h"
@@ -99,6 +98,7 @@ public:
 		}
 		return terms;
 	}
+
 };
 
 /*****************************************************

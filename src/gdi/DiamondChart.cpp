@@ -66,21 +66,21 @@ public:
 	{
 		fields =
 		{
-			ChartField( chart, Align::South, FieldType::Diamond ),
-			ChartField( chart, Align::South, FieldType::North ),
-			ChartField( chart, Align::East, FieldType::West ),
+			ChartField( this, Align::South, FieldType::Diamond ),
+			ChartField( this, Align::South, FieldType::North ),
+			ChartField( this, Align::East, FieldType::West ),
 
-			ChartField( chart, Align::East, FieldType::Diamond ),
-			ChartField( chart, Align::East, FieldType::West ),
-			ChartField( chart, Align::North, FieldType::South ),
+			ChartField( this, Align::East, FieldType::Diamond ),
+			ChartField( this, Align::East, FieldType::West ),
+			ChartField( this, Align::North, FieldType::South ),
 
-			ChartField( chart, Align::North, FieldType::Diamond ),
-			ChartField( chart, Align::North, FieldType::South ),
-			ChartField( chart, Align::West, FieldType::East ),
+			ChartField( this, Align::North, FieldType::Diamond ),
+			ChartField( this, Align::North, FieldType::South ),
+			ChartField( this, Align::West, FieldType::East ),
 
-			ChartField( chart, Align::West, FieldType::Diamond ),
-			ChartField( chart, Align::West, FieldType::East ),
-			ChartField( chart, Align::South, FieldType::North )
+			ChartField( this, Align::West, FieldType::Diamond ),
+			ChartField( this, Align::West, FieldType::East ),
+			ChartField( this, Align::South, FieldType::North )
 		};
 	}
 
@@ -185,7 +185,9 @@ protected:
 		setInheritedStyle();
 #endif
 
-		if( chart->getChartConfig()->northIndianSignDisplayType == NorthIndianChartType::Symbol )
+		ChartConfig *chartCfg = getChartConfig();
+		assert( chartCfg );
+		if( chartCfg->northIndianSignDisplayType == NorthIndianChartType::Symbol )
 		{
 			chart->setSymbolFont( painter );
 		}
@@ -216,7 +218,9 @@ protected:
 	******************************************************/
 	MString getNorthIndianSignLabel( const Sign &rasi )
 	{
-		switch( chart->getChartConfig( WidgetCategory::VargaChart )->northIndianSignDisplayType )
+		ChartConfig *chartCfg = getChartConfig();
+		assert( chartCfg );
+		switch( chartCfg->northIndianSignDisplayType )
 		{
 			case NorthIndianChartType::Ascendant:
 				return MString( std::format( "{}", (int)rasi + 1 ));

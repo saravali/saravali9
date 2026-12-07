@@ -63,15 +63,13 @@ public:
 
 	PrintoutConflet( wxWindow* parent );
 
-	~PrintoutConflet();
-
 	virtual void updateUi() override;
 
 private:
 
-	void updateCategoryDepChoices();
+	void updateChartIdChoices();
 
-	void OnChoiceCategory( wxCommandEvent& ) { updateCategoryDepChoices(); }
+	void OnChoiceCategory( wxCommandEvent& ) { updateChartIdChoices(); }
 
 	void OnChoiceGeom( wxCommandEvent& );
 
@@ -97,7 +95,7 @@ protected:
 	wxStaticText* label_columns;
 	wxStaticText* label_charts;
 	wxStaticText* label_basedata;
-	wxChoice* choice_category;
+	wxChoice* choice_charttype;
 	wxChoice* choice_geom;
 	wxChoice* choice_skin;
 	wxChoice* choice_tablestyle;

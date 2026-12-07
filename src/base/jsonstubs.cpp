@@ -288,7 +288,7 @@ mostream& operator <<( mostream &o, const MRect &a )
 }
 
 
-// IN class CgElement defined in src/base/geometry.h line 78
+// IN class CgElement defined in src/base/geometry.h line 77
 void CgElement::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "radius" ] )
@@ -314,7 +314,7 @@ void CgElement::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgElement defined in src/base/geometry.h line 78
+// OUT class CgElement defined in src/base/geometry.h line 77
 Json::Value CgElement::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -327,7 +327,7 @@ Json::Value CgElement::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgDisk defined in src/base/geometry.h line 121
+// IN class CgDisk defined in src/base/geometry.h line 120
 void CgDisk::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "markerLength" ] )
@@ -365,7 +365,7 @@ void CgDisk::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgDisk defined in src/base/geometry.h line 121
+// OUT class CgDisk defined in src/base/geometry.h line 120
 Json::Value CgDisk::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -381,7 +381,7 @@ Json::Value CgDisk::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgError defined in src/base/geometry.h line 158
+// IN class CgError defined in src/base/geometry.h line 157
 void CgError::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "message" ] )
@@ -423,7 +423,7 @@ void CgError::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgError defined in src/base/geometry.h line 158
+// OUT class CgError defined in src/base/geometry.h line 157
 Json::Value CgError::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -440,7 +440,7 @@ Json::Value CgError::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgInlayImage defined in src/base/geometry.h line 183
+// IN class CgInlayImage defined in src/base/geometry.h line 182
 void CgInlayImage::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "align" ] )
@@ -486,7 +486,7 @@ void CgInlayImage::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgInlayImage defined in src/base/geometry.h line 183
+// OUT class CgInlayImage defined in src/base/geometry.h line 182
 Json::Value CgInlayImage::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -504,16 +504,16 @@ Json::Value CgInlayImage::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgVedicChartGrid defined in src/base/geometry.h line 208
+// IN class CgVedicChartGrid defined in src/base/geometry.h line 207
 void CgVedicChartGrid::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
-	if ( v[ "straightFrame" ] )
+	if ( v[ "showOuterFrame" ] )
 	{
-		extractFromJson( v[ "straightFrame" ], straightFrame, jh ); 
+		extractFromJson( v[ "showOuterFrame" ], showOuterFrame, jh ); 
 	}
-	if ( v[ "showFieldNames" ] )
+	if ( v[ "outerFramePen" ] )
 	{
-		extractFromJson( v[ "showFieldNames" ], showFieldNames, jh ); 
+		extractFromJson( v[ "outerFramePen" ], outerFramePen, jh ); 
 	}
 	if ( v[ "markerLength" ] )
 	{
@@ -550,12 +550,12 @@ void CgVedicChartGrid::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgVedicChartGrid defined in src/base/geometry.h line 208
+// OUT class CgVedicChartGrid defined in src/base/geometry.h line 207
 Json::Value CgVedicChartGrid::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
-	v[ "straightFrame" ] = writeToJson( straightFrame, jh );
-	v[ "showFieldNames" ] = writeToJson( showFieldNames, jh );
+	v[ "showOuterFrame" ] = writeToJson( showOuterFrame, jh );
+	v[ "outerFramePen" ] = writeToJson( outerFramePen, jh );
 	v[ "markerLength" ] = writeToJson( markerLength, jh );
 	v[ "markerPen" ] = writeToJson( markerPen, jh );
 	v[ "geometryType" ] = writeToJson( geometryType, jh );
@@ -568,7 +568,7 @@ Json::Value CgVedicChartGrid::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgAnnulus defined in src/base/geometry.h line 240
+// IN class CgAnnulus defined in src/base/geometry.h line 236
 void CgAnnulus::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "innerRadius" ] )
@@ -618,7 +618,7 @@ void CgAnnulus::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgAnnulus defined in src/base/geometry.h line 240
+// OUT class CgAnnulus defined in src/base/geometry.h line 236
 Json::Value CgAnnulus::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -637,7 +637,7 @@ Json::Value CgAnnulus::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class DegreeMarkerConfig defined in src/base/geometry.h line 274
+// IN class DegreeMarkerConfig defined in src/base/geometry.h line 270
 void DegreeMarkerConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "show" ] )
@@ -687,7 +687,7 @@ void DegreeMarkerConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class DegreeMarkerConfig defined in src/base/geometry.h line 274
+// OUT class DegreeMarkerConfig defined in src/base/geometry.h line 270
 Json::Value DegreeMarkerConfig::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -706,7 +706,7 @@ Json::Value DegreeMarkerConfig::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgLabelledAnnulus defined in src/base/geometry.h line 303
+// IN class CgLabelledAnnulus defined in src/base/geometry.h line 299
 void CgLabelledAnnulus::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "rLabels" ] )
@@ -788,7 +788,7 @@ void CgLabelledAnnulus::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgLabelledAnnulus defined in src/base/geometry.h line 303
+// OUT class CgLabelledAnnulus defined in src/base/geometry.h line 299
 Json::Value CgLabelledAnnulus::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -815,7 +815,7 @@ Json::Value CgLabelledAnnulus::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgPlanetRing defined in src/base/geometry.h line 375
+// IN class CgPlanetRing defined in src/base/geometry.h line 373
 void CgPlanetRing::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "nextOuterRadiusDelta" ] )
@@ -901,7 +901,7 @@ void CgPlanetRing::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgPlanetRing defined in src/base/geometry.h line 375
+// OUT class CgPlanetRing defined in src/base/geometry.h line 373
 Json::Value CgPlanetRing::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -929,7 +929,7 @@ Json::Value CgPlanetRing::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgUranianDisk defined in src/base/geometry.h line 407
+// IN class CgUranianDisk defined in src/base/geometry.h line 405
 void CgUranianDisk::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "degreeMarker" ] )
@@ -1055,7 +1055,7 @@ void CgUranianDisk::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgUranianDisk defined in src/base/geometry.h line 407
+// OUT class CgUranianDisk defined in src/base/geometry.h line 405
 Json::Value CgUranianDisk::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -1999,6 +1999,14 @@ Json::Value Astroconfig::toJsonValue( JsonHandler &jh ) const
 // IN class ChartConfig defined in src/base/ChartConfig.h line 44
 void ChartConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
+	if ( v[ "geomName" ] )
+	{
+		extractFromJson( v[ "geomName" ], geomName, jh ); 
+	}
+	if ( v[ "skin" ] )
+	{
+		extractFromJson( v[ "skin" ], skin, jh ); 
+	}
 	if ( v[ "textFormat" ] )
 	{
 		extractFromJson( v[ "textFormat" ], textFormat, jh ); 
@@ -2114,6 +2122,8 @@ void ChartConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 Json::Value ChartConfig::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
+	v[ "geomName" ] = writeToJson( geomName, jh );
+	v[ "skin" ] = writeToJson( skin, jh );
 	v[ "textFormat" ] = writeToJson( textFormat, jh );
 	v[ "retroStyle" ] = writeToJson( retroStyle, jh );
 	v[ "relativeFontSize" ] = writeToJson( relativeFontSize, jh );
@@ -2903,10 +2913,6 @@ void ViewPreferencesConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh
 	{
 		extractFromJson( v[ "horaTimezone" ], horaTimezone, jh ); 
 	}
-	if ( v[ "printoutConfletSelectedCategory" ] )
-	{
-		extractFromJson( v[ "printoutConfletSelectedCategory" ], printoutConfletSelectedCategory, jh ); 
-	}
 	if ( v[ "chartPreviewShowTransits" ] )
 	{
 		extractFromJson( v[ "chartPreviewShowTransits" ], chartPreviewShowTransits, jh ); 
@@ -2983,7 +2989,6 @@ Json::Value ViewPreferencesConfig::toJsonValue( JsonHandler &jh ) const
 	v[ "divisionEphem" ] = writeToJson( divisionEphem, jh );
 	v[ "eclipseTimezone" ] = writeToJson( eclipseTimezone, jh );
 	v[ "horaTimezone" ] = writeToJson( horaTimezone, jh );
-	v[ "printoutConfletSelectedCategory" ] = writeToJson( printoutConfletSelectedCategory, jh );
 	v[ "chartPreviewShowTransits" ] = writeToJson( chartPreviewShowTransits, jh );
 	v[ "chartPreviewDivision" ] = writeToJson( chartPreviewDivision, jh );
 	v[ "recentFiles" ] = writeToJson( recentFiles, jh );
@@ -2998,7 +3003,7 @@ Json::Value ViewPreferencesConfig::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class ViewConfig defined in src/base/gdiconfig.h line 167
+// IN class ViewConfig defined in src/base/gdiconfig.h line 164
 void ViewConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "doHandleResponsiveWidgetEvents" ] )
@@ -3080,7 +3085,7 @@ void ViewConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class ViewConfig defined in src/base/gdiconfig.h line 167
+// OUT class ViewConfig defined in src/base/gdiconfig.h line 164
 Json::Value ViewConfig::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -3107,7 +3112,7 @@ Json::Value ViewConfig::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class FontConfig defined in src/base/gdiconfig.h line 223
+// IN class FontConfig defined in src/base/gdiconfig.h line 220
 void FontConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "standardFontFacename" ] )
@@ -3141,7 +3146,7 @@ void FontConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class FontConfig defined in src/base/gdiconfig.h line 223
+// OUT class FontConfig defined in src/base/gdiconfig.h line 220
 Json::Value FontConfig::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -3156,7 +3161,7 @@ Json::Value FontConfig::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class AtlasConfig defined in src/base/gdiconfig.h line 246
+// IN class AtlasConfig defined in src/base/gdiconfig.h line 243
 void AtlasConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "databaseFile" ] )
@@ -3194,7 +3199,7 @@ void AtlasConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class AtlasConfig defined in src/base/gdiconfig.h line 246
+// OUT class AtlasConfig defined in src/base/gdiconfig.h line 243
 Json::Value AtlasConfig::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -3210,7 +3215,7 @@ Json::Value AtlasConfig::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class MultipleViewConfig defined in src/base/gdiconfig.h line 270
+// IN class MultipleViewConfig defined in src/base/gdiconfig.h line 267
 void MultipleViewConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "useMultipleViews" ] )
@@ -3252,7 +3257,7 @@ void MultipleViewConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class MultipleViewConfig defined in src/base/gdiconfig.h line 270
+// OUT class MultipleViewConfig defined in src/base/gdiconfig.h line 267
 Json::Value MultipleViewConfig::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -3269,7 +3274,7 @@ Json::Value MultipleViewConfig::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class Gdiconfig defined in src/base/gdiconfig.h line 309
+// IN class Gdiconfig defined in src/base/gdiconfig.h line 306
 void Gdiconfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "uranianAspectStyle" ] )
@@ -3279,14 +3284,6 @@ void Gdiconfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 	if ( v[ "westernAspects" ] )
 	{
 		extractFromJson( v[ "westernAspects" ], westernAspects, jh ); 
-	}
-	if ( v[ "skins" ] )
-	{
-		extractFromJson( v[ "skins" ], skins, jh ); 
-	}
-	if ( v[ "geoms" ] )
-	{
-		extractFromJson( v[ "geoms" ], geoms, jh ); 
 	}
 	if ( v[ "colors" ] )
 	{
@@ -3304,25 +3301,9 @@ void Gdiconfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 	{
 		extractFromJson( v[ "tableStyleId" ], tableStyleId, jh ); 
 	}
-	if ( v[ "chartWestern" ] )
+	if ( v[ "chartConfigs" ] )
 	{
-		extractFromJson( v[ "chartWestern" ], chartWestern, jh ); 
-	}
-	if ( v[ "chartUranian" ] )
-	{
-		extractFromJson( v[ "chartUranian" ], chartUranian, jh ); 
-	}
-	if ( v[ "chartVarga" ] )
-	{
-		extractFromJson( v[ "chartVarga" ], chartVarga, jh ); 
-	}
-	if ( v[ "chartSbc" ] )
-	{
-		extractFromJson( v[ "chartSbc" ], chartSbc, jh ); 
-	}
-	if ( v[ "chartUniversal" ] )
-	{
-		extractFromJson( v[ "chartUniversal" ], chartUniversal, jh ); 
+		extractFromJson( v[ "chartConfigs" ], chartConfigs, jh ); 
 	}
 	if ( v[ "prefs" ] )
 	{
@@ -3363,23 +3344,17 @@ void Gdiconfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class Gdiconfig defined in src/base/gdiconfig.h line 309
+// OUT class Gdiconfig defined in src/base/gdiconfig.h line 306
 Json::Value Gdiconfig::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
 	v[ "uranianAspectStyle" ] = writeToJson( uranianAspectStyle, jh );
 	v[ "westernAspects" ] = writeToJson( westernAspects, jh );
-	v[ "skins" ] = writeToJson( skins, jh );
-	v[ "geoms" ] = writeToJson( geoms, jh );
 	v[ "colors" ] = writeToJson( colors, jh );
 	v[ "chartColors" ] = writeToJson( chartColors, jh );
 	v[ "bardiagram" ] = writeToJson( bardiagram, jh );
 	v[ "tableStyleId" ] = writeToJson( tableStyleId, jh );
-	v[ "chartWestern" ] = writeToJson( chartWestern, jh );
-	v[ "chartUranian" ] = writeToJson( chartUranian, jh );
-	v[ "chartVarga" ] = writeToJson( chartVarga, jh );
-	v[ "chartSbc" ] = writeToJson( chartSbc, jh );
-	v[ "chartUniversal" ] = writeToJson( chartUniversal, jh );
+	v[ "chartConfigs" ] = writeToJson( chartConfigs, jh );
 	v[ "prefs" ] = writeToJson( prefs, jh );
 	v[ "view" ] = writeToJson( view, jh );
 	v[ "atlas" ] = writeToJson( atlas, jh );

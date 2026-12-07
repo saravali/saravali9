@@ -35,13 +35,6 @@
 #define CHART_ELEMTENT_IMPL_H_
 
 #include "ChartElement.h"
-#include "gdibase.h"
-#include "geometry.h"
-#include "constants.h"
-
-struct ChartFieldPattern;
-class HybridChart;
-class Painter;
 
 /*************************************************//**
 *
@@ -68,7 +61,7 @@ public:
 
 	virtual CgElementType getElementType() const override { return cg->getElementType(); }
 
-	T *getGeom() { return cg; }
+	T *getGeom() const { return cg; }
 
 protected:
 

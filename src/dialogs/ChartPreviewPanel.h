@@ -62,8 +62,7 @@ class ChartPreviewPanel: public wxPanel
 {
 public:
 
-	ChartPreviewPanel( wxWindow* parent, ContextProps_ptr props,
-		ChartConfig* chartConfig, const WidgetCategory &category );
+	ChartPreviewPanel( wxWindow* parent, ContextProps_ptr, ChartConfig*, const ChartConfigId& );
 
 	~ChartPreviewPanel();
 
@@ -95,9 +94,9 @@ protected:
 
 	ContextProps_ptr props;
 
-	const WidgetCategory category = WidgetCategory::None;
-
 	ChartConfig* cfg = nullptr;
+
+	const ChartConfigId chartConfigId = ChartConfigId::None;
 
 	Horoscope_ptr horoscope;
 

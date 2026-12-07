@@ -44,7 +44,7 @@
 
 extern Astroconfig *astroconfig;
 
-//#define DEBUG_LANG
+#define DEBUG_LANG
 
 /**************************************************************
 ***

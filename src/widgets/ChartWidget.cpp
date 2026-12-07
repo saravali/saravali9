@@ -31,6 +31,7 @@
 
 ************************************************************************/
 
+#include "CategoryHelper.h"
 #include "Commands.h"
 #include "enumserializer.h"
 #include "GdiWidgetWrapper.h"
@@ -50,23 +51,19 @@ class SingleChartWidget : public GdiWidgetWrapper
 {
 public:
 
-	SingleChartWidget( wxWindow *parent, ContextProps_ptr props, const WidgetCategory &cat, Varga varga = Varga::Rasi )
-		: GdiWidgetWrapper( parent, props, cat ),
+	SingleChartWidget( wxWindow *parent, ContextProps_ptr props, const ChartConfigId &id, Varga varga = Varga::Rasi )
+		: GdiWidgetWrapper( parent, props, CategoryHelper::getWidgetCategory( id )),
 		varga( varga )
 	{
-		debuglog << "Constructor SingleChartWidget cat " << cat << " varga " << varga;
+		debuglog << "Constructor SingleChartWidget ChartConfigId " << id << " varga " << varga;
 		HybridChart *chart = nullptr;
 
-		switch( cat )
+		switch( id )
 		{
-			case WidgetCategory::UniversalChart:
-			case WidgetCategory::WesternChart:
-			case WidgetCategory::VargaChart:
-				chart = new HybridChart( props, category, varga );
-			break;
-
-			case WidgetCategory::SarvatobhadraChart:
-				chart = new HybridChart( props, WidgetCategory::SarvatobhadraChart );
+			case ChartConfigId::Western:
+			case ChartConfigId::Varga:
+			case ChartConfigId::Sbc:
+				chart = new HybridChart( props, id, varga );
 			break;
 
 			default:
@@ -102,8 +99,8 @@ protected:
 **   WidgetFactory   ---   createSingleChart
 **
 ******************************************************/
-BasicWidget *WidgetFactory::createSingleChart( wxWindow *parent, const WidgetCategory &cat, const Varga &varga )
+BasicWidget *WidgetFactory::createSingleChart( wxWindow *parent, const ChartConfigId &id, const Varga &varga )
 {
-	return new SingleChartWidget( parent, props, cat, varga );
+	return new SingleChartWidget( parent, props, id, varga );
 }
 

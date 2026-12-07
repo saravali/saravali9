@@ -48,20 +48,22 @@
 * -	TextDasaTree
 *
 ******************************************************/
-class CategoryHelper : public Singleton<CategoryHelper>
+class CategoryHelper
 {
-  friend class Singleton<CategoryHelper>;
-
 public:
 
-	WidgetCategory getGeomCategory( const WidgetCategory& );
+	static ChartConfigId getChartConfigId( const WidgetCategory& );
 
-	WidgetCategory getSkinCategory( const WidgetCategory& );
+	static WidgetCategory getWidgetCategory( const ChartConfigId& );
+#if 0
+	static WidgetCategory getGeomCategory( const WidgetCategory& );
+
+	static WidgetCategory getSkinCategory( const WidgetCategory& );
 
 private:
 
-	WidgetCategory getSuperiorCategory( const WidgetCategory& );
-
+	static WidgetCategory getSuperiorCategory( const WidgetCategory& );
+#endif
 };
 
 #endif // _CATEGORY_HELPER_H_

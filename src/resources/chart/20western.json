@@ -29,7 +29,7 @@
             "extends": "Default Western Chart",
             "WesternPlanetRing": {
 							"radius": 92,
-							"innerRadius": 40,
+							"innerRadius": 50,
 							"rLabels": 100
 						}
 				},
@@ -38,6 +38,7 @@
             "extends": "Default Western Chart",
             "Signs": {
 							"degreeMarker": {
+								"radius" : 92,
 								"wDegree1" : -1,
 								"wDegree5" : -2,
 								"wDegree10" : -3,
@@ -56,6 +57,9 @@
 							"radius": 92,
 							"innerRadius": 69,
 							"rLabels": 82,
+							"degreeMarkerCfg": {
+									"radius": 69
+							},
 							"rotateLabels": true,
 							"useSymbols": true,
 							"labelSize": 200

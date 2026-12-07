@@ -63,19 +63,19 @@ public:
 	{
 		fields =
 		{
-			ChartField( chart, Align::South ),
-			ChartField( chart, Align::South ),
-			ChartField( chart, Align::SouthWest ),
-			ChartField( chart, Align::West ),
-			ChartField( chart, Align::West ),
-			ChartField( chart, Align::NorthWest ),
+			ChartField( this, Align::South ),
+			ChartField( this, Align::South ),
+			ChartField( this, Align::SouthWest ),
+			ChartField( this, Align::West ),
+			ChartField( this, Align::West ),
+			ChartField( this, Align::NorthWest ),
 
-			ChartField( chart, Align::North ),
-			ChartField( chart, Align::North ),
-			ChartField( chart, Align::NorthEast ),
-			ChartField( chart, Align::East ),
-			ChartField( chart, Align::East ),
-			ChartField( chart, Align::SouthEast )
+			ChartField( this, Align::North ),
+			ChartField( this, Align::North ),
+			ChartField( this, Align::NorthEast ),
+			ChartField( this, Align::East ),
+			ChartField( this, Align::East ),
+			ChartField( this, Align::SouthEast )
 		};
 	}
 
@@ -162,8 +162,11 @@ protected:
 		painter->drawLine( p_pisces, p_cancer );
 		painter->drawLine( p_capricorn, p_virgo );
 
+		ChartConfig *chartCfg = getChartConfig();
+		assert( chartCfg );
+
 		// paint diagonal field for ascendant if required
-		if( chart->getChartConfig()->southIndianAscendantMarkup != 0 )
+		if( chartCfg->southIndianAscendantMarkup != 0 )
 		{
 			const int asc = proxy->getPlanetField( PlanetId::Ascendant, chart->getFirstRole() );
 			if ( asc != -1 )
@@ -171,7 +174,7 @@ protected:
 				assert( asc >= 0 && asc < 12 );
 				const MRect &rr = fields[asc].rect;
 				wxPen pen = getPen();
-				if ( chart->getChartConfig()->southIndianAscendantMarkup == 2 ) 
+				if ( chartCfg->southIndianAscendantMarkup == 2 ) 
 				{
 					pen.SetStyle( wxPENSTYLE_DOT );
 					painter->setPen( pen );

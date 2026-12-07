@@ -109,7 +109,7 @@ private:
 
 	void printHeaderFooter( Painter*, const bool &isHeader, const PageOrientation&, const uint &pageno );
 
-	double getChartXyRatio( const WidgetCategory& );
+	double getChartXyRatio( const ChartConfigId& );
 
 	double getTextItemYScalingFactor( const TextItemSubType& );
 

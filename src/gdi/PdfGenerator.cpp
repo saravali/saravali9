@@ -240,7 +240,7 @@ PageCoordinates PdfGenerator::getPageCoordinates( const PageOrientation orientat
 	return pc;
 }
 
-/****************************painter, *************************
+/*****************************************************
 **
 **   PdfGenerator   ---   formatItems
 **
@@ -290,7 +290,7 @@ void PdfGenerator::formatItems( Painter *painter )
 				assert( chartitem );
 				double width = .01 * chartitem->width * e.xMax;
 
-				chartitem->setRect( 0, 0, width, width * getChartXyRatio( chartitem->category ));
+				chartitem->setRect( 0, 0, width, width * getChartXyRatio( chartitem->chartConfigId ));
 #ifdef DEBUG_PDFGENERATOR
 				debuglog << "PdfGenerator::formatItems chart rect " << chartitem->getRect();
 #endif	
@@ -300,7 +300,7 @@ void PdfGenerator::formatItems( Painter *painter )
 			{
 				DocItemVargaChartGrid *griditem = dynamic_cast<DocItemVargaChartGrid*>( docitem.get() );
 				assert( griditem );
-				const double ratio = getChartXyRatio( WidgetCategory::VargaChart );
+				const double ratio = getChartXyRatio( ChartConfigId::Varga );
 
 				if ( griditem->cols < 1 ) griditem->cols = 2;
 				uint rows = (int)(( griditem->vargas.size() + griditem->cols - 1 ) / griditem->cols );
@@ -341,24 +341,29 @@ void PdfGenerator::formatItems( Painter *painter )
 **   PdfGenerator   ---   getChartXyRatio
 **
 ******************************************************/
-double PdfGenerator::getChartXyRatio( const WidgetCategory &cat )
+double PdfGenerator::getChartXyRatio( const ChartConfigId &chartConfigId )
 {
 	double ratio = 1.0;
-	if ( cat == WidgetCategory::SarvatobhadraChart )
+	switch( chartConfigId )
 	{
-		ratio = .7;
-	}
-	else if ( cat == WidgetCategory::VargaChart )
-	{
-		const uint geomId = props->getGeometry( cat );
-		const ChartGeometry geom = ChartGeometryLoader::get()->getConfig( geomId );
-		if ( geom.containsElementType( CgElementType::SouthGrid ))
-		{
+		case ChartConfigId::Sbc:
 			ratio = .7;
+		break;
+		case ChartConfigId::Varga:
+		{
+			const uint geomId = props->getGeometry( chartConfigId );
+			const ChartGeometry geom = ChartGeometryLoader::get()->getConfig( geomId );
+			if ( geom.containsElementType( CgElementType::SouthGrid ))
+			{
+				ratio = .7;
+			}
 		}
+		break;
+		default:
+		break;
 	}
 #ifdef DEBUG_PDFGENERATOR
-	debuglog << "PdfGenerator::getChartXyRatio WidgetCategory " << cat << " ratio " << ratio;
+	debuglog << "PdfGenerator::getChartXyRatio ChartConfigId " << chartConfigId << " ratio " << ratio;
 #endif	
 
 	return ratio;
@@ -775,7 +780,7 @@ void PdfGenerator::printVargaChartGrid( Painter *painter, DocItemVargaChartGrid 
 		const MRect chartRect( xleft, ycurrent, chartWidth, chartHeight );
 
 		WidgetSkinLoader *skinloader = WidgetSkinLoader::get();
-		const WidgetSkin &skin = skinloader->getConfig( props->getSkin( WidgetCategory::VargaChart ));
+		const WidgetSkin &skin = skinloader->getConfig( props->getSkin( ChartConfigId::Varga ));
 
 		// flood fill
 		if ( skin.brush.isOk() && skin.brush.style != wxBRUSHSTYLE_TRANSPARENT )
@@ -785,7 +790,7 @@ void PdfGenerator::printVargaChartGrid( Painter *painter, DocItemVargaChartGrid 
 			painter->drawRectangle( chartRect );
 		}
 
-		HybridChart *chart = new HybridChart( props, WidgetCategory::VargaChart, varga );
+		HybridChart *chart = new HybridChart( props, ChartConfigId::Varga, varga );
 		chart->setRect( chartRect );
 		chart->OnDataChanged();
 		chart->doLayout( painter );
@@ -813,7 +818,7 @@ void PdfGenerator::printVargaChartGrid( Painter *painter, DocItemVargaChartGrid 
 void PdfGenerator::printChart( Painter *painter, DocItemChart *item )
 {
 	WidgetSkinLoader *skinloader = WidgetSkinLoader::get();
-	const WidgetSkin &skin = skinloader->getConfig( props->getSkin( item->category ));
+	const WidgetSkin &skin = skinloader->getConfig( props->getSkin( item->chartConfigId ));
 
 	// flood fill
 	if ( skin.brush.isOk() && skin.brush.style != wxBRUSHSTYLE_TRANSPARENT )
@@ -832,11 +837,11 @@ void PdfGenerator::printChart( Painter *painter, DocItemChart *item )
 #ifdef DEBUG_PDFGENERATOR
 		debuglog << "printChart UranianChart division " << item->division;
 #endif	
-		chart = new HybridChart( props, WidgetCategory::UranianChart, usection );
+		chart = new HybridChart( props, ChartConfigId::Uranian, usection );
 	}
 	else
 	{
-		chart = new HybridChart( props, item->category, usection );
+		chart = new HybridChart( props, item->chartConfigId, usection );
 	}
 	assert( chart );
 

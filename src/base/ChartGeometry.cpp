@@ -53,26 +53,26 @@
 **   ChartConfig   ---   Constructor
 **
 ******************************************************/
-ChartConfig::ChartConfig( const WidgetCategory category )
+ChartConfig::ChartConfig( const ChartConfigId id )
 {
-	switch( category )
+	switch( id )
 	{
-		case WidgetCategory::WesternChart:
+		case ChartConfigId::Western:
 			textFormat = TextFormat::Symbol;
 			zoomFactor = 120;
 			highlightOnMouseOver = true;
 		break;
 
-		case WidgetCategory::UranianChart:
+		case ChartConfigId::Uranian:
 			textFormat = TextFormat::Symbol;
 			zoomFactor = 120;
 		break;
 
-		case WidgetCategory::VargaChart:
+		case ChartConfigId::Varga:
 			retroStyle = RetroDisplayStyle::SimpleR;
 		break;
 
-		case WidgetCategory::SarvatobhadraChart:
+		case ChartConfigId::Sbc:
 			retroStyle = RetroDisplayStyle::SimpleR;
 		break;
 
@@ -101,7 +101,7 @@ ChartGeometry::ChartGeometry( const ChartGeometry &tocopy )
 {
 	this->name = tocopy.name;
 	this->geometryType = tocopy.geometryType;
-	this->matchingCategories = tocopy.matchingCategories;
+	this->matchingChartConfigIds = tocopy.matchingChartConfigIds;
 
 	for( const auto &e: tocopy.elements )
 	{
@@ -111,23 +111,6 @@ ChartGeometry::ChartGeometry( const ChartGeometry &tocopy )
 	//static int i = 0;
 	//debuglog << "COPY ChartGeometry " << ++i << " name " << name << " MAP size " << elements.size() ;
 }
-
-/*****************************************************
-**
-**   ChartGeometry   ---   MOVE Constructor
-**
-******************************************************/
-#if 0
-ChartGeometry::ChartGeometry( ChartGeometry &&orig )
-{
-	this->name = orig.name;
-	this->geometryType = orig.geometryType;
-	this->matchingCategories = orig.matchingCategories;
-
-	this->elements = orig.elements;
-	orig.elements.clear();
-}
-#endif
 
 /*****************************************************
 **
@@ -166,87 +149,69 @@ bool ChartGeometry::containsElementType( const CgElementType &type ) const
 
 /*****************************************************
 **
-**   ChartGeometry   ---   updateMatchingCategories
+**   ChartGeometry   ---   updateMatchingChartConfigIds
 **
 ******************************************************/
-void ChartGeometry::updateMatchingCategories()
+void ChartGeometry::updateMatchingChartConfigIds()
 {
-	matchingCategories.clear();
-
-	for( const auto &cat : { WidgetCategory::UniversalChart,
-      WidgetCategory::WesternChart,
-      WidgetCategory::UranianChart,
-      WidgetCategory::VargaChart,
-      WidgetCategory::SarvatobhadraChart } )
+	matchingChartConfigIds.clear();
+	for( const auto &cfgId : Enum<ChartConfigId>())
 	{
-		if ( findWidgetCategory( cat )) matchingCategories.insert( cat );
+		if ( matchesChartConfigId( cfgId ))
+		{
+			matchingChartConfigIds.insert( cfgId );
+		}
 	}
-
-#if 1
-	for( const auto cat : matchingCategories )
-	{
-		debuglog << "ChartGeometry::updateMatchingCategories " << name << " has category " << cat;
-	}
-#endif
 }
 
 /*****************************************************
 **
-**   ChartGeometry   ---   findWidgetCategory
+**   ChartGeometry   ---   matchesChartConfigId
 **
 ******************************************************/
-bool ChartGeometry::findWidgetCategory( const WidgetCategory &category ) const
+bool ChartGeometry::matchesChartConfigId( const ChartConfigId &configId ) const
 {
-#ifdef DEBUG_CHARTGEOMETRY
-	debuglog << "ChartGeometry::findWidgetCategory name " << name << " category " << category << " elements size " << elements.size();
-#endif
-	switch( category )
-	{
-		case WidgetCategory::UniversalChart:
-			return true;
-		break;
-		case WidgetCategory::None:
-			return false;
-		break;
-		default:
-		break;
-	}
-
+	bool ret = false;
 	for( auto &elem : elements )
 	{
 		assert( elem.second );
 		const CgElementType type = elem.second->getElementType();
-		switch( category )
+		switch( configId )
 		{
-			case WidgetCategory::VargaChart:
+			case ChartConfigId::Varga:
 				if ( type == CgElementType::EastGrid
 				|| type == CgElementType::SouthGrid
-				|| type == CgElementType::DiamondGrid ) return true;
+				|| type == CgElementType::DiamondGrid
+				|| type == CgElementType::Nakshatras
+				|| type == CgElementType::DasaLords
+				) ret = true;
 			break;
-			case WidgetCategory::SarvatobhadraChart:
-				if ( type == CgElementType::SbcGrid) return true;
+			case ChartConfigId::Sbc:
+				if ( type == CgElementType::SbcGrid) ret = true;
 			break;
-			case WidgetCategory::WesternChart:
+			case ChartConfigId::Western:
 				if ( type == CgElementType::Signs
-					// TODO warum crash wenn man das einkommentiert
-					//|| type ==  CgElementType::Houses
-					|| type ==  CgElementType::Nakshatras
-					|| type ==  CgElementType::DasaLords
-					|| type ==  CgElementType::Aspects
-					|| type ==  CgElementType::Angles
-					|| type ==  CgElementType::WesternPlanetRing
-				) return true;
+					|| type == CgElementType::Houses
+					|| type == CgElementType::Nakshatras
+					|| type == CgElementType::DasaLords
+					|| type == CgElementType::WesternAspects
+					|| type == CgElementType::WesternAngles
+					|| type == CgElementType::WesternPlanetRing
+				) ret = true;
 			break;
-			case WidgetCategory::UranianChart:
+			case ChartConfigId::Uranian:
 					if ( type ==  CgElementType::UranianDisk
 					|| type ==  CgElementType::UranianAspects
-				) return true;
+				) ret = true;
 			break;
 			default:
 			break;
 		}
 	}
-	return false;
+#ifdef DEBUG_CHARTGEOMETRY
+	debuglog << "ChartGeometry::matchesChartConfigId " << configId << " return " << ret << " elements size " << elements.size();
+#endif
+	return ret;
 }
 
 /*****************************************************
@@ -274,10 +239,10 @@ void ChartGeometryLoader::loadDefaultConfigs()
 		ChartGeometry geom( "Default Western Chart", ChartShape::Circle );
 		addDefault( geom.elements, CgElementType::Signs );
 		addDefault( geom.elements, CgElementType::Houses );
-		addDefault( geom.elements, CgElementType::Angles );
+		addDefault( geom.elements, CgElementType::WesternAngles );
 		addDefault( geom.elements, CgElementType::WesternPlanetRing );
-		addDefault( geom.elements, CgElementType::Aspects );
-		geom.updateMatchingCategories();
+		addDefault( geom.elements, CgElementType::WesternAspects );
+		geom.updateMatchingChartConfigIds();
 		configs.push_back( std::move( geom ));
 	}
 	{
@@ -287,31 +252,31 @@ void ChartGeometryLoader::loadDefaultConfigs()
 		geom.elements[ CgElementType::UranianDisk ] = disk;
 		addDefault( geom.elements, CgElementType::UranianPlanetRing );
 		addDefault( geom.elements, CgElementType::UranianAspects );
-		geom.updateMatchingCategories();
+		geom.updateMatchingChartConfigIds();
 		configs.push_back( std::move( geom ));
 	}
 	{
 		ChartGeometry geom( "Default South Indian Grid", ChartShape::Rectangle );
 		addDefault( geom.elements, CgElementType::SouthGrid );
-		geom.matchingCategories = { WidgetCategory::UniversalChart, WidgetCategory::VargaChart };
+		geom.updateMatchingChartConfigIds();
 		configs.push_back( std::move( geom ));
 	}
 	{
 		ChartGeometry geom( "Default East Indian Grid", ChartShape::Rectangle );
 		addDefault( geom.elements, CgElementType::EastGrid );
-		geom.updateMatchingCategories();
+		geom.updateMatchingChartConfigIds();
 		configs.push_back( std::move( geom ));
 	}
 	{
 		ChartGeometry geom( "Default North Indian/Diamond Grid", ChartShape::Rectangle );
 		addDefault( geom.elements, CgElementType::DiamondGrid );
-		geom.updateMatchingCategories();
+		geom.updateMatchingChartConfigIds();
 		configs.push_back( std::move( geom ));
 	}
 	{
 		ChartGeometry geom( "Default Sarvatobhadra Chart", ChartShape::Rectangle );
 		addDefault( geom.elements, CgElementType::SbcGrid );
-		geom.updateMatchingCategories();
+		geom.updateMatchingChartConfigIds();
 		configs.push_back( std::move( geom ));
 	}
 #ifdef DEBUG_CHARTGEOMETRY
@@ -336,7 +301,11 @@ CgElement *ChartGeometryLoader::createDefaultElement( const CgElementType &type 
 		break;
 
 		case CgElementType::Signs:
-			return  new CgLabelledAnnulus( CgElementType::Signs, 92, 79, 86 );
+		{
+			CgLabelledAnnulus *annulus = new CgLabelledAnnulus( CgElementType::Signs, 92, 79, 86 );
+			annulus->degreeMarkerCfg.show = true;
+			return annulus;
+		}
 		break;
 
 		case CgElementType::Houses:
@@ -347,8 +316,8 @@ CgElement *ChartGeometryLoader::createDefaultElement( const CgElementType &type 
 		}
 		break;
 
-		case CgElementType::Aspects:
-			return new CgDisk( CgElementType::Aspects, 50 );
+		case CgElementType::WesternAspects:
+			return new CgDisk( CgElementType::WesternAspects, 50 );
 		break;
 
 		case CgElementType::UranianPlanetRing:
@@ -366,9 +335,9 @@ CgElement *ChartGeometryLoader::createDefaultElement( const CgElementType &type 
 			return new CgUranianDisk;
 		break;
 
-		case CgElementType::Angles:
+		case CgElementType::WesternAngles:
 		{
-			CgLabelledAnnulus *t = new CgPlanetRing( CgElementType::Angles, 100, 50, 95 );
+			CgLabelledAnnulus *t = new CgPlanetRing( CgElementType::WesternAngles, 100, 50, 95 );
 			t->labelSize  = 150;
 			t->showOuterFrame = false;
 			t->showInnerFrame = false;
@@ -401,11 +370,7 @@ CgElement *ChartGeometryLoader::createDefaultElement( const CgElementType &type 
 		break;
 
 		case CgElementType::SbcGrid:
-		{
-			CgVedicChartGrid *grid = new CgVedicChartGrid( CgElementType::SbcGrid, 95.0 );
-			grid->showFieldNames = true;
 			return new CgVedicChartGrid( CgElementType::SbcGrid, 95.0 );
-		}
 		break;
 
 		default:
@@ -524,7 +489,7 @@ void ChartGeometryLoader::read_single_node( ChartGeometry &geom, const Json::Val
 				switch( type )
 				{
 					case CgElementType::Disk:
-					case CgElementType::Aspects:
+					case CgElementType::WesternAspects:
 					case CgElementType::UranianAspects:
 						worker.jsonToObject( *static_cast<CgDisk*>( elem ), key );
 					break;
@@ -542,7 +507,7 @@ void ChartGeometryLoader::read_single_node( ChartGeometry &geom, const Json::Val
 
 					case CgElementType::UranianPlanetRing:
 					case CgElementType::WesternPlanetRing:
-					case CgElementType::Angles:
+					case CgElementType::WesternAngles:
 						worker.jsonToObject( *static_cast<CgPlanetRing*>( elem ), key );
 					break;
 
@@ -572,7 +537,7 @@ void ChartGeometryLoader::read_single_node( ChartGeometry &geom, const Json::Val
 	}
 
 	configs.push_back( std::move( geom ));
-	geom.updateMatchingCategories();
+	geom.updateMatchingChartConfigIds();
 #ifdef DEBUG_CHARTGEOMETRY
 	debuglog << "Finished ChartGeometryLoader::read_single_node";
 #endif
@@ -646,11 +611,11 @@ void ChartGeometry::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 	transformJson<CgLabelledAnnulus>( v, jh, this, CgElementType::Signs );
 
 	transformJson<CgLabelledAnnulus>( v, jh, this, CgElementType::Houses );
-	transformJson<CgDisk>( v, jh, this, CgElementType::Aspects );
+	transformJson<CgDisk>( v, jh, this, CgElementType::WesternAspects );
 
 	transformJson<CgPlanetRing>( v, jh, this, CgElementType::UranianPlanetRing );
 	transformJson<CgPlanetRing>( v, jh, this, CgElementType::WesternPlanetRing );
-	transformJson<CgPlanetRing>( v, jh, this, CgElementType::Angles );
+	transformJson<CgPlanetRing>( v, jh, this, CgElementType::WesternAngles );
 
 	transformJson<CgUranianDisk>( v, jh, this, CgElementType::UranianDisk );
 	transformJson<CgDisk>( v, jh, this, CgElementType::UranianAspects );
@@ -702,12 +667,12 @@ void ChartGeometryLoader::loadSingleConfig( const Json::Value &v, JsonHandler &j
 		}
 	}
 	geom.fromJsonValue( v, jh );
-	geom.updateMatchingCategories();
+	geom.updateMatchingChartConfigIds();
 	
 
 #ifdef DEBUG_CHARTGEOMETRY
 	debuglog << "Finished elem: " << geom.name << " elem size " << geom.elements.size()
-		<< " matches " << geom.matchingCategories.size() << " categories ";
+		<< " matches " << geom.matchingChartConfigIds.size() << " chart config ids";
 #endif
 	configs.push_back( std::move( geom ));
 }
@@ -740,61 +705,20 @@ ChartGeometry &ChartGeometryLoader::getErrorConfig()
 **   ChartGeometryLoader   ---   getAllIdsAndNames
 **
 ******************************************************/
-std::vector<std::pair<uint,wxString>> ChartGeometryLoader::getAllIdsAndNames( const WidgetCategory &cat )
+std::vector<std::pair<uint,wxString>> ChartGeometryLoader::getAllIdsAndNames( const ChartConfigId &chartConfigId )
 {
-#ifdef DEBUG_CHARTGEOMETRY
-	debuglog << "ChartGeometryLoader::getAllIdsAndNames " << cat << " size " << getSize();
-#endif
 	std::vector<std::pair<uint,wxString>> list;
-
 	uint id = 0;
 	for( const ChartGeometry &geom : getConfigs())
 	{
-#ifdef DEBUG_CHARTGEOMETRY
-		debuglog << "ChartGeometryLoader::getAllIdsAndNames " << geom.name << " matching cats " << geom.matchingCategories.size();
-#endif
-		if ( geom.matchesWidgetCategory( cat )) list.push_back( std::make_pair( id, geom.name ));
+		if ( geom.matchesChartConfigId( chartConfigId )) list.push_back( std::make_pair( id, geom.name ));
 		++id;
 	}
+
 #ifdef DEBUG_CHARTGEOMETRY
-	debuglog << "ChartGeometryLoader::getAllIdsAndNames size " << list.size();
+	debuglog << "ChartGeometryLoader::getAllIdsAndNames id " << chartConfigId << " size " << list.size();
 #endif
 	return list;
-}
-
-/*****************************************************
-**
-**   ChartGeometryLoader   ---   findNextGeometry
-**
-******************************************************/
-uint ChartGeometryLoader::findNextGeometry( const WidgetCategory &category, const uint &geom )
-{
-	const uint totalsize = getSize();
-#ifdef DEBUG_CHARTGEOMETRY
-	debuglog << "ChartGeometryLoader::findNextGeometry index " << geom << " category " << category
-		<< " totalsize " << totalsize;
-#endif
-
-	if ( totalsize == 0 ) return UINT_FOR_NOT_FOUND;
-
-	uint ret = geom;
-	for( uint i = 0; i < totalsize; i++ )
-	{
-		ret++;
-		if ( ret >= totalsize ) ret = 0;
-#if 0
-		const ChartGeometry geom = getConfig( ret );
-		debuglog << "ChartGeometryLoader::findNextGeometry geom " << geom.name << " categories " << geom.matchingCategories.size();
-		for( const auto c : geom.matchingCategories )
-		{
-			debuglog << "ChartGeometryLoader::findNextGeometry geom " << geom.name << " category " << c;
-		}
-#endif
-		if ( getConfig( ret ).matchesWidgetCategory( category )) return ret;
-	}
-	errorlog << "ChartGeometryLoader::findNextGeometry cannot find next geom for id " << geom
-		<< " and category " << category;
-	return UINT_FOR_NOT_FOUND;
 }
 
 /*****************************************************
@@ -802,14 +726,40 @@ uint ChartGeometryLoader::findNextGeometry( const WidgetCategory &category, cons
 **   ChartGeometryLoader   ---   findFirstGeometry
 **
 ******************************************************/
-uint ChartGeometryLoader::findFirstGeometry( const WidgetCategory &category, const uint &geom )
+uint ChartGeometryLoader::findFirstGeometry( const ChartConfigId &configId, const uint &geom )
 {
 #ifdef DEBUG_CHARTGEOMETRY
-	debuglog << "ChartGeometryLoader::findFirstGeometry index " << geom << " category " << category;
+	debuglog << "ChartGeometryLoader::findFirstGeometry index " << geom << " chartConfigId " << configId;
 #endif
 
-	if ( geom < getSize() && getConfig( geom ).matchesWidgetCategory( category )) return geom;
-	return findNextGeometry( category, geom );
+	if ( geom < getSize() && getConfig( geom ).matchesChartConfigId( configId )) return geom;
+	return findNextGeometry( configId, geom );
+}
+
+/*****************************************************
+**
+**   ChartGeometryLoader   ---   findNextGeometry
+**
+******************************************************/
+uint ChartGeometryLoader::findNextGeometry( const ChartConfigId &configId, const uint &geom )
+{
+	const uint totalsize = getSize();
+#ifdef DEBUG_CHARTGEOMETRY
+	debuglog << "ChartGeometryLoader::findNextGeometry index " << geom << " configId " << configId
+		<< " totalsize " << totalsize;
+#endif
+	if ( totalsize == 0 ) return UINT_FOR_NOT_FOUND;
+
+	uint ret = geom;
+	for( uint i = 0; i < totalsize; i++ )
+	{
+		ret++;
+		if ( ret >= totalsize ) ret = 0;
+		if ( getConfig( ret ).matchesChartConfigId( configId )) return ret;
+	}
+	errorlog << "ChartGeometryLoader::findNextGeometry cannot find next geom for id " << geom
+		<< " and configId " << configId;
+	return UINT_FOR_NOT_FOUND;
 }
 
 /*****************************************************
@@ -817,11 +767,11 @@ uint ChartGeometryLoader::findFirstGeometry( const WidgetCategory &category, con
 **   ChartGeometryLoader   ---   findPreviousGeometry
 **
 ******************************************************/
-uint ChartGeometryLoader::findPreviousGeometry( const WidgetCategory &category, const uint &geom )
+uint ChartGeometryLoader::findPreviousGeometry( const ChartConfigId &configId, const uint &geom )
 {
 	const uint totalsize = getSize();
 #ifdef DEBUG_CHARTGEOMETRY
-	debuglog << "ChartGeometryLoader::findPreviousGeometry index " << geom << " category " << category
+	debuglog << "ChartGeometryLoader::findPreviousGeometry index " << geom << " configId " << configId
 		<< " totalsize " << totalsize;
 #endif
 
@@ -832,9 +782,10 @@ uint ChartGeometryLoader::findPreviousGeometry( const WidgetCategory &category, 
 	{
 		if ( ret == 0 ) ret = totalsize - 1;
 		else ret--;
-		if ( getConfig( ret ).matchesWidgetCategory( category )) return ret;
+		if ( getConfig( ret ).matchesChartConfigId( configId )) return ret;
 	}
 	errorlog << "ChartGeometryLoader::findPreviousGeometry cannot find next geom for id " << geom
-		<< " and category " << (int)category;
+		<< " and configId " << configId;
 	return UINT_FOR_NOT_FOUND;
 }
+

@@ -36,8 +36,6 @@
 
 #include "ChartConflet.h"
 
-struct ChartConfig;
-
 class wxCheckBox;
 class wxChoice;
 class wxStaticText;

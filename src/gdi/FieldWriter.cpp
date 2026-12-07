@@ -106,7 +106,7 @@ public:
 		const DataContext datatype = props->getDataContext();
 
 		const Viewpoint &viewpoint = chart->getViewpoint();
-		ChartConfig *chartConfig = chart->getChartConfig( WidgetCategory::VargaChart );
+		ChartConfig *chartConfig = grid->getChartConfig();
 		PlanetConfig planetCfg = astroconfig->getViewpointConfig( viewpoint ).planets;
 		planetCfg.textFormat = chartConfig->textFormat;
 
@@ -250,7 +250,7 @@ public:
 		HybridChart *chart = grid->chart;
 		const Varga varga = chart->getVarga();
 
-		const VedicChartCenterType type = chart->getChartConfig( WidgetCategory::VargaChart )->centerInfoType;
+		const VedicChartCenterType type = grid->getChartConfig()->centerInfoType;
 		if ( type == VedicChartCenterType::Nothing ) return tf;
 
 		if ( varga == Varga::Bhava )
@@ -449,7 +449,7 @@ public:
 		uint field;
 		HybridChart *chart = grid->chart;
 		ContextProps_ptr props = chart->getProps();
-		ChartConfig *sbccfg = chart->getChartConfig( WidgetCategory::SarvatobhadraChart );
+		ChartConfig *sbccfg = grid->getChartConfig();
 
 		const Viewpoint &viewpoint = chart->getViewpoint();
 		PlanetConfig planetCfg = astroconfig->getViewpointConfig( viewpoint ).planets;

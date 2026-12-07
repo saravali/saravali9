@@ -253,7 +253,7 @@ void NotebookWidget::updatePage( const int &sel )
 		page->OnDataChanged();
 		dirty[sel] = false;
 	}
-	pages[sel]->Refresh();
+	//pages[sel]->Refresh();
 }
 
 /*****************************************************

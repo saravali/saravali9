@@ -34,8 +34,7 @@
 #include "HybridChart.h"
 
 #include "astroconfig.h"
-#include "ChartConfig.h"
-#include "ChartElement.h"
+#include "CategoryHelper.h"
 #include "ChartGeometry.h"
 #include "ConfigListItems.h"
 #include "ContextProperties.h"
@@ -52,30 +51,16 @@
 extern Astroconfig *astroconfig;
 extern Gdiconfig *gdiconfig;
 
-#define DEBUG_HYBRIDCHART
+//#define DEBUG_HYBRIDCHART
 
 /*****************************************************
 **
 **   HybridChart   ---   Constructor
 **
 ******************************************************/
-HybridChart::HybridChart( ContextProps_ptr props, const WidgetCategory &category, const WidgetCategory parentCategory )
-	: GdiWidget( props, category ),
-		varga( Varga::Rasi ),
-		parentCategory( parentCategory )
-{
-	avtype = AvType::None;
-	avobject = PlanetId::None;
-	init();
-}
-
-/*****************************************************
-**
-**   HybridChart   ---   Constructor
-**
-******************************************************/
-HybridChart::HybridChart( ContextProps_ptr props, const WidgetCategory &category, const Varga &varga )
-	: GdiWidget( props, category ),
+HybridChart::HybridChart( ContextProps_ptr props, const ChartConfigId &configId, const Varga &varga )
+	: GdiWidget( props, CategoryHelper::getWidgetCategory( configId )),
+		chartConfigId( configId ),
 		varga( varga )
 {
 	avtype = AvType::None;
@@ -88,8 +73,9 @@ HybridChart::HybridChart( ContextProps_ptr props, const WidgetCategory &category
 **   HybridChart   ---   Constructor
 **
 ******************************************************/
-HybridChart::HybridChart( ContextProps_ptr props, const WidgetCategory &category, UranianSection *ucfg )
-	: GdiWidget( props, category, ucfg ),
+HybridChart::HybridChart( ContextProps_ptr props, const ChartConfigId &configId, UranianSection *ucfg )
+	: GdiWidget( props, CategoryHelper::getWidgetCategory( configId ), ucfg ),
+		chartConfigId( configId ),
 		varga( Varga::Rasi )
 {
 	avtype = AvType::None;
@@ -105,6 +91,7 @@ HybridChart::HybridChart( ContextProps_ptr props, const WidgetCategory &category
 HybridChart::HybridChart( ContextProps_ptr props, AshtakavargaExpert *avexpert, const AvType &avtype,
 	const PlanetId &ob )
 	: GdiWidget( props, WidgetCategory::VargaChart ),
+		chartConfigId( ChartConfigId::Varga ),
 		avexpert( avexpert ),
 		avtype( avtype ),
 		avobject( ob ),
@@ -137,8 +124,6 @@ void HybridChart::init()
 {
 	activeTerms.clear();
 	leadingActiveTerm = std::make_pair( MTerm( TermId::None ), HoroscopeRole::None );
-
-	aries = 0.0;
 }
 
 /*****************************************************
@@ -194,12 +179,6 @@ void HybridChart::onCoordinatesChanged()
 #ifdef DEBUG_HYBRIDCHART
 	debuglog << "HybridChart::onCoordinatesChanged size " << elements.size();
 #endif
-	aries = calculateAries();
-
-#ifdef DEBUG_HYBRIDCHART
-	debuglog << "HybridChart::onCoordinatesChanged element size " << elements.size()
-		<< " aries " << aries;
-#endif
 
 	for( auto &elem : elements )
 	{
@@ -251,7 +230,7 @@ void HybridChart::paintWidgets( Painter *painter, const MRect& refreshRect )
 	{
 		errorlog << "Exception: " << e.what();
 	}
-#if 1
+#if 0
 	painter->setDefaults();
 	painter->setTransparentBrush();
 	painter->setPen( *wxGREEN );
@@ -279,14 +258,13 @@ void HybridChart::doPaint( Painter *painter, const MRect& refreshRect )
 {
 #ifdef DEBUG_HYBRIDCHART
 	StopWatch sw;
-	WidgetCategory cat = getWidgetCategory();
 	ChartGeometryLoader *loader = ChartGeometryLoader::get();
 
-	debuglog << "START HybridChart::paint category " << cat
+	debuglog << "START HybridChart::paint chartConfigId " << chartConfigId << " category " << getWidgetCategory()
 		<< " viewpoint " << (int)getViewpoint()
-		<< " skin " << props->getSkin( cat )
-		<< " geom " << props->getGeometry( cat )
-		<< " geom name " << loader->getConfig( props->getGeometry( cat )).name
+		<< " skin " << props->getSkin( chartConfigId )
+		<< " geom " << props->getGeometry( chartConfigId )
+		<< " geom name " << loader->getConfig( props->getGeometry( chartConfigId )).name
 		<< " RECT " << rect
 		<< " refreshRect " << refreshRect;
 #endif
@@ -630,17 +608,6 @@ WidgetResponse HybridChart::handleMouseLeftEvent( const MComplex &p )
 
 /*****************************************************
 **
-**   HybridChart   ---   getRelativeFontSize
-**
-******************************************************/
-double HybridChart::getRelativeFontSize() const
-{
-	ChartConfig *cfg = getChartConfig( getWidgetCategory() );
-	return cfg->relativeFontSize;
-}
-
-/*****************************************************
-**
 **   HybridChart   ---    getAyanamsa
 **
 ******************************************************/
@@ -652,150 +619,71 @@ double HybridChart::getAyanamsa() const
 
 /*****************************************************
 **
-**   HybridChart   ---    calculateAries
+**   HybridChart   ---   getChartConfigId
 **
 ******************************************************/
-double HybridChart::calculateAries()
+ChartConfigId HybridChart::getChartConfigId( const CgElementType &type ) const
 {
-#ifdef DEBUG_HYBRIDCHART
-	debuglog << "HybridChart::calculateAries category " << category;
-#endif
-	ChartConfig *chartCfg = getChartConfig( category );
-	assert( chartCfg );
+	ChartConfigId id = ChartConfigId::None;
 
-	switch( category )
+	switch( type )
 	{
-		case WidgetCategory::WesternChart:
-		{
-			const WesternChartOrientation orient = category == WidgetCategory::WesternChart
-				? getChartConfig( WidgetCategory::WesternChart )->chartOrientation
-				: WesternChartOrientation::Cancer0;
-			assert_valid_enum<WesternChartOrientation>( orient );
+		case CgElementType::Signs:
+		case CgElementType::WesternPlanetRing:
+		case CgElementType::WesternAngles:
+		case CgElementType::WesternAspects:
+		case CgElementType::Houses:
+		case CgElementType::Nakshatras:
+		case CgElementType::DasaLords:
+			id = ChartConfigId::Western;
+		break;
 
-			switch( chartCfg->chartOrientation )
-			{
-				case WesternChartOrientation::Ascendant:
-					return getFirstHoroscope()
-						? red_deg( 180 - getFirstHoroscope()->getLongitude( PlanetId::Ascendant, getViewpoint() )) : 180;
-				break;
-				case WesternChartOrientation::House1:
-					return getFirstHoroscope()
-						? red_deg( 180 - getFirstHoroscope()->getHouseCusp( House::h1, getViewpoint() ) ) : 180;
-				break;
-				case WesternChartOrientation::Meridian:
-					return getFirstHoroscope()
-						? red_deg( 90 - getFirstHoroscope()->getLongitude( PlanetId::Meridian, getViewpoint() )) : 180;
-				break;
-				default: 
-				break;
-			}
-			static const std::list<std::pair<WesternChartOrientation,int>> fixed_orientations =
-			{
-				{ WesternChartOrientation::Aries0, 90 },
-				{ WesternChartOrientation::Aries15, 75 },
-				{ WesternChartOrientation::Cancer0, 0 },
-				{ WesternChartOrientation::Cancer15, 345 },
-				{ WesternChartOrientation::Leo0, 330 },
-				{ WesternChartOrientation::Libra0, 270 },
-				{ WesternChartOrientation::Libra15, 255 },
-				{ WesternChartOrientation::Capricorn0, 180 },
-				{ WesternChartOrientation::Capricorn15, 165 }
-			};
-			for( auto &o : fixed_orientations )
-			{
-				if ( chartCfg->chartOrientation == o.first ) return (double)o.second;
-			}
-		}
+		case CgElementType::UranianDisk:
+		case CgElementType::UranianAspects:
+		case CgElementType::UranianPlanetRing:
+			id = ChartConfigId::Uranian;
 		break;
-		case WidgetCategory::UranianChart:
-			assert( usection );
-			if ( usection->chartDivision > 1 )
-			{
-				switch( chartCfg->uranianChartOrigin )
-				{
-					case UranianChartOrigin::Top:
-						return 90.0;
-					break;
-					case UranianChartOrigin::Left:
-						return 180.0;
-					break;
-					case UranianChartOrigin::Bottom:
-						return 270.0;
-					break;
-					case UranianChartOrigin::Right:
-					default:
-						return 0.0;
-					break;
-				}
-			}
-			else return 0.0;
-			
+
+		case CgElementType::EastGrid:
+		case CgElementType::SouthGrid:
+		case CgElementType::DiamondGrid:
+			id = ChartConfigId::Varga;
 		break;
-		case WidgetCategory::VargaChart:
-		case WidgetCategory::SarvatobhadraChart:
+
+		case CgElementType::SbcGrid:
+			id = ChartConfigId::Sbc;
+		break;
+
 		default:
-			return 0.0;
+		case CgElementType::Disk:
+		case CgElementType::Annulus:
+		case CgElementType::Image:
 		break;
 	}
-	return 0.0;
+#ifdef DEBUG_HYBRIDCHART
+	debuglog << "HybridChart::getChartConfigId type " << (int)type << " result " << id;
+#endif
+	return id;
 }
-
-/*****************************************************
-**
-**   HybridChart   ---   getEffectiveLongitude
-**
-******************************************************/
-double HybridChart::getEffectiveLongitude( const double &l )
-{
-	const int division = usection ? usection->chartDivision : 1;
-	assert( division );
-	double a =  division * d_red( l + getAries(), division );
-	double b = red_deg( getAries() + division * d_red( l, division ));
-	debuglog << "OTTO3 l " << l << " division " << division << " value " << a <<  " aries " << getAries() << " total " << b;;
-	return red_deg( getAries() + division * d_red( l, division ));
-}
-
 
 /*****************************************************
 **
 **   HybridChart   ---   getChartConfig
 **
 ******************************************************/
-ChartConfig *HybridChart::getChartConfig( const WidgetCategory &cat ) const
+ChartConfig *HybridChart::getChartConfig( const CgElementType &type )
 {
-	if ( overiddenChartConfig.first == cat )
-	{
 #ifdef DEBUG_HYBRIDCHART
-		debuglog << "HybridChart::getChartConfig cat " << cat << " FOUND";
+	debuglog << "HybridChart::getChartConfig type " << (int)type;
 #endif
+	const ChartConfigId id = getChartConfigId( type );
+	assert_valid_enum( id );
+
+	if ( overiddenChartConfig.first == id )
+	{
 		return overiddenChartConfig.second;
 	}
-#ifdef DEBUG_HYBRIDCHART
-	debuglog << "HybridChart::getChartConfig cat " << cat << " NOT FOUND";
-#endif
-
-	switch( cat )
-	{
-		case WidgetCategory::WesternChart:
-			return &gdiconfig->chartWestern;
-		break;
-		case WidgetCategory::UranianChart:
-			return &gdiconfig->chartUranian;
-		break;
-		case WidgetCategory::VargaChart:
-			return &gdiconfig->chartVarga;
-		break;
-		case WidgetCategory::SarvatobhadraChart:
-			return &gdiconfig->chartSbc;
-		break;
-		case WidgetCategory::UniversalChart:
-			return &gdiconfig->chartUniversal;
-		break;
-		default:
-			assert( false );
-		break;
-	}
-	return nullptr;
+	return gdiconfig->getChartConfig( id );
 }
 
 /*****************************************************
@@ -805,32 +693,25 @@ ChartConfig *HybridChart::getChartConfig( const WidgetCategory &cat ) const
 ******************************************************/
 const ChartGeometry &HybridChart::getGeometry()
 {
-	ChartGeometryLoader *loader = ChartGeometryLoader::get();
-	const auto cat = getWidgetCategory();
-
-//#ifdef DEBUG_HYBRIDCHART
-#if 0
-	static int count = 0;
-	debuglog << "HybridChart::getGeometry cat " << cat << " count " << ++count;
+#ifdef DEBUG_HYBRIDCHART
+	debuglog << "HybridChart::getGeometry category " << getWidgetCategory() << " chartConfigId " << chartConfigId;
 #endif
 
-	/*
-	* idea of cache is to avoid many calls of findFirstGeometry if geom is not set
-	*/
-	uint geom = props->getGeometry( cat );
+	ChartGeometryLoader *loader = ChartGeometryLoader::get();
+	uint geom = props->getGeometry( chartConfigId );
 	if ( geom == UINT_FOR_LAZY_WAITING || geom == UINT_FOR_NOT_FOUND )
 	{
-		if ( auto a = geomCache.find( cat ); a != geomCache.end())
+		if ( auto a = geomCache.find( chartConfigId ); a != geomCache.end())
 		{
 			geom = a->second;
 		}
 		else
 		{
-			geom = loader->findFirstGeometry( cat, geom );
-			geomCache[ cat ] = geom;
+			geom = loader->findFirstGeometry( chartConfigId, geom );
+			geomCache[ chartConfigId ] = geom;
 
 #ifdef DEBUG_HYBRIDCHART
-			debuglog << "HybridChart::getGeometry setup cache for cat " << cat << ", value is " << geom;
+			debuglog << "HybridChart::getGeometry setup cache for chartConfigId " << chartConfigId << ", value is " << geom;
 #endif
 		}
 	}

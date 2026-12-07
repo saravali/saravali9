@@ -54,7 +54,7 @@
 **
 ******************************************************/
 ChartOptionsVarga::ChartOptionsVarga( wxWindow *parent, ContextProps_ptr props, ChartConfig *cfg )
-	: ChartOptionsPanel( parent, props, cfg )
+	: ChartOptionsPanel( parent, props, ChartConfigId::Varga, cfg )
 {
 	assert( cfg );
 
@@ -164,7 +164,7 @@ void ChartOptionsVarga::updateUi()
 {
 	debuglog << "ChartOptionsVarga::updateUi";
 
-	const uint gid = props->getGeometry( WidgetCategory::VargaChart );
+	const uint gid = props->getGeometry( ChartConfigId::Varga );
 	const ChartGeometry &geom = ChartGeometryLoader::get()->getConfig( gid );
 
 	const bool isNorthIndianChart = geom.containsElementType( CgElementType::DiamondGrid );

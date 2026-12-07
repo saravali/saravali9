@@ -32,8 +32,10 @@
 ************************************************************************/
 
 #include "ChartElementImpl.h"
+
 #include "DocHelper.h"
 #include "HybridChart.h"
+#include "mstring.h"
 
 /*****************************************************
 **

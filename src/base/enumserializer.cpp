@@ -430,6 +430,48 @@ void string_to_enum( const wxString &s, UranianMatchFormat &x )
 
 /***********************************
 *
+* enum ChartConfigId
+*
+************************************/
+const static std::list<std::pair<ChartConfigId, wxString>> mapping_list_ChartConfigId =
+{
+	{ ChartConfigId::None, "None" },
+	{ ChartConfigId::Western, "Western" },
+	{ ChartConfigId::Uranian, "Uranian" },
+	{ ChartConfigId::Varga, "Varga" },
+	{ ChartConfigId::Sbc, "Sbc" },
+};
+
+wxString enum_to_string( const ChartConfigId &a )
+{
+	for( const auto &p : mapping_list_ChartConfigId ) 
+	{
+		if ( p.first == a )
+		{
+		 return p.second;
+		}
+	}
+	mstringstream m;
+	m << "None (" << (int)a << ")";
+	return m.str();
+}
+
+void string_to_enum( const wxString &s, ChartConfigId &x )
+{
+	for( const auto &p : mapping_list_ChartConfigId ) 
+	{
+		if ( p.second == s )
+		{
+		 x = p.first;
+		 return;
+		}
+	}
+	errorlog << "Cannot convert string \"" << s << "\" to scoped enum of type ChartConfigId";
+	x = ChartConfigId::None;
+}
+
+/***********************************
+*
 * enum TermId
 *
 ************************************/
@@ -4561,10 +4603,9 @@ const static std::list<std::pair<CgElementType, wxString>> mapping_list_CgElemen
 	{ CgElementType::Houses, "Houses" },
 	{ CgElementType::Nakshatras, "Nakshatras" },
 	{ CgElementType::DasaLords, "DasaLords" },
-	{ CgElementType::WesternSigns, "WesternSigns" },
 	{ CgElementType::WesternPlanetRing, "WesternPlanetRing" },
-	{ CgElementType::Angles, "Angles" },
-	{ CgElementType::Aspects, "Aspects" },
+	{ CgElementType::WesternAngles, "WesternAngles" },
+	{ CgElementType::WesternAspects, "WesternAspects" },
 	{ CgElementType::Image, "Image" },
 	{ CgElementType::UranianDisk, "UranianDisk" },
 	{ CgElementType::UranianAspects, "UranianAspects" },

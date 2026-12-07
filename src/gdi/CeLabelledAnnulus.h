@@ -36,6 +36,8 @@
 
 #include "ChartElementImpl.h"
 
+struct ChartFieldPattern;
+
 /*************************************************//**
 *
 * 

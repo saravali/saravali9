@@ -75,9 +75,9 @@ public:
 		ContextProps_ptr props = chart->getProps();
 
 		const ChartGeometry &geom = chart->getGeometry();
-		const bool hasAnglesElement  = geom.containsElementType( CgElementType::Angles );
+		const bool hasAnglesElement  = geom.containsElementType( CgElementType::WesternAngles );
 
-		const auto obs = props->getPlanets( viewpoint );
+		const auto obs = props->getPlanets( viewpoint, { FilterGroup::Houses } );
 		for( auto term : TermList( obs, TermId::Single ))
 		{
 #ifdef DEBUG_WESTERNPLANETS
@@ -87,6 +87,17 @@ public:
 
 			// ignore item if (1) role = radix and (2) planet is angle and (3) angle element is contained in chart
 			if ( PlanetHelper::isAngle( term.getFirstPlanet()) && hasAnglesElement && role == chart->getFirstRole()) continue;
+
+			// Do not show cardinal points under certain conditions
+			if ( PlanetHelper::isCardinalPoint( term.getFirstPlanet()))
+			{
+				// no cardinal points in radix
+				if ( role == chart->getFirstRole()) continue;
+
+				//only shifted charts apply
+				else if ( ! DirectionCalculator::get()->isShiftedRole( role )) continue;
+			}
+
 			terms.push_back( term );
 		}
 		return terms;

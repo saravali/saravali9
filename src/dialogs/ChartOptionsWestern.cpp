@@ -59,8 +59,10 @@ enum { CD_PER_TYPE = wxID_HIGHEST + 1,
 **
 ******************************************************/
 ChartOptionsWestern::ChartOptionsWestern(  wxWindow *parent, ContextProps_ptr props, ChartConfig *cfg )
-	: ChartOptionsPanel( parent, props, cfg )
+	: ChartOptionsPanel( parent, props, ChartConfigId::Western, cfg )
 {
+	debuglog << "ChartOptionsWestern::ChartOptionsWestern";
+
 	// begin wxGlade: ChartOptionsWestern::ChartOptionsWestern
 	wxBoxSizer* sizer_main = new wxBoxSizer(wxVERTICAL);
 	wxStaticBoxSizer* sizer_options = new wxStaticBoxSizer(new wxStaticBox(this, wxID_ANY, _("Western Chart Options")), wxVERTICAL);

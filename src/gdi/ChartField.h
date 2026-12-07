@@ -37,7 +37,7 @@
 #include "gdibase.h"
 #include "mstring.h"
 
-class HybridChart;
+class ChartElementBase;
 class Painter;
 struct VedicChartConfig;
 
@@ -82,9 +82,9 @@ public:
 	/**
 	 *  creates a field according to rectangle geometry, field type and chart center position (graviation)
 	 */
-	ChartField( HybridChart*, const MRect&, const Align&, const FieldType = FieldType::Full );
+	ChartField( ChartElementBase*, const MRect&, const Align&, const FieldType = FieldType::Full );
 
-	ChartField( HybridChart*, const Align&, const FieldType = FieldType::Full );
+	ChartField( ChartElementBase*, const Align&, const FieldType = FieldType::Full );
 
 	void paint( Painter*, const bool doZoom = false );
 
@@ -151,7 +151,7 @@ public:
 	 */
 	MString contents, tcontents, label;
 
-	HybridChart *chart;
+	ChartElementBase *elem;
 };
 
 #endif

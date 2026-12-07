@@ -33,16 +33,17 @@
 
 #include "ChartElement.h"
 
+#include "astroconfig.h"
 #include "ChartGeometry.h"
 #include "ContextProperties.h"
+#include "enumserializer.h"
 #include "Horoscope.h"
 #include "HybridChart.h"
+#include "logger.h"
 #include "mathbase.h"
 #include "Painter.h"
 
-#include <math.h>
-
-#define DEBUG_CHARTELEMENT
+//#define DEBUG_CHARTELEMENT
 
 /*****************************************************
 **
@@ -54,6 +55,17 @@ ChartElementBase::ChartElementBase( HybridChart *chart )
 {
 	assert( chart );
 	drawStackPosition = 0;
+}
+
+/*****************************************************
+**
+**   ChartElementBase   ---   getChartConfig
+**
+******************************************************/
+ChartConfig *ChartElementBase::getChartConfig()
+{
+	assert( chart );
+	return chart->getChartConfig( getElementType() );
 }
 
 /*****************************************************
@@ -280,16 +292,6 @@ MComplex ChartElementBase::diskPointToXy( const double &angle,  CgDisk *disc ) c
 **   ChartElementBase   ---   paintDisk
 **
 ******************************************************/
-void ChartElementBase::paintDisk( Painter *painter, CgDisk *disc )
-{
-	paintDisk( painter, *disc );
-}
-
-/*****************************************************
-**
-**   ChartElementBase   ---   paintDisk
-**
-******************************************************/
 void ChartElementBase::paintDisk( Painter *painter, const double &radius, const ChartShape geometryType ) const
 {
 	assert( painter );
@@ -363,6 +365,16 @@ void ChartElementBase::paintDisk( Painter *painter, CgDisk disk )
 {
 	if ( ! disk.show ) return;
 	paintDisk( painter, disk.radius, disk.geometryType );
+}
+
+/*****************************************************
+**
+**   ChartElementBase   ---   paintDisk
+**
+******************************************************/
+void ChartElementBase::paintDisk( Painter *painter, CgDisk *disc )
+{
+	paintDisk( painter, *disc );
 }
 
 /*****************************************************
@@ -454,12 +466,6 @@ void ChartElementBase::drawAnnulusSegment( Painter *painter, CgAnnulus *annulus,
 void ChartElementBase::paintAnnulusConnector( Painter *painter, const double &angle, const CgDisk &disc, const double &r )
 {
 	paintAnnulusConnector( painter, angle, disc.radius, disc.radius + r, disc.geometryType );
-	/*
-	assert( painter );
-	const MComplex p1 = diskPointToXy( a, disc.radius + r, disc.geometryType );
-	const MComplex p2 = diskPointToXy( a, disc.radius, disc.geometryType );
-	painter->drawLine( p1, p2 );
-	*/
 }
 
 /*****************************************************
@@ -493,7 +499,7 @@ void ChartElementBase::paintDegreeScale( Painter *painter, const double &radius,
 
 	if ( ! cfg.show ) return;
 	
-	const double origin = chart->getAries();
+	const double origin = getChartOrigin();
 	const double stepWidth = division;
 	const ChartShape shape = ChartShape::Inherited;
 
@@ -568,6 +574,114 @@ void ChartElementBase::paintMarkerLine( Painter *painter, const double &longitud
 
 /*****************************************************
 **
+**   ChartElementBase   ---   getEffectiveLongitude
+**
+******************************************************/
+double ChartElementBase::getEffectiveLongitude( const double &l ) const
+{
+	assert( chart );
+	UranianSection *usection = chart->getUranianSection();
+	const int division = usection ? usection->chartDivision : 1;
+	assert( division );
+	return red_deg( getChartOrigin() + division * d_red( l, division ));
+}
+
+/*****************************************************
+**
+**   ChartElementBase   ---   getChartOrigin
+**
+******************************************************/
+double ChartElementBase::getChartOrigin() const
+{
+	const CgElementType elemType = getElementType();
+	assert( chart );
+	const ChartConfigId configId = chart->getChartConfigId( elemType );
+
+#ifdef DEBUG_CHARTELEMENT
+	debuglog << "ChartElementBase::getChartOrigin element type " << (int)elemType << " config id " << configId;
+#endif
+	ChartConfig *chartCfg = chart->getChartConfig( elemType );
+	if( ! chartCfg ) return 0.0;
+
+	switch( configId )
+	{
+		case ChartConfigId::Western:
+		{
+			Horoscope_ptr horoscope = chart->getFirstHoroscope();
+			if ( horoscope )
+			{
+				switch( chartCfg->chartOrientation )
+				{
+					case WesternChartOrientation::Ascendant:
+						return red_deg( 180 - horoscope->getLongitude( PlanetId::Ascendant, chart->getViewpoint() ));
+					break;
+					case WesternChartOrientation::House1:
+						return red_deg( 180 - horoscope->getHouseCusp( House::h1, chart->getViewpoint() ) );
+					break;
+					case WesternChartOrientation::Meridian:
+							return red_deg( 90 - horoscope->getLongitude( PlanetId::Meridian, chart->getViewpoint() ));
+					break;
+					default: 
+					break;
+				}
+			}
+			static const std::list<std::pair<WesternChartOrientation,int>> fixed_orientations =
+			{
+				{ WesternChartOrientation::Aries0, 90 },
+				{ WesternChartOrientation::Aries15, 75 },
+				{ WesternChartOrientation::Cancer0, 0 },
+				{ WesternChartOrientation::Cancer15, 345 },
+				{ WesternChartOrientation::Leo0, 330 },
+				{ WesternChartOrientation::Libra0, 270 },
+				{ WesternChartOrientation::Libra15, 255 },
+				{ WesternChartOrientation::Capricorn0, 180 },
+				{ WesternChartOrientation::Capricorn15, 165 }
+			};
+			for( auto &o : fixed_orientations )
+			{
+				if ( chartCfg->chartOrientation == o.first ) return (double)o.second;
+			}
+		}
+		break;
+
+		case ChartConfigId::Uranian:
+		{
+			UranianSection *usection = chart->getUranianSection();
+			assert( usection );
+			if ( usection->chartDivision > 1 )
+			{
+				switch( chartCfg->uranianChartOrigin )
+				{
+					case UranianChartOrigin::Top:
+						return 90.0;
+					break;
+					case UranianChartOrigin::Left:
+						return 180.0;
+					break;
+					case UranianChartOrigin::Bottom:
+						return 270.0;
+					break;
+					case UranianChartOrigin::Right:
+					default:
+						return 0.0;
+					break;
+				}
+			}
+			else return 0.0;
+			
+		}
+		break;
+
+		case ChartConfigId::Varga:
+		case ChartConfigId::Sbc:
+		default:
+		break;
+	}
+	return 0.0;
+}
+
+/*****************************************************
+**
 **   ChartElementFactory   ---   createElements
 **
 ******************************************************/
@@ -615,13 +729,13 @@ ChartElementBase_ptr ChartElementFactory::createChartElement( CgElement *cge ) c
 		case Annulus:
 			elem = createAnnulus( cge );
 		break;
-		case Aspects:
+		case WesternAspects:
 			elem = createAspects( cge );
 		break;
 		case Image:
 			elem = createImage( cge );
 		break;
-		case Angles:
+		case WesternAngles:
 			elem = createAngles( cge );
 		break;
 

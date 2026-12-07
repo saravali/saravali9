@@ -77,10 +77,10 @@ PdfConfig::PdfConfig()
 ******************************************************/
 PrintoutConfig::PrintoutConfig()
 {
-	for( const WidgetCategory &cat : Enum<WidgetCategory>( WidgetCategory::WesternChart, WidgetCategory::WesternChart ))
+	for( const ChartConfigId &id : Enum<ChartConfigId>())
 	{
-		geoms[cat] = 0;
-		skins[cat] = 0;
+		geoms[id] = 0;
+		skins[id] = 0;
 	}
 }
 

@@ -277,6 +277,8 @@ public:
 
 	WidgetCategory category = WidgetCategory::None;
 
+	ChartConfigId chartConfigId = ChartConfigId::None;
+
 	Viewpoint viewpoint = Viewpoint::None;
 
 	Varga varga = Varga::Rasi;

@@ -4,6 +4,12 @@
             "name": "Default"
         },
         {
+            "name": "Default/wide pen",
+            "pen": {
+								"width" : 2
+            }
+        },
+        {
             "name": "Default/stock colors",
             "signPattern": {
                 "paletteName": "signstock"

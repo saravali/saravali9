@@ -34,6 +34,7 @@
 #include "GdiWidget.h"
 
 #include "astroconfig.h"
+#include "CategoryHelper.h"
 #include "ConfigLoaderImpls.h"
 #include "ContextProperties.h"
 #include "enumserializer.h"
@@ -46,7 +47,7 @@
 extern Astroconfig *astroconfig;
 extern Gdiconfig *gdiconfig;
 
-//#define DEBUG_GDIWIDGET
+#define DEBUG_GDIWIDGET
 
 /*****************************************************
 **
@@ -71,9 +72,8 @@ MComplex GdiWidget::doLayout( Painter *painter, const MRect &rect )
 ******************************************************/
 const WidgetSkin &GdiWidget::getSkin() const
 {
-	//const WidgetCategory cat =  getSuperiorWidgetCategory( category );
-
-	const unsigned skin = props->getSkin( category );
+	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( category );
+	const unsigned skin = props->getSkin( chartConfigId );
 	WidgetSkinLoader *loader = WidgetSkinLoader::get();
 
 #ifdef DEBUG_GDIWIDGET
@@ -94,11 +94,12 @@ wxPen GdiWidget::getSkinnedPen() const
 	const WidgetSkin &skin = getSkin();
 
 #ifdef DEBUG_GDIWIDGET 
-	debuglog << "GdiWidget::getSkinnedPen skin " << props->getSkin( category )
+	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( category );
+	debuglog << "GdiWidget::getSkinnedPen skin " << props->getSkin( chartConfigId )
 		<< " ok " << skin.pen.IsOk();
 	if ( skin.pen.IsOk() )
 	{
-		debuglog << "GdiWidget::getSkinnedPen skin (2) " << props->getSkin( category )
+		debuglog << "GdiWidget::getSkinnedPen skin (2) " << props->getSkin( chartConfigId )
 			<< " color " << skin.pen.GetColour().GetAsString()
 			<< " width " << skin.pen.GetWidth()
 			<< " style " << skin.pen.GetStyle();

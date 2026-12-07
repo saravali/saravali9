@@ -40,11 +40,9 @@
 #include "WidgetResponse.h"
 
 class HybridChart;
-class MTerm;
 class Painter;
+struct ChartConfig;
 struct ChartGeometry;
-
-enum class FirstChartAngleMode { Extern, Integrated };
 
 /*************************************************//**
 *
@@ -68,7 +66,7 @@ public:
 
 	virtual double getRadius() const = 0;
 
-	virtual double getOuterRadius() { return 100.0; }
+	virtual double getOuterRadius() const { return 100.0; }
 
 	virtual CgElementType getElementType() const = 0;
 
@@ -121,6 +119,8 @@ public:
 	*/
 	virtual void onCoordinatesChanged() {}
 
+	ChartConfig *getChartConfig();
+
 protected:
 
 	/*
@@ -138,13 +138,11 @@ protected:
 
 	MComplex diskPointToXy( const double &angle, CgDisk* ) const;
 
-	// TODO raus?
+	void paintDisk( Painter*, const double &radius, const ChartShape = ChartShape::Inherited ) const;
+
 	void paintDisk( Painter*, CgDisk );
 
-	// TODO raus?
 	void paintDisk( Painter*, CgDisk* );
-
-	void paintDisk( Painter*, const double &radius, const ChartShape = ChartShape::Inherited ) const;
 
 	void paintMarkerLine( Painter*, const double &longitude, CgDisk );
 
@@ -154,7 +152,18 @@ protected:
 
 	void paintAnnulusConnector( Painter*, const double &angle, const CgDisk &disc, const double &r );
 
-	void paintDegreeScale( Painter*, const double &radius, const DegreeMarkerConfig&, const int division = 1, const bool paintDegreeNumbers = false );
+	void paintDegreeScale( Painter*, const double &radius, const DegreeMarkerConfig&, const int division = 1,
+		const bool paintDegreeNumbers = false );
+
+	double getChartOrigin() const;
+
+	/**
+	* Calculates the effective lontitude of a planet, i.e. the longitude where it has to be painted.
+	* Zero means the right middle part of the chart (like in normal coordinate system).
+	*
+	* Division is integrated (if any) and the chart origins of western and uranian chart.
+	*/
+	double getEffectiveLongitude( const double& ) const;
 
 	HybridChart *chart;
 

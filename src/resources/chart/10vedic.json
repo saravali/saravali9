@@ -18,9 +18,23 @@
 						"DiamondGrid": {}
 				},
 				{
-            "name": "Generic Sbc",
+            "name": "Generic Sbc without frame",
             "geom": "Rectangle",
-						"SbcGrid": {}
+						"SbcGrid": {
+							"showOuterFrame": false
+						}
+				},
+				{
+            "name": "Generic Sbc with wide frame",
+            "geom": "Rectangle",
+						"SbcGrid": {
+							"showOuterFrame": true,
+							"outerFramePen" : {
+								"color": "grey",
+								"width": 3,
+								"style" : "Solid"
+							}
+						}
 				},
 				{
             "name": "East Indian Ellipse",

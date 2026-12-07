@@ -100,6 +100,8 @@ public:
 		CgUranianDisk *disk = getGeom();
 		assert( disk );
 
+		chartOrigin = getChartOrigin();
+
 		if ( division == 1 )
 		{
 			ChartElementFactory factory( chart );
@@ -319,12 +321,11 @@ protected:
 	{
 		assert( udisk );
 		const ChartShape shape = udisk->geometryType;
-		const double aries = chart->getAries();
 
 		paintDisk( painter, udisk->innerRadius, shape );
 		for( const auto &a : spokesCfg )
 		{
-			paintAnnulusConnector( painter, a + aries, udisk->radius, udisk->innerRadius, shape );
+			paintAnnulusConnector( painter, a + chartOrigin, udisk->radius, udisk->innerRadius, shape );
 		}
 	}
 
@@ -345,7 +346,8 @@ protected:
 
 		SymbolProvider sp;
 		Lang lang;
-		ChartConfig *chartCfg = chart->getChartConfig();
+		ChartConfig *chartCfg = getChartConfig();
+		assert( chartCfg );
 
 		painter->setTransparentBrush();
 		paintDisk( painter, disk->signInnerRadius, shape );
@@ -369,10 +371,9 @@ protected:
 		const ChartFieldPattern pattern = skin.signPattern;
 
 		double angle = 0;
-		const double aries = chart->getAries();
 		for( int i = 0; i < field_count; i++ )
 		{
-			angle = aries +  ( i + .5 ) * angle_step; //center of field
+			angle = chartOrigin +  ( i + .5 ) * angle_step; //center of field
 			angle -= ((double)( division - 1 ) / 2.0 ) * shiftAngle;
 
 			for( int j = 0; j < division; j++ )
@@ -410,10 +411,9 @@ protected:
 	{
 		painter->setBrush( MBrush( painter->getPenColor()));
 
-		const double aries = chart->getAries();
 		for( const auto &a: cfg )
 		{
-			paintDiamond( painter, disk, aries + division * a.first );
+			paintDiamond( painter, disk, chartOrigin + division * a.first );
 		}
 		painter->setTransparentBrush();
 	}
@@ -444,7 +444,9 @@ protected:
 	{
 		assert( division > 0 );
 		MString s;
-		switch( chart->getChartConfig()->chartCenterType )
+		ChartConfig *cfg = getChartConfig();
+		assert( cfg );
+		switch( cfg->chartCenterType )
 		{
 			case 1: // Division D-N
 				s << "D-" << std::format( "{}", division );
@@ -498,6 +500,8 @@ protected:
 		}
 		return s;
 	}
+
+	double chartOrigin = 0.0;
 
 	CgLabelledAnnulus *cghouses = nullptr;
 

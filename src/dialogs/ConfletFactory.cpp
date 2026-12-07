@@ -152,12 +152,12 @@ void ConfletFactory::init()
 		{ ConfletId::UranianAspects, tr( "Aspects" ), },
 
 		// Section Miscellaneous
-		{ ConfletId::Miscellaneous, tr( "Miscellaneous" ), },
 		{ ConfletId::AstronomicalPlanets, tr( "Astronomical Planets" ), },
 		{ ConfletId::AstronomicalCalculation, tr( "Astronomical Calculation" ), },
 		{ ConfletId::AstronomicalPlanetProperties, tr( "Astronomical Planet Properties" ), },
 		{ ConfletId::AstronomicalBasedata, tr( "Astronomical Base Data" ), },
-		{ ConfletId::UniversalChart, tr( "Universal Chart" ), },
+
+		{ ConfletId::Miscellaneous, tr( "Miscellaneous" ), },
 	};
 }
 
@@ -276,11 +276,16 @@ Conflet *ConfletFactory::createConflet( wxWindow *parent, const ConfletIdTreenod
 		break;
 
 		case WesternChart:
+			return new ChartConflet( parent, node.id, ChartConfigId::Western );
+		break;
 		case UranianChart:
+			return new ChartConflet( parent, node.id, ChartConfigId::Uranian );
+		break;
 		case VargaChart:
+			return new ChartConflet( parent, node.id, ChartConfigId::Varga );
+		break;
 		case Sbc:
-		case UniversalChart:
-			return new ChartConflet( parent, node.id );
+			return new ChartConflet( parent, node.id, ChartConfigId::Sbc );
 		break;
 
 		case WesternAspects:
@@ -459,14 +464,13 @@ std::list<ConfletIdTreenode> ConfletFactory::calculateTreenodes( const ConfletSe
 					ConfletId::UranianChart,
 					ConfletId::UranianAspects,
 				} ),
-				ConfletIdTreenode( ConfletId::Miscellaneous,
+				ConfletIdTreenode( ConfletId::AstronomicalPlanets, tr( "Astronomical" ),
 				{
 					ConfletId::AstronomicalCalculation,
-					ConfletId::AstronomicalPlanets,
 					ConfletId::AstronomicalPlanetProperties,
 					ConfletId::AstronomicalBasedata,
-					ConfletId::UniversalChart,
 				} ),
+				ConfletIdTreenode( ConfletId::Miscellaneous, tr( "Miscellaneous" ), {} )
 		};
 		break;
 	}
