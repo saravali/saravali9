@@ -514,7 +514,7 @@ SheetItem *SheetSpecLoader::createItem( const Json::Value &v, JsonHandler &jh )
 
 			case SheetItemType::WesternChart:
 			{
-				SheetItemChart *cfg = new SheetItemChart( WidgetCategory::WesternChart );
+				SheetItemChart *cfg = new SheetItemChart( ChartConfigId::Western );
 				if ( v[ "viewpoint" ] ) extractFromJson( v[ "viewpoint" ], cfg->viewpoint, jh ); 
 				if ( v[ "width" ] ) extractFromJson( v[ "width" ], cfg->width, jh ); 
 				return cfg;
@@ -522,7 +522,7 @@ SheetItem *SheetSpecLoader::createItem( const Json::Value &v, JsonHandler &jh )
 			break;
 			case SheetItemType::UranianChart:
 			{
-				SheetItemChart *cfg = new SheetItemChart( WidgetCategory::UranianChart );
+				SheetItemChart *cfg = new SheetItemChart( ChartConfigId::Uranian );
 				if ( v[ "viewpoint" ] ) extractFromJson( v[ "viewpoint" ], cfg->viewpoint, jh ); 
 				if ( v[ "width" ] ) extractFromJson( v[ "width" ], cfg->width, jh ); 
 				if ( v[ "division" ] ) extractFromJson( v[ "division" ], cfg->division, jh ); 
@@ -531,7 +531,7 @@ SheetItem *SheetSpecLoader::createItem( const Json::Value &v, JsonHandler &jh )
 			break;
 			case SheetItemType::VargaChart:
 			{
-				SheetItemChart *cfg = new SheetItemChart( WidgetCategory::VargaChart );
+				SheetItemChart *cfg = new SheetItemChart( ChartConfigId::Varga );
 				if ( v[ "viewpoint" ] ) extractFromJson( v[ "viewpoint" ], cfg->viewpoint, jh ); 
 				if ( v[ "width" ] ) extractFromJson( v[ "width" ], cfg->width, jh ); 
 				if ( v[ "varga" ] ) extractFromJson<Varga>( v[ "varga" ], cfg->varga, jh ); 
@@ -541,7 +541,7 @@ SheetItem *SheetSpecLoader::createItem( const Json::Value &v, JsonHandler &jh )
 			break;
 			case SheetItemType::SarvatobhadraChart:
 			{
-				SheetItemChart *cfg = new SheetItemChart( WidgetCategory::SarvatobhadraChart );
+				SheetItemChart *cfg = new SheetItemChart( ChartConfigId::Sbc );
 				if ( v[ "viewpoint" ] ) extractFromJson( v[ "viewpoint" ], cfg->viewpoint, jh ); 
 				if ( v[ "width" ] ) extractFromJson( v[ "width" ], cfg->width, jh ); 
 				return cfg;
@@ -744,7 +744,7 @@ void SheetSpecLoader::loadDefaultConfigs()
 		table1->groups.push_back( def12 );
 		spec.items.push_back( table1 );
 
-		SheetItemChart *chartItem = new SheetItemChart( WidgetCategory::WesternChart );
+		SheetItemChart *chartItem = new SheetItemChart( ChartConfigId::Western );
 		spec.items.push_back( chartItem );
 
 		// lower table with planetary positions
@@ -848,7 +848,7 @@ void SheetSpecLoader::loadDefaultConfigs()
 		table1->groups.push_back( def12 );
 		spec.items.push_back( table1 );
 
-		SheetItemChart *chartItem = new SheetItemChart( WidgetCategory::UranianChart );
+		SheetItemChart *chartItem = new SheetItemChart( ChartConfigId::Uranian );
 		spec.items.push_back( chartItem );
 
 		// lower table with planetary positions

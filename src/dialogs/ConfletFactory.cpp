@@ -276,16 +276,16 @@ Conflet *ConfletFactory::createConflet( wxWindow *parent, const ConfletIdTreenod
 		break;
 
 		case WesternChart:
-			return new ChartConflet( parent, node.id, ChartConfigId::Western );
+			return new ChartConflet( parent, ChartConfigId::Western );
 		break;
 		case UranianChart:
-			return new ChartConflet( parent, node.id, ChartConfigId::Uranian );
+			return new ChartConflet( parent, ChartConfigId::Uranian );
 		break;
 		case VargaChart:
-			return new ChartConflet( parent, node.id, ChartConfigId::Varga );
+			return new ChartConflet( parent, ChartConfigId::Varga );
 		break;
 		case Sbc:
-			return new ChartConflet( parent, node.id, ChartConfigId::Sbc );
+			return new ChartConflet( parent, ChartConfigId::Sbc );
 		break;
 
 		case WesternAspects:

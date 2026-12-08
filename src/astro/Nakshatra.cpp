@@ -52,7 +52,7 @@
 Yoni NakshatraExpert::getYoni( const PlanetId &planetId, const HoroscopeRole role )
 {
 	assert( props );
-	assert_valid_enum<PlanetId>( planetId );
+	assert_valid_enum( planetId );
 	assert( props->getHoroscope( role ));
 
 	const wxString k_yoni_name_sk[14] = { "Ashwa", "Mahish", "Simha", "Gaja",
@@ -63,7 +63,7 @@ Yoni NakshatraExpert::getYoni( const PlanetId &planetId, const HoroscopeRole rol
 		tr( "Rat" ), tr( "Tiger" ), tr( "Cow"  ) };
 
 	const Nakshatra28 nakshatra = getNakshatra28( planetId, role );
-	assert_valid_enum<Nakshatra28>( nakshatra );
+	assert_valid_enum( nakshatra );
 
 	const static int yoni_map[28] =
 	{
@@ -91,10 +91,10 @@ Yoni NakshatraExpert::getYoni( const PlanetId &planetId, const HoroscopeRole rol
 Nadi NakshatraExpert::getNadi( const PlanetId &planetId, const HoroscopeRole role )
 {
 	assert( props );
-	assert_valid_enum<PlanetId>( planetId );
+	assert_valid_enum( planetId );
 	assert( props->getHoroscope( role ));
 	const Nakshatra27 nakshatra = getNakshatra27( planetId, role );
-	assert_valid_enum<Nakshatra27>( nakshatra );
+	assert_valid_enum( nakshatra );
 
 	const int nadi_map[27] =
 	{
@@ -113,10 +113,10 @@ Nadi NakshatraExpert::getNadi( const PlanetId &planetId, const HoroscopeRole rol
 Gana NakshatraExpert::getGana( const PlanetId &planetId, const HoroscopeRole role )
 {
 	assert( props );
-	assert_valid_enum<PlanetId>( planetId );
+	assert_valid_enum( planetId );
 	assert( props->getHoroscope( role ));
 	const Nakshatra27 nakshatra = getNakshatra27( planetId, role );
-	assert_valid_enum<Nakshatra27>( nakshatra );
+	assert_valid_enum( nakshatra );
 
 	const int gana_map[27] =
 	{
@@ -147,7 +147,7 @@ int NakshatraExpert::getTara( const Nakshatra27& nak )
 ******************************************************/
 Rajju NakshatraExpert::getRajju( const PlanetId &planetId, const HoroscopeRole role )
 {
-	assert_valid_enum<PlanetId>( planetId );
+	assert_valid_enum( planetId );
 	Nakshatra27 nak = getNakshatra27( planetId, role );
 
 	const int n1 = (int)nak % 9;
@@ -282,7 +282,7 @@ void NakshatraExpert::write( MDocument_ptr doc, const bool show_header )
 ******************************************************/
 std::list<Nakshatra28> NakshatraExpert::getVedhaNakshatras( const Nakshatra28 &n )
 {
-	assert_valid_enum<Nakshatra28>( n );
+	assert_valid_enum( n );
 	const static std::map<Nakshatra28, std::list<Nakshatra28>> nak_aspects =
 	{
 		{ Nakshatra28::Aswini, { Nakshatra28::Rohini, Nakshatra28::Poorvaphalguni, Nakshatra28::Jyeshta }},

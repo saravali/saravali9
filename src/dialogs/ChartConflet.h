@@ -98,7 +98,7 @@ public:
 	// begin wxGlade: ChartConflet::ids
 	// end wxGlade
 
-	ChartConflet( wxWindow* parent, const ConfletId&, const ChartConfigId& );
+	ChartConflet( wxWindow* parent, const ChartConfigId& );
 
 	~ChartConflet();
 
@@ -114,11 +114,7 @@ private:
 
 protected:
 
-	const ConfletId confletId;
-
 	const ChartConfigId chartConfigId = ChartConfigId::None;
-
-	const WidgetCategory category = WidgetCategory::None;
 
 	void selectGeomsAndSkins();
 

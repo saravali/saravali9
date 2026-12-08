@@ -123,7 +123,7 @@ MDocument_ptr  PrintoutTextHelper::generateDocument( const SheetSpec &sheetSpec 
 				assert( chartitem );
 
 				DocItemChart *docitem = new DocItemChart;
-				docitem->category = chartitem->category;
+				docitem->chartConfigId = chartitem->chartConfigId;
 				docitem->viewpoint = chartitem->viewpoint;
 				docitem->varga = chartitem->varga;
 				docitem->division = chartitem->division;

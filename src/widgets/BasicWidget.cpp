@@ -63,8 +63,12 @@ extern Gdiconfig *gdiconfig;
 
 enum { TOOLTIP_TIMER = wxID_HIGHEST + 1 };
 
-#define DEBUG_BASICWIDGET
-//#define PAINT_EVENT_MEMBUFFER
+// avoid flicker on msw
+#ifdef __WXMSW__
+#define PAINT_EVENT_MEMBUFFER
+#endif
+
+//#define DEBUG_BASICWIDGET
 
 /*****************************************************
 **
@@ -125,7 +129,7 @@ BasicWidget::BasicWidget( wxWindow *parent, ContextProps_ptr props, const Widget
 	Connect( wxEVT_COMMAND_CHOICE_SELECTED, wxCommandEventHandler( BasicWidget::OnToolbarCommand ));
 	Connect( wxEVT_SPINCTRL, wxCommandEventHandler( BasicWidget::OnToolbarCommand ));
 
-	Connect( wxEVT_ERASE_BACKGROUND, wxEraseEventHandler( BasicWidget::OnEraseBackground ));
+	//Connect( wxEVT_ERASE_BACKGROUND, wxEraseEventHandler( BasicWidget::OnEraseBackground ));
 
 	Connect( COMMAND_DIALOGCTRL_CHANGED, wxCommandEventHandler( BasicWidget::OnToolbarCommand ));
 
@@ -785,39 +789,11 @@ void BasicWidget::OnPaint( wxPaintEvent& )
 #endif
 
 #ifdef PAINT_EVENT_MEMBUFFER
-	wxBitmap bitmap( GetSize() );
-	{
-		wxMemoryDC memdc;
-		memdc.SelectObject( bitmap );
-		wxGraphicsContext *memgc = wxGraphicsContext::Create( memdc );
-		assert( memgc );
-		//memgc->Translate(-vx, -vy);
-
-		Painter *mempainter = PainterFactory().createGcPainter( memgc );
-		assert( mempainter );
-		doPaint( mempainter, refreshRect );
-
-		delete mempainter;
-		delete memgc;
-	}
-	{
-		wxPaintDC paintDc( this );
-		wxGraphicsContext *paintGc = wxGraphicsContext::Create( paintDc );
-		assert( paintGc );
-		paintGc->Translate(-vx, -vy);
-
-		Painter *dcPainter = PainterFactory().createGcPainter( paintGc );
-		assert( dcPainter );
-		dcPainter->drawBitmap( bitmap, -vx, -vy );
-
-		delete dcPainter;
-		delete paintGc;
-	}
-
-#else
-
-	//wxPaintDC dc( this );
 	wxBufferedPaintDC dc( this );
+#else
+	wxPaintDC dc( this );
+#endif
+
 	wxGraphicsContext *gc = wxGraphicsContext::Create( dc );
 	assert( gc );
 	Painter *painter = PainterFactory().createGcPainter( gc );
@@ -827,7 +803,6 @@ void BasicWidget::OnPaint( wxPaintEvent& )
 	doPaint( painter, r );
 	delete painter;
 	delete gc;
-#endif
 }
 
 /*****************************************************

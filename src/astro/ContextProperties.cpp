@@ -154,7 +154,7 @@ Horoscope_ptr ContextProperties::getHoroscope( const HoroscopeRole &role ) const
 ******************************************************/
 void ContextProperties::setHoroscope( const HoroscopeRole &role, Horoscope_ptr h )
 {
-	assert_valid_enum<HoroscopeRole>( role );
+	assert_valid_enum( role );
 	horoscopes[(uint)role] = h;
 }
 
@@ -262,8 +262,8 @@ void ContextProperties::setPlanets( const Planets &plist, const Viewpoint &viewp
 ******************************************************/
 void ContextProperties::togglePlanetId( const PlanetId &id, const Viewpoint &viewpoint )
 {
-	assert_valid_enum<PlanetId>( id );
-	assert_valid_enum<Viewpoint>( viewpoint );
+	assert_valid_enum( id );
+	assert_valid_enum( viewpoint );
 #ifdef DEBUG_CONTEXTPROPERTIES
 	debuglog << "ContextProperties::togglePlanetId( " << id  << " Viewpoint " << viewpoint;
 #endif
@@ -285,8 +285,8 @@ void ContextProperties::togglePlanetId( const PlanetId &id, const Viewpoint &vie
 ******************************************************/
 bool ContextProperties::hasPlanetId( const PlanetId &id, const Viewpoint& viewpoint ) const
 {
-	assert_valid_enum<PlanetId>( id );
-	assert_valid_enum<Viewpoint>( viewpoint );
+	assert_valid_enum( id );
+	assert_valid_enum( viewpoint );
 	for( const auto &a : planets[(int)viewpoint ] )
 	{
 		if ( a.second && a.first == id ) return true;
@@ -301,7 +301,7 @@ bool ContextProperties::hasPlanetId( const PlanetId &id, const Viewpoint& viewpo
 ******************************************************/
 const std::vector<std::pair<PlanetId,bool>> ContextProperties::getPlanetPairs( const Viewpoint &viewpoint ) const
 {
-	assert_valid_enum<Viewpoint>( viewpoint );
+	assert_valid_enum( viewpoint );
 	return planets[ (int)viewpoint ];
 }
 
@@ -312,8 +312,8 @@ const std::vector<std::pair<PlanetId,bool>> ContextProperties::getPlanetPairs( c
 ******************************************************/
 void ContextProperties::toggleColumnGroups( const ColumnGroup &group, const Viewpoint &viewpoint )
 {
-	assert_valid_enum<ColumnGroup>( group );
-	assert_valid_enum<Viewpoint>( viewpoint );
+	assert_valid_enum( group );
+	assert_valid_enum( viewpoint );
 	for( auto &a : columnGroups[ (int)viewpoint ] )
 	{
 		if ( a.first == group )
@@ -350,12 +350,14 @@ uint ContextProperties::getSkin( const ChartConfigId &chartConfigId )
 ******************************************************/
 void ContextProperties::setSkin( const ChartConfigId &chartConfigId, const uint &skin )
 {
-	assert_valid_enum( chartConfigId );
 #ifdef DEBUG_CONTEXTPROPERTIES
 	debuglog << "ContextProperties::setSkin chartConfigId " << chartConfigId;
 #endif
 
-	skins[chartConfigId] = skin;
+	if ( is_valid_enum( chartConfigId ))
+	{
+		skins[chartConfigId] = skin;
+	}
 }
 
 /*****************************************************
@@ -410,8 +412,10 @@ uint ContextProperties::getGeometry( const ChartConfigId &configId )
 ******************************************************/
 void ContextProperties::setGeometry( const ChartConfigId &configId, const uint &g )
 {
-	assert_valid_enum( configId );
-	geoms[configId] = g;
+	if ( is_valid_enum( configId ))
+	{
+		geoms[configId] = g;
+	}
 }
 
 /*****************************************************

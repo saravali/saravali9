@@ -89,32 +89,30 @@ void ChartOptionsPanel::setChartConfig( ChartConfig *config )
 **   ChartConflet   ---   Constructor
 **
 ******************************************************/
-ChartConflet::ChartConflet( wxWindow *parent, const ConfletId &id, const ChartConfigId &chartConfigId )
+ChartConflet::ChartConflet( wxWindow *parent, const ChartConfigId &chartConfigId )
 	: Conflet( parent ),
-	confletId( id ),
-	chartConfigId( chartConfigId ),
-	category( CategoryHelper::getWidgetCategory( chartConfigId ))
+	chartConfigId( chartConfigId )
 {
 	props = ContextProps_ptr( new ContextProperties );
 	preview = nullptr;
 
 	config2model();
 
-	switch( confletId )
+	switch( chartConfigId )
 	{
-		case ConfletId::Sbc:
+		case ChartConfigId::Sbc:
 			props->setPreferredViewpoint( Viewpoint::Vedic );
 			optionsPanel = new ChartOptionsSbc( this, props, cfg );
 		break;
-		case ConfletId::VargaChart:
+		case ChartConfigId::Varga:
 			props->setPreferredViewpoint( Viewpoint::Vedic );
 			optionsPanel = new ChartOptionsVarga( this, props, cfg );
 		break;
-		case ConfletId::UranianChart:
+		case ChartConfigId::Uranian:
 			props->setPreferredViewpoint( Viewpoint::Uranian );
 			optionsPanel = new ChartOptionsUranian( this, props, cfg );
 		break;
-		case ConfletId::WesternChart:
+		case ChartConfigId::Western:
 			props->setPreferredViewpoint( Viewpoint::Western );
 			optionsPanel = new ChartOptionsWestern( this, props, cfg );
 		break;
@@ -201,7 +199,6 @@ ChartConflet::ChartConflet( wxWindow *parent, const ConfletId &id, const ChartCo
 	// create data model and setup geom choice
 	geomModel = ChartGeometryLoader::get()->getAllIdsAndNames( chartConfigId );
 
-		debuglog << "ChartConflet geom id OTTO " <<cfg->geomName;
 	choice_geometry->Clear();
 	for( const auto &a : geomModel )
 	{

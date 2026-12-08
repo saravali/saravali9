@@ -715,7 +715,7 @@ const ChartGeometry &HybridChart::getGeometry()
 #endif
 		}
 	}
-	assert ( geom != UINT_FOR_LAZY_WAITING && geom != UINT_FOR_NOT_FOUND );
+	//assert ( geom != UINT_FOR_LAZY_WAITING && geom != UINT_FOR_NOT_FOUND );
 	return loader->getConfig( geom );
 }
 

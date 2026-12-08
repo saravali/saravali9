@@ -167,12 +167,12 @@ struct SheetItemSPTable : public SheetItem
 ******************************************************/
 struct SheetItemChart : public SheetItem
 {
-	SheetItemChart( const WidgetCategory cat = WidgetCategory::None, const Viewpoint viewpoint = Viewpoint::None )
-	: SheetItem( SheetItemType::Chart, viewpoint ), category( cat ) {}
+	SheetItemChart( const ChartConfigId id = ChartConfigId::None, const Viewpoint viewpoint = Viewpoint::None )
+	: SheetItem( SheetItemType::Chart, viewpoint ), chartConfigId( id ) {}
 
 	virtual SheetItem *clone() override { return new SheetItemChart( *this ); }
 
-	WidgetCategory category = WidgetCategory::None;
+	ChartConfigId chartConfigId = ChartConfigId::None;
 
 	Varga varga = Varga::Rasi;
 

@@ -646,7 +646,7 @@ bool Horoscope::isBenefic( const PlanetId &planet, const Viewpoint &viewpoint )
 {
 	if ( ! ok_calc_benefics ) calculate_benefics();
 
-	assert_valid_enum<PlanetId>( planet );
+	assert_valid_enum( planet );
 	switch ( planet )
 	{
 	case PlanetId::Moon:
@@ -694,7 +694,7 @@ bool Horoscope::getDayBirth()
 ******************************************************/
 KpData Horoscope::getHouseKPLords( const House &house, const Viewpoint &viewpoint )
 {
-	assert_valid_enum<House>( house );
+	assert_valid_enum( house );
 	return getKPLords( (PlanetId)((int)PlanetId::House1 + (int)house), viewpoint );
 }
 
@@ -705,7 +705,7 @@ KpData Horoscope::getHouseKPLords( const House &house, const Viewpoint &viewpoin
 ******************************************************/
 double Horoscope::getAyanamsa( const Viewpoint &viewpoint )
 {
-	assert_valid_enum<Viewpoint>( viewpoint );
+	assert_valid_enum( viewpoint );
 	ViewpointData &vpd = vp_data[ (int)viewpoint ];
 	if ( ! vpd.calc_aya )
 	{
@@ -723,8 +723,8 @@ double Horoscope::getAyanamsa( const Viewpoint &viewpoint )
 ******************************************************/
 double Horoscope::getHouseCusp( const House &house, const Viewpoint& viewpoint )
 {
-	assert_valid_enum<Viewpoint>( viewpoint );
-	assert_valid_enum<House>( house );
+	assert_valid_enum( viewpoint );
+	assert_valid_enum( house );
 	ViewpointData &vpd = vp_data[ (int)viewpoint ];
 
 	if ( ! vpd.calc_houses ) calculateHouses( viewpoint );
@@ -739,8 +739,8 @@ double Horoscope::getHouseCusp( const House &house, const Viewpoint& viewpoint )
 ******************************************************/
 double Horoscope::getHouseSandhi( const House &house, const Viewpoint& viewpoint )
 {
-	assert_valid_enum<House>( house );
-	assert_valid_enum<Viewpoint>( viewpoint );
+	assert_valid_enum( house );
+	assert_valid_enum( viewpoint );
 	ViewpointData &vpd = vp_data[ (int)viewpoint ];
 
 	if ( ! vpd.calc_houses ) calculateHouses( viewpoint );
@@ -755,7 +755,7 @@ double Horoscope::getHouseSandhi( const House &house, const Viewpoint& viewpoint
 ******************************************************/
 void Horoscope::calculateHouses( const Viewpoint &viewpoint )
 {
-	assert_valid_enum<Viewpoint>( viewpoint );
+	assert_valid_enum( viewpoint );
 	ViewpointData &vpd = vp_data[ (int)viewpoint ];
 	const CalculationConfig &cconfig = astroconfig->getViewpointConfig( viewpoint ).calculation;
 
@@ -778,7 +778,7 @@ void Horoscope::calculateHouses( const Viewpoint &viewpoint )
 ******************************************************/
 void Horoscope::initVedicPlanets( const Viewpoint &viewpoint )
 {
-	assert_valid_enum<Viewpoint>( viewpoint );
+	assert_valid_enum( viewpoint );
 	ViewpointData &vpd = vp_data[ (int)viewpoint ];
 	DignityExpert expert( this, viewpoint );
 	const Planets obs = PlanetHelper::createVedicOnlyPlanets();
@@ -809,7 +809,7 @@ void Horoscope::initVedicPlanets( const Viewpoint &viewpoint )
 ******************************************************/
 void Horoscope::updateVedicPlanet( const PlanetId &ob, const Viewpoint &viewpoint )
 {
-	assert_valid_enum<Viewpoint>( viewpoint );
+	assert_valid_enum( viewpoint );
 	ViewpointData &vpd = vp_data[ (int)viewpoint ];
 	debuglog << "Horoscope::updateVedicPlanet " << (int)ob << " viewpoint " << viewpoint;
 
@@ -831,8 +831,8 @@ void Horoscope::updateVedicPlanet( const PlanetId &ob, const Viewpoint &viewpoin
 ******************************************************/
 KpData Horoscope::getKPLords( const PlanetId &p, const Viewpoint &viewpoint )
 {
-	assert_valid_enum<PlanetId>( p );
-	assert_valid_enum<Viewpoint>( viewpoint );
+	assert_valid_enum( p );
+	assert_valid_enum( viewpoint );
 	ViewpointData &vpd = vp_data[ (int)viewpoint ];
 
 	if ( vpd.vedic_planets.find ( p ) == vpd.vedic_planets.end())
@@ -854,9 +854,9 @@ KpData Horoscope::getKPLords( const PlanetId &p, const Viewpoint &viewpoint )
 ******************************************************/
 const VargaData &Horoscope::getVargaData( const PlanetId &ob, const Varga &varga, const Viewpoint &viewpoint )
 {
-	assert_valid_enum<PlanetId>( ob );
-	assert_valid_enum<Viewpoint>( viewpoint );
-	assert_valid_enum<Varga>( varga );
+	assert_valid_enum( ob );
+	assert_valid_enum( viewpoint );
+	assert_valid_enum( varga );
 	ViewpointData &vpd = vp_data[ (int)viewpoint ];
 
 	if ( vpd.vedic_planets.size() == 0 )
@@ -882,8 +882,8 @@ const VargaData &Horoscope::getVargaData( const PlanetId &ob, const Varga &varga
 ******************************************************/
 const VedicPlanetData &Horoscope::getVedicPlanetData( const PlanetId &ob, const Viewpoint &viewpoint )
 {
-	assert_valid_enum<PlanetId>( ob );
-	assert_valid_enum<Viewpoint>( viewpoint );
+	assert_valid_enum( ob );
+	assert_valid_enum( viewpoint );
 	ViewpointData &vpd = vp_data[ (int)viewpoint ];
 
 	if ( vpd.vedic_planets.size() == 0 )
