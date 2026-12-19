@@ -536,7 +536,7 @@ protected:
 	******************************************************/
 	bool isMarkatiField( const KalachakraSubgroup &sg, const int &pada, const int &column )
 	{
-		assert_valid_enum<KalachakraSubgroup>( sg );
+		assert_valid_enum( sg );
 		assert( pada >= 0 && pada < 4 );
 		assert( column >= 0 && column < K_CHILDREN_COUNT );
 

@@ -303,7 +303,7 @@ SignQuality getSignQuality( const double &len )
 }
 std::pair<ChartSide,ChartSide> getChartSides( const House &house )
 {
-	assert_valid_enum<House>( house );
+	assert_valid_enum( house );
 	std::pair<ChartSide,ChartSide> p;
 
 	if ( house >= House::h1 && house <= House::h6 )
@@ -411,7 +411,7 @@ int getPada( const double &len )
 ***************************************************************/
 int isOddFootedRasi( const Sign &rasi )
 {
-	assert_valid_enum<Sign>( rasi );
+	assert_valid_enum( rasi );
 
 	if (( rasi == Sign::Aries ) || ( rasi == Sign::Taurus ) || ( rasi == Sign::Gemini )
 		|| ( rasi == Sign::Libra ) || ( rasi == Sign::Scorpio ) || ( rasi == Sign::Sagittarius ))
@@ -644,7 +644,7 @@ const wxString getAvasthaName( const int &i , const int /* avastha */ )
 ***************************************************************/
 PlanetId getLord( const Sign &sign, const bool vedic )
 {
-	assert_valid_enum<Sign>( sign );
+	assert_valid_enum( sign );
 	const static PlanetId k_vlord[12] = { PlanetId::Mars, PlanetId::Venus, PlanetId::Mercury, PlanetId::Moon, PlanetId::Sun, PlanetId::Mercury, PlanetId::Venus, PlanetId::Mars, PlanetId::Jupiter, PlanetId::Saturn, PlanetId::Saturn, PlanetId::Jupiter };
 	const static PlanetId k_wlord[12] = { PlanetId::Mars, PlanetId::Venus, PlanetId::Mercury, PlanetId::Moon, PlanetId::Sun, PlanetId::Mercury, PlanetId::Venus, PlanetId::Pluto, PlanetId::Jupiter, PlanetId::Saturn, PlanetId::Uranus, PlanetId::Neptune };
 	return vedic ? k_vlord[(int)sign] : k_wlord[(int)sign];
@@ -718,8 +718,8 @@ bool isPlanetaryEnemy( const PlanetId &planet1, const PlanetId &planet2 )
 ***************************************************************/
 PlanetaryFriendship getRasiTemporaryFriendship( const Sign &rasi1, const Sign &rasi2 )
 {
-	assert_valid_enum<Sign>( rasi1 );
-	assert_valid_enum<Sign>( rasi2 );
+	assert_valid_enum( rasi1 );
+	assert_valid_enum( rasi2 );
 
 	int diff = red12( (int)rasi2 - (int)rasi1 );
 	if ( diff == 1 || diff == 2 || diff == 3 || diff == 11 || diff == 10 || diff == 9 ) return PlanetaryFriendship::Friend;
@@ -855,7 +855,7 @@ Vashya getVashya( const double &len )
 ***************************************************************/
 bool hasMulatrikonaRasi( const PlanetId &planet, const Sign &rasi )
 {
-	assert_valid_enum<Sign>( rasi );
+	assert_valid_enum( rasi );
 	return( getMulatrikonaRasi( planet ) == rasi );
 }
 

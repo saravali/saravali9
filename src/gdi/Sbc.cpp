@@ -515,7 +515,7 @@ protected:
 	******************************************************/
 	std::pair<int,int> getRasiIndex( const Sign &r )
 	{
-		assert_valid_enum<Sign>( r );
+		assert_valid_enum( r );
 		switch ( r )
 		{
 		case Sign::Aries:
@@ -565,7 +565,7 @@ protected:
 	******************************************************/
 	std::pair<int,int> getNakshatraIndex( const Nakshatra28 &nak ) const
 	{
-		assert_valid_enum<Nakshatra28>( nak );
+		assert_valid_enum( nak );
 
 		const int i = (int)nak;
 		if ( i < 2 )
@@ -597,7 +597,7 @@ protected:
 	******************************************************/
 	MRect getNakshatraCoord( const Nakshatra28 &i )
 	{
-		assert_valid_enum<Nakshatra28>( i );
+		assert_valid_enum( i );
 		return getFieldCoord( getNakshatraIndex( i ));
 	}
 

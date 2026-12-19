@@ -101,7 +101,6 @@ ChartGeometry::ChartGeometry( const ChartGeometry &tocopy )
 {
 	this->name = tocopy.name;
 	this->geometryType = tocopy.geometryType;
-	this->matchingChartConfigIds = tocopy.matchingChartConfigIds;
 
 	for( const auto &e: tocopy.elements )
 	{
@@ -145,23 +144,6 @@ bool ChartGeometry::containsElementType( const CgElementType &type ) const
 		if ( elem.second->getElementType() == type ) return true;
 	}
 	return false;
-}
-
-/*****************************************************
-**
-**   ChartGeometry   ---   updateMatchingChartConfigIds
-**
-******************************************************/
-void ChartGeometry::updateMatchingChartConfigIds()
-{
-	matchingChartConfigIds.clear();
-	for( const auto &cfgId : Enum<ChartConfigId>())
-	{
-		if ( matchesChartConfigId( cfgId ))
-		{
-			matchingChartConfigIds.insert( cfgId );
-		}
-	}
 }
 
 /*****************************************************
@@ -242,7 +224,6 @@ void ChartGeometryLoader::loadDefaultConfigs()
 		addDefault( geom.elements, CgElementType::WesternAngles );
 		addDefault( geom.elements, CgElementType::WesternPlanetRing );
 		addDefault( geom.elements, CgElementType::WesternAspects );
-		geom.updateMatchingChartConfigIds();
 		configs.push_back( std::move( geom ));
 	}
 	{
@@ -252,31 +233,26 @@ void ChartGeometryLoader::loadDefaultConfigs()
 		geom.elements[ CgElementType::UranianDisk ] = disk;
 		addDefault( geom.elements, CgElementType::UranianPlanetRing );
 		addDefault( geom.elements, CgElementType::UranianAspects );
-		geom.updateMatchingChartConfigIds();
 		configs.push_back( std::move( geom ));
 	}
 	{
 		ChartGeometry geom( "Default South Indian Grid", ChartShape::Rectangle );
 		addDefault( geom.elements, CgElementType::SouthGrid );
-		geom.updateMatchingChartConfigIds();
 		configs.push_back( std::move( geom ));
 	}
 	{
 		ChartGeometry geom( "Default East Indian Grid", ChartShape::Rectangle );
 		addDefault( geom.elements, CgElementType::EastGrid );
-		geom.updateMatchingChartConfigIds();
 		configs.push_back( std::move( geom ));
 	}
 	{
 		ChartGeometry geom( "Default North Indian/Diamond Grid", ChartShape::Rectangle );
 		addDefault( geom.elements, CgElementType::DiamondGrid );
-		geom.updateMatchingChartConfigIds();
 		configs.push_back( std::move( geom ));
 	}
 	{
 		ChartGeometry geom( "Default Sarvatobhadra Chart", ChartShape::Rectangle );
 		addDefault( geom.elements, CgElementType::SbcGrid );
-		geom.updateMatchingChartConfigIds();
 		configs.push_back( std::move( geom ));
 	}
 #ifdef DEBUG_CHARTGEOMETRY
@@ -537,7 +513,6 @@ void ChartGeometryLoader::read_single_node( ChartGeometry &geom, const Json::Val
 	}
 
 	configs.push_back( std::move( geom ));
-	geom.updateMatchingChartConfigIds();
 #ifdef DEBUG_CHARTGEOMETRY
 	debuglog << "Finished ChartGeometryLoader::read_single_node";
 #endif
@@ -667,12 +642,10 @@ void ChartGeometryLoader::loadSingleConfig( const Json::Value &v, JsonHandler &j
 		}
 	}
 	geom.fromJsonValue( v, jh );
-	geom.updateMatchingChartConfigIds();
 	
 
 #ifdef DEBUG_CHARTGEOMETRY
-	debuglog << "Finished elem: " << geom.name << " elem size " << geom.elements.size()
-		<< " matches " << geom.matchingChartConfigIds.size() << " chart config ids";
+	debuglog << "Finished elem: " << geom.name << " elem size " << geom.elements.size();
 #endif
 	configs.push_back( std::move( geom ));
 }

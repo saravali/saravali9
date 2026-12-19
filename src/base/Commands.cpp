@@ -77,7 +77,7 @@ MCommand *CommandHandler::getCommand( const CommandId &id )
 	debuglog << "CommandHandler::getCommand id " << id;
 #endif
 
-	assert_valid_enum_or_none<CommandId>( id );
+	assert_valid_enum_or_none( id );
 	auto a = cmds.find( id );
 	assert ( a != cmds.end() );
 	return a->second;

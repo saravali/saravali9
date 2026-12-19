@@ -36,15 +36,18 @@
 #include "AtlasEditDialog.h"
 #include "AtlasImportDialog.h"
 #include "AtlasLogic.h"
+#include "Commands.h"
+#include "constants.h"
 #include "Formatter.h"
 #include "gdiconfig.h"
 #include "guibase.h"
-#include "constants.h"
+#include "ImageProvider.h"
 #include "mathbase.h"
 
-#include <math.h>
+#include <wx/bmpbuttn.h>
 #include <wx/button.h>
 #include <wx/choice.h>
+#include <wx/choicdlg.h>
 #include <wx/grid.h>
 #include <wx/settings.h>
 #include <wx/sizer.h>
@@ -57,7 +60,8 @@
 
 extern Gdiconfig *gdiconfig;
 
-enum { ATLAS_FILTER = wxID_HIGHEST + 1, ATLAS_COUNTRY, ATLAS_MODE, ATLAS_EDIT, ATLAS_DELETE, ATLAS_ADD, ATLAS_GRID, ATLAS_TIMER };
+enum { ATLAS_FILTER = wxID_HIGHEST + 1, ATLAS_COUNTRY, ATLAS_FAVOURITE_COUNTRIES, ATLAS_MODE, ATLAS_EDIT,
+	ATLAS_DELETE, ATLAS_ADD, ATLAS_GRID, ATLAS_TIMER };
 
 // Interval for lookup of new location data
 #define TIMER_INTERVAL_MILLISEC 50
@@ -67,12 +71,14 @@ enum { ATLAS_FILTER = wxID_HIGHEST + 1, ATLAS_COUNTRY, ATLAS_MODE, ATLAS_EDIT, A
 
 #define ATLAS_GRID_MAXCOLS 5
 
+//#define DEBUG_ATLASDIALOG
+
 /*****************************************************
 **
 **   AtlasDialogWrapper   ---   Constructor
 **
 ******************************************************/
-AtlasDialogWrapper::AtlasDialogWrapper( wxWindow *parent, const int &callerId, wxString s  )
+AtlasDialogWrapper::AtlasDialogWrapper( wxWindow *parent, const AtlasDialogCallerId &callerId, wxString s  )
 	: callerId( callerId ),
 	searchString( s ),
 	parent( parent )
@@ -158,10 +164,22 @@ public:
 		this->logic = logic;
 	}
 
-	virtual wxString GetValue(int row, int col)
+	virtual wxString GetValue(int row, int col) override
 	{
 		Formatter *formatter = Formatter::get();
 		AtlasEntry *entry = logic->getEntryByRowId( row );
+
+#ifdef DEBUG_ATLASDIALOG
+		//debuglog << "AtlasGridTable::GetValue row " << row << " col " << col;
+		if ( entry )
+		{
+			debuglog << "AtlasGridTable::GetValue row " << row << " col " << col << " name " << entry->name;
+		}
+		else
+		{
+			debuglog << "AtlasGridTable::GetValue EMPTY row " << row << " col " << col;
+		}
+#endif
 		if ( entry )
 		{
 			switch ( col )
@@ -188,11 +206,12 @@ public:
 		}
 		else
 		{
-			return col == 0 ? "..." : "";
+			//return col == 0 ? "..." : "";
 		}
+		return "";
 	}
 
-	virtual bool AppendRows(size_t numRows = 1)
+	virtual bool AppendRows(size_t numRows = 1 ) override
 	{
 		if ( GetView() )
 		{
@@ -202,7 +221,7 @@ public:
 		return true;
 	}
 
-	virtual bool DeleteRows(size_t pos = 0, size_t numRows = 1)
+	virtual bool DeleteRows(size_t pos = 0, size_t numRows = 1 ) override
 	{
 		if ( GetView() )
 		{
@@ -213,19 +232,23 @@ public:
 		return true;
 	}
 
-	virtual int GetNumberRows() {
+	virtual int GetNumberRows() override
+	{
 		return ATLAS_MAX_GRID_ELEMENTS;
 	}
-	virtual int GetNumberCols() {
+
+	virtual int GetNumberCols() override
+	{
 		return ATLAS_GRID_MAXCOLS;
 	}
 
-	virtual bool IsEmptyCell(int, int) {
+	virtual bool IsEmptyCell(int, int) override
+	{
 		return false;
 	}
-	virtual void SetValue(int, int, const wxString&) {}
+	virtual void SetValue(int, int, const wxString&) override {}
  
-	virtual wxString GetColLabelValue( int col )
+	virtual wxString GetColLabelValue( int col ) override
 	{
 		switch ( col )
 		{
@@ -259,7 +282,7 @@ private:
 **   AtlasDialog   ---   Constructor
 **
 ******************************************************/
-AtlasDialog::AtlasDialog(wxWindow* parent, const int &callerId, wxString searchString )
+AtlasDialog::AtlasDialog(wxWindow* parent, const AtlasDialogCallerId &callerId, wxString searchString )
 		:  wxDialog(parent, -1, "Atlas",  wxDefaultPosition, wxDefaultSize, DEFAULT_DIALOG_STYLE ),
 		callerId( callerId ),
 		configkey( "AtlasDialog" )
@@ -273,7 +296,7 @@ AtlasDialog::AtlasDialog(wxWindow* parent, const int &callerId, wxString searchS
     sizer_main->Add(sizer_top, 1, wxALIGN_CENTER_HORIZONTAL|wxALL|wxEXPAND, 6);
     wxStaticBoxSizer* sizer_filter = new wxStaticBoxSizer(new wxStaticBox(this, wxID_ANY, _("Filter")), wxVERTICAL);
     sizer_top->Add(sizer_filter, 1, wxALL|wxEXPAND, 5);
-    wxFlexGridSizer* grid_filter = new wxFlexGridSizer(1, 6, 3, 3);
+    wxFlexGridSizer* grid_filter = new wxFlexGridSizer(1, 7, 3, 3);
     sizer_filter->Add(grid_filter, 1, wxALL|wxEXPAND, 3);
     label_filtername = new wxStaticText(this, wxID_ANY, _("Name"));
     grid_filter->Add(label_filtername, 0, wxALIGN_CENTER_VERTICAL|wxALL, 3);
@@ -292,6 +315,10 @@ AtlasDialog::AtlasDialog(wxWindow* parent, const int &callerId, wxString searchS
     country_choice = new wxChoice(this, ATLAS_COUNTRY, wxDefaultPosition, wxDefaultSize, 4, country_choice_choices);
     country_choice->SetSelection(0);
     grid_filter->Add(country_choice, 0, wxALL, 3);
+    button_favourite_countries = new wxBitmapButton(this, ATLAS_FAVOURITE_COUNTRIES, wxNullBitmap);
+    button_favourite_countries->SetToolTip(_("Configure Favourite Countries"));
+    button_favourite_countries->SetSize(button_favourite_countries->GetBestSize());
+    grid_filter->Add(button_favourite_countries, 0, wxALL, 3);
     label_mode = new wxStaticText(this, wxID_ANY, _("Key Field"));
     grid_filter->Add(label_mode, 0, wxALIGN_CENTER_VERTICAL|wxALL, 3);
     const wxString choice_mode_choices[] = {
@@ -405,7 +432,7 @@ AtlasDialog::AtlasDialog(wxWindow* parent, const int &callerId, wxString searchS
     grid_details->AddGrowableCol(3);
     grid_filter->AddGrowableCol(1);
     grid_filter->AddGrowableCol(3);
-    grid_filter->AddGrowableCol(5);
+    grid_filter->AddGrowableCol(7);
     sizer_top->AddGrowableCol(0);
     sizer_main->AddGrowableRow(1);
     sizer_main->AddGrowableCol(0);
@@ -417,14 +444,16 @@ AtlasDialog::AtlasDialog(wxWindow* parent, const int &callerId, wxString searchS
 	gridTable = new AtlasGridTable( locgrid, logic );
 	locgrid->SetTable( gridTable, true );
 
-	if ( gdiconfig->atlas.gridColumnSizes.size() == ATLAS_GRID_MAXCOLS + 1 )
+	button_favourite_countries->SetBitmapLabel( ImageProvider::get()->getBitmap( BitmapId::Config, IconSize::Small ));
+
+	if ( gdiconfig->prefs.atlasDialogGridColumnSizes.size() == ATLAS_GRID_MAXCOLS + 1 )
 	{
-		locgrid->SetRowLabelSize( gdiconfig->atlas.gridColumnSizes[0] );
+		locgrid->SetRowLabelSize( gdiconfig->prefs.atlasDialogGridColumnSizes[0] );
 		for( uint i = 0; i < ATLAS_GRID_MAXCOLS; i++ )
 		{
 			for ( i = 0; i < ATLAS_GRID_MAXCOLS; i++ )
 			{
-				locgrid->SetColSize( i, gdiconfig->atlas.gridColumnSizes[i+1] );
+				locgrid->SetColSize( i, gdiconfig->prefs.atlasDialogGridColumnSizes[i+1] );
 			}
 		}
 	}
@@ -435,12 +464,12 @@ AtlasDialog::AtlasDialog(wxWindow* parent, const int &callerId, wxString searchS
 
 	selectedRow = -1;
 
-	if ( callerId == ATLASDIALOG_CALLER_APPLICATIONWINDOW )
+	if ( callerId == AtlasDialogCallerId::ApplicationWindow )
 	{
 		button_cancel->Show( false );
 	}
 	updateCountryChoice();
-	choice_mode->SetSelection( gdiconfig->atlas.filterMode );
+	choice_mode->SetSelection( gdiconfig->prefs.atlasDialogFilterMode );
 
 	Connect( ATLAS_FILTER, wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( AtlasDialog::OnFilterChanged ));
 	Connect( ATLAS_COUNTRY, wxEVT_COMMAND_CHOICE_SELECTED, wxCommandEventHandler( AtlasDialog::OnFilterChanged ));
@@ -454,6 +483,7 @@ AtlasDialog::AtlasDialog(wxWindow* parent, const int &callerId, wxString searchS
 	Connect( ATLAS_ADD, wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AtlasDialog::OnAddEntry ));
 	Connect( ATLAS_EDIT, wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AtlasDialog::OnEditEntry ));
 	Connect( ATLAS_DELETE, wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AtlasDialog::OnDeleteEntry ));
+	Connect( ATLAS_FAVOURITE_COUNTRIES, wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AtlasDialog::OnFavouriteCountries ));
 	Connect( wxEVT_KEY_DOWN, wxKeyEventHandler( AtlasDialog::OnKeyDown ));
 
 	timer = new wxTimer( this, ATLAS_TIMER );
@@ -487,16 +517,16 @@ AtlasDialog::~AtlasDialog()
 	delete timer;
 
 	// Save grid column width
-	gdiconfig->atlas.gridColumnSizes.clear();
-	gdiconfig->atlas.gridColumnSizes.push_back( locgrid->GetRowLabelSize());
+	gdiconfig->prefs.atlasDialogGridColumnSizes.clear();
+	gdiconfig->prefs.atlasDialogGridColumnSizes.push_back( locgrid->GetRowLabelSize());
 
 	for ( int i = 0; i < ATLAS_GRID_MAXCOLS; i++ )
 	{
-		gdiconfig->atlas.gridColumnSizes.push_back( locgrid->GetColSize( i ));
+		gdiconfig->prefs.atlasDialogGridColumnSizes.push_back( locgrid->GetColSize( i ));
 	}
 
-	gdiconfig->atlas.lastSelectedCountry = getSelectedCountryISO();
-	gdiconfig->atlas.filterMode = choice_mode->GetSelection();
+	gdiconfig->prefs.atlasDialogLastSelectedCountry = getSelectedCountryISO();
+	gdiconfig->prefs.atlasDialogFilterMode = choice_mode->GetSelection();
 
 	saveWindowSize( this, configkey );
 	delete logic;
@@ -518,7 +548,7 @@ void AtlasDialog::updateCountryChoice()
 	{
 		wxStringClientData *clientData = new wxStringClientData( a.iso );
 		country_choice->Append( a.name, clientData );
-		if ( gdiconfig->atlas.lastSelectedCountry == a.iso)
+		if ( gdiconfig->prefs.atlasDialogLastSelectedCountry == a.iso)
 		{
 			selCountry = i;
 		}
@@ -529,11 +559,16 @@ void AtlasDialog::updateCountryChoice()
 
 /*****************************************************
 **
-**   AtlasDialog   ---   OnFilterChanged
+**   AtlasDialog   ---   updateFilter
 **
 ******************************************************/
-void AtlasDialog::OnFilterChanged( wxCommandEvent& )
+void AtlasDialog::updateFilter()
 {
+#ifdef DEBUG_ATLASDIALOG
+	debuglog << "AtlasDialog::updateFilter filter " << filter_edit->GetValue() << " country " << getSelectedCountryISO()
+		<< " mode " << choice_mode->GetSelection();
+#endif
+
 	logic->setFilterConditions(
 		filter_edit->GetValue(),
 		getSelectedCountryISO(),
@@ -567,7 +602,7 @@ void AtlasDialog::OnCellChange( wxGridEvent& event )
 void AtlasDialog::OnCellDClick( wxGridEvent& event )
 {
 	selectedRow = event.GetRow();
-	if ( callerId == ATLASDIALOG_CALLER_DATADIALOG || callerId == ATLASDIALOG_CALLER_DEFAULTLOCATIONPANEL )
+	if ( callerId == AtlasDialogCallerId::DataDialog || callerId == AtlasDialogCallerId::StandardLocationPanel )
 	{
 		EndModal( wxID_OK );
 	}
@@ -613,6 +648,9 @@ wxString AtlasDialog::getSelectedCountryISO()
 ******************************************************/
 void AtlasDialog::updateFilterMatchLabel( const int &count )
 {
+#ifdef DEBUG_ATLASDIALOG
+	debuglog << "AtlasDialog::updateFilterMatchLabel count " << count;
+#endif
 	wxString s;
 
 	if ( count > 0 ) s.Printf( _( "%d entries" ), count );
@@ -699,18 +737,23 @@ void AtlasDialog::OnTimer( wxTimerEvent& )
 ******************************************************/
 void AtlasDialog::checkNews()
 {
-	if ( logic->fetchHasNews())
+#ifdef DEBUG_ATLASDIALOG
+	if ( logic->getFetchHasNews() || logic->getCountHasNews())
 	{
-		logic->aknowledgeFetchHasNews();
+		debuglog << "AtlasDialog::checkNews getFetchHasNews " << logic->getFetchHasNews() << " countHasNews " << logic->getCountHasNews();
+	}
+#endif
+	if ( logic->getFetchHasNews())
+	{
+		logic->resetFetchHasNews();
 		locgrid->Refresh();
 		locgrid->SelectRow( 0 );
 		selectedRow = 0;
 		updateEntryDetails();
 	}
 
-	if ( logic->countHasNews())
+	if ( logic->getCountHasNews())
 	{
-		logic->aknowledgeCountHasNews();
 		int oldrows = locgrid->GetNumberRows();
 		int newrows = logic->getCount();
 		if ( newrows > oldrows )
@@ -722,6 +765,7 @@ void AtlasDialog::checkNews()
 			locgrid->DeleteRows( 0, oldrows - newrows );
 		}
 		updateFilterMatchLabel( logic->getCount());
+		logic->resetCountHasNews();
 	}
 }
 
@@ -758,7 +802,7 @@ void AtlasDialog::OnAddEntry( wxCommandEvent& )
 	{
 		entry.asciiname = tr( "Copy of" ) + " " + selectedEntry.asciiname;
 	}
-	AtlasEditDialog dialog( this,  logic, entry );
+	AtlasEditDialog dialog( this, entry );
 	if ( dialog.ShowModal() == wxID_OK )
 	{
 		entry = dialog.getEntry();
@@ -785,7 +829,7 @@ void AtlasDialog::OnEditEntry( wxCommandEvent& )
 ******************************************************/
 void AtlasDialog::editEntry()
 {
-	AtlasEditDialog dialog( this, logic, selectedEntry );
+	AtlasEditDialog dialog( this, selectedEntry );
 	if ( dialog.ShowModal() == wxID_OK )
 	{
 		selectedEntry = dialog.getEntry();
@@ -811,4 +855,62 @@ void AtlasDialog::OnDeleteEntry( wxCommandEvent& )
 		locgrid->Scroll( 0, 0 );
 	}
 }
+
+/*****************************************************
+**
+**   AtlasDialog   ---   OnDeleteEntry
+**
+******************************************************/
+void AtlasDialog::OnFavouriteCountries( wxCommandEvent& )
+{
+	wxArrayInt fav;
+	const auto l = AtlasDao().getAllCountries();
+
+	wxArrayString countrylabels;
+	countrylabels.Add( wxEmptyString, l.size());
+
+	int i = 0;
+	for( const auto &a : l )
+	{
+		countrylabels[i++] = a.name;
+	}
+	wxMultiChoiceDialog dialog( this,	_( "Choose Favourite Countries" ), GUI_APP_NAME, countrylabels );
+
+	for( uint i = 0; i < gdiconfig->prefs.atlasDialogFavouriteCountries.size(); i++ )
+	{
+		wxString iso = gdiconfig->prefs.atlasDialogFavouriteCountries[i];
+		int count = 0;
+		for( const auto &a : l )
+		{
+			if ( a.iso == iso )
+			{
+				fav.Add( count );
+				break;
+			}
+			count++;
+		}
+
+	}
+	dialog.SetSelections( fav );
+
+	if ( dialog.ShowModal() == wxID_OK )
+	{
+		wxArrayInt a = dialog.GetSelections();
+		gdiconfig->prefs.atlasDialogFavouriteCountries.clear();
+		for ( uint i = 0; i < a.Count(); i++ )
+		{
+			int count = 0;
+			for( const auto &l1 : l )
+			{
+				if ( count++ == a[i] )
+				{
+					gdiconfig->prefs.atlasDialogFavouriteCountries.push_back( l1.iso );
+				}
+			}
+		}
+	}
+	updateCountryChoice();
+	updateFilter();
+}
+
 

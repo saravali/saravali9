@@ -265,7 +265,7 @@ void DignityExpert::addVimsopakaValue( VedicPlanetData &planetdata,
 	constexpr double minbala = 20.0;
 
 	assert( vindex >= 0 && vindex < 4 );
-	assert_valid_enum<Varga>( varga );
+	assert_valid_enum( varga );
 	assert( weight > 0 && weight < 10 );
 
 	const double bala = weight * planetdata.vargadata[ (int)varga ].getVargaViswa();

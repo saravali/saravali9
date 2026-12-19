@@ -35,7 +35,6 @@
 
 #include "astroconfig.h"
 #include "BasicWidget.h"
-#include "CategoryHelper.h"
 #include "ChartGeometry.h"
 #include "ChildWindow.h"
 #include "ConfigLoaderImpls.h"
@@ -47,6 +46,7 @@
 #include "Horoscope.h"
 #include "ImageProvider.h"
 #include "Lang.h"
+#include "mathbase.h"
 #include "MultipleView.h"
 #include "Varga.h"
 #include "WindowDirectory.h"
@@ -733,7 +733,7 @@ MyMenu *ContextMenuProvider::getGeomMenu( ContextProps_ptr props, const WidgetCa
 {
 	MyMenu *menu = new MyMenu( tr( "Geometry" ));
 
-	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( category );
+	const ChartConfigId chartConfigId = ::getChartConfigId( category );
 	const uint checked_geom = props->getGeometry( chartConfigId );
 #ifdef DEBUG_MENUPROVIDER
 	debuglog << "ContextMenuProvider::getGeomMenu category " << category << " chartConfigId " << chartConfigId
@@ -763,7 +763,7 @@ MyMenu *ContextMenuProvider::getGeomMenu( ContextProps_ptr props, const WidgetCa
 ***************************************************************/
 MyMenu *ContextMenuProvider::getSkinMenu( ContextProps_ptr props, const WidgetCategory &category )
 {
-	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( category );
+	const ChartConfigId chartConfigId = ::getChartConfigId( category );
 	MyMenu *menu = new MyMenu( tr( "Skin" ));
 
 	const std::vector<wxString> l = WidgetSkinLoader::get()->getNames();

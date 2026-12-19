@@ -289,6 +289,9 @@ wxString Lang::getWidgetCategoryName( const WidgetCategory &cat, const TextForma
 		case TextPlanetListCombined:
 			return tr( "Planets" );
 		break;
+		case TextLicense:
+			return tr( "License" );
+		break;
 
 		case ShadbalaWidget:
 		case TextShadbala:
@@ -393,7 +396,7 @@ wxString Lang::getNakshatraName( const int &nak, const bool &use28, const TextFo
 ***************************************************************/
 wxString Lang::getNakshatra27Name( const Nakshatra27 &n, const TextFormat format ) const
 {
-	assert_valid_enum<Nakshatra27>( n );
+	assert_valid_enum( n );
 	return getNakshatraName( (int)n, false, format );
 }
 
@@ -404,7 +407,7 @@ wxString Lang::getNakshatra27Name( const Nakshatra27 &n, const TextFormat format
 ***************************************************************/
 wxString Lang::getNakshatra28Name( const Nakshatra28 &n, const TextFormat format ) const
 {
-	assert_valid_enum<Nakshatra28>( n );
+	assert_valid_enum( n );
 	return getNakshatraName( (int)n, true, format );
 }
 
@@ -799,7 +802,7 @@ wxString Lang::getMovingDirectionName( const MovingDirection &d ) const
 ***************************************************************/
 wxString Lang::getVargaName( const Varga &i ) const
 {
-	assert_valid_enum<Varga>( i );
+	assert_valid_enum( i );
 	const wxString vargaNames[enum_count<Varga>()] =
 	{
 		tr( "Rasi" ),
@@ -834,7 +837,7 @@ wxString Lang::getVargaName( const Varga &i ) const
 ***************************************************************/
 wxString Lang::getVargaSignification( const Varga &i ) const
 {
-	assert_valid_enum<Varga>( i );
+	assert_valid_enum( i );
 	const wxString defaultSignifications[enum_count<Varga>()] =
 	{
 		tr( "Physique" ),
@@ -869,7 +872,7 @@ wxString Lang::getVargaSignification( const Varga &i ) const
 ***************************************************************/
 wxString Lang::getGanaName( const Gana &g ) const
 {
-	assert_valid_enum<Gana>( g );
+	assert_valid_enum( g );
 	const static wxString k_gana_name[3] = { tr( "Deva" ), tr( "Manuj" ), tr( "Rakshas" ) };
 	return k_gana_name[(int)g];
 }
@@ -899,7 +902,7 @@ wxString Lang::getTaraName( const int &index ) const
 ***************************************************************/
 wxString Lang::getNadiName( const Nadi &n ) const
 {
-	assert_valid_enum<Nadi>( n );
+	assert_valid_enum( n );
 	const wxString k_nadi_name[3] =
 	{
 		tr( "Adi (Vata)" ), tr( "Madhya (Pitta)" ), tr( "Antya (Kapha)" )
@@ -914,7 +917,7 @@ wxString Lang::getNadiName( const Nadi &n ) const
 ***************************************************************/
 wxString Lang::getVarnaName( const Varna &v ) const
 {
-	assert_valid_enum<Varna>( v );
+	assert_valid_enum( v );
 	const wxString k_varna_name[4] =
 	{
 		tr( "Brahmin" ),
@@ -932,7 +935,7 @@ wxString Lang::getVarnaName( const Varna &v ) const
 ***************************************************************/
 wxString Lang::getVashyaName( const Vashya &v ) const
 {
-	assert_valid_enum<Vashya>( v );
+	assert_valid_enum( v );
 	switch( v )
 	{
 		case Vashya::Quadruped:
@@ -985,7 +988,7 @@ wxString Lang::getRajjuName( const int &aroha, const int &type ) const
 wxString Lang::getFriendshipName( const PlanetaryFriendship &f, const TextFormat &format,
 	const bool &useVedicNames ) const
 {
-	assert_valid_enum<PlanetaryFriendship>( f );
+	assert_valid_enum( f );
 	const static wxString k_friendship_sk[5] =
 	{
 		tr( "Adhimitra" ), tr( "Mitra" ),
@@ -1312,7 +1315,7 @@ wxString Lang::getKarakaName( const CharaKaraka &ck, const TextFormat ) const
 		tr( "Matru" ), tr( "Pitru" ), tr( "Putra" ),
 		tr( "Gnati" ), tr( "Dhanya"  )
 	};
-	assert_valid_enum_or_none<CharaKaraka>( ck );
+	assert_valid_enum_or_none( ck );
 	if ( ck == CharaKaraka::None ) return "";
 	else return chara_karaka_name_long[(int)ck];
 }
@@ -1352,7 +1355,7 @@ wxString Lang::getBhavaName( const House &i ) const
 	const static wxString k_bhava_name[12] = { tr( "Lagna" ), tr( "Dhana" ),
 		tr( "Sahaja" ), tr( "Bandhu" ), tr( "Putra" ), tr( "Satru" ), tr( "Yuvati" ),
 		tr( "Randhra" ), tr( "Dharma" ), tr( "Karma" ), tr( "Labha" ), tr( "Vyaya" ) }; 
-	assert_valid_enum<House>( i );
+	assert_valid_enum( i );
 	return k_bhava_name[(int)i];
 }
 
@@ -1383,7 +1386,7 @@ wxString Lang::getMonthName( const int &i, const TextFormat format ) const
 ******************************************************/
 wxString Lang::getElementName( const Element &elem ) const
 {
-	assert_valid_enum<Element>( elem );
+	assert_valid_enum( elem );
 	switch( elem )
 	{
 		case Element::Fire:
@@ -1412,7 +1415,7 @@ wxString Lang::getElementName( const Element &elem ) const
 ******************************************************/
 wxString Lang::getSignQualityName( const SignQuality &qual ) const
 {
-	assert_valid_enum<SignQuality>( qual );
+	assert_valid_enum( qual );
 	switch( qual )
 	{
 		case SignQuality::Movable:
@@ -1438,7 +1441,7 @@ wxString Lang::getSignQualityName( const SignQuality &qual ) const
 ******************************************************/
 wxString Lang::getChartSideName( const ChartSide &side ) const
 {
-	assert_valid_enum<ChartSide>( side );
+	assert_valid_enum( side );
 	switch( side )
 	{
 		case ChartSide::North:

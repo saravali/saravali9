@@ -163,7 +163,7 @@ Astroconfig::Astroconfig()
 ******************************************************/
 ViewpointConfig &Astroconfig::getViewpointConfig( const Viewpoint &viewpoint )
 {
-	assert_valid_enum<Viewpoint>( viewpoint );
+	assert_valid_enum( viewpoint );
 	const auto a = viewpointConfigs.find( viewpoint );
 	assert( a != viewpointConfigs.end());
 	return viewpointConfigs.at( viewpoint );
@@ -177,7 +177,7 @@ ViewpointConfig &Astroconfig::getViewpointConfig( const Viewpoint &viewpoint )
 UranianSection &Astroconfig::getUranianSection( const UranianContext &ctx )
 {
 	debuglog << "Astroconfig::getUranianSection context " << ctx;
-	assert_valid_enum<UranianContext>( ctx );
+	assert_valid_enum( ctx );
 	auto u = uranianSections.find( ctx );
 	if ( u == uranianSections.end()) uranianSections[ ctx ] = UranianSection();
 

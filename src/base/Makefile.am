@@ -39,8 +39,6 @@ libsaravali_base_a_SOURCES = \
 	bootstrap.h \
 	Calculator.cpp \
 	Calculator.h \
-	CategoryHelper.cpp \
-	CategoryHelper.h \
 	ChartConfig.h \
 	ChartGeometry.cpp \
 	ChartGeometry.h \

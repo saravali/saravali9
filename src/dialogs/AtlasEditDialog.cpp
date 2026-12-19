@@ -33,7 +33,7 @@
 
 #include "AtlasEditDialog.h"
 
-#include "AtlasLogic.h"
+#include "AtlasDao.h"
 #include "AtlasAliasDialog.h"
 #include "CommonControls.h"
 #include "guibase.h"
@@ -63,9 +63,8 @@ enum { AE_COUNTRY = wxID_HIGHEST + 1, AE_ADMIN, AE_ALIASES, AE_TZNAME };
 **   AtlasEditDialog   ---   Constructor
 **
 ******************************************************/
-AtlasEditDialog::AtlasEditDialog(wxWindow* parent, AtlasLogic *logic, const AtlasEntry entry )
+AtlasEditDialog::AtlasEditDialog(wxWindow* parent, const AtlasEntry entry )
  : wxDialog(parent, -1, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER ),
-	logic( logic ),
 	configkey( "AtlasEditDialog" )
 {
  model = entry;
@@ -141,14 +140,17 @@ AtlasEditDialog::AtlasEditDialog(wxWindow* parent, AtlasLogic *logic, const Atla
     sizer_main->Fit(this);
     Layout();
     // end wxGlade
+	
+	AtlasDao dao;
 
-	countrylist = logic->getAllCountries();
+	//countrylist = logic->getAllCountries();
+	countrylist = dao.getAllCountries();
 	choice_country->Clear();
 	for ( const AtlasCountry &country : countrylist )
 	{
 		choice_country->Append( country.name );
 	}
-	tzlist = logic->getAllTimezones();
+	tzlist = dao.getAllTimezones();
 
 	text_name->ChangeValue( model.name );
 	text_asciiname->ChangeValue( model.asciiname );
@@ -188,10 +190,11 @@ AtlasEditDialog::~AtlasEditDialog()
 ******************************************************/
 void AtlasEditDialog::updateAdminChoice()
 {
+	AtlasDao dao;
 	choice_admin->Clear();
 	choice_admin->Append( wxEmptyString );
 
-	for ( const auto &name : logic->getAllAdminNamesForCountry( choice_country->GetStringSelection()))
+	for ( const auto &name : dao.getAllAdminNamesForCountry( choice_country->GetStringSelection()))
 	{
 		choice_admin->Append( name );
 	}
@@ -296,6 +299,8 @@ void AtlasEditDialog::OnEntryAliases( wxCommandEvent& )
 ******************************************************/
 void AtlasEditDialog::OnOK( wxCommandEvent& )
 {
+	AtlasDao dao;
+
 	TransferDataFromWindow();
 
 	model.name = text_name->GetValue();
@@ -303,10 +308,10 @@ void AtlasEditDialog::OnOK( wxCommandEvent& )
 	model.aliases = text_alias->GetValue();
 
 	model.country = choice_country->GetStringSelection();
-	model.country_code = logic->getCountryCodeForName( choice_country->GetStringSelection());
+	model.country_code = dao.getCountryCodeForName( choice_country->GetStringSelection());
 
 	model.admin = choice_admin->GetStringSelection();
-	model.admin1_code = logic->getAdminCodeForCountryAndName(
+	model.admin1_code = dao.getAdminCodeForCountryAndName(
 		model.country_code,
 		choice_admin->GetStringSelection());
 

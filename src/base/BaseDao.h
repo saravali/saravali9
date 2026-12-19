@@ -35,6 +35,7 @@
 #define BASEDAO_H
 
 #include <list>
+#include <mutex>
 #include <vector>
 #include <wx/string.h>
 
@@ -76,8 +77,6 @@ public:
 
 	void closeDbHandle();
 
-	wxString getLastQuery() const { return queryString; }
-
 	bool lastDbStatusWasOkay() const;
 
 	bool isDbStatusOkay();
@@ -96,13 +95,14 @@ protected:
 
 	wxSQLite3::Database *getDbHandle( const bool dbFileMustExist = true );
 
-	void handleException( wxSQLite3::Exception& );
-
-	wxString queryString;
+	void handleException( wxSQLite3::Exception&, const wxString &queryString );
 
 	std::vector<DbErrorEntry> errorStack;
 
+	std::mutex mutex;
+
 private:
+
 
 	const wxString dbfile;
 

@@ -57,7 +57,7 @@ void AspectPaintHelper::paintWesternAspect( const MComplex &p1, const MComplex &
 	const double &orbis, const double zoom )
 {
 	MString s1, s2;
-	assert_valid_enum<WesternAspectId>( type.first );
+	assert_valid_enum( type.first );
 	const WesternAspectConfig *wcfg = getWesternAspectConfig();
 	const SingleWesternAspectConfig aspcfg = ((WesternAspectConfig*)wcfg)->getConfig( type.first );
 

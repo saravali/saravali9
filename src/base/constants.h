@@ -285,6 +285,19 @@ enum class Viewpoint
 	Last = Astronomical
 };
 
+enum class ThreadStatus
+{ 
+	// json:enum
+	None = -1,
+	Waiting,
+	Working,
+	Canceled,
+	Finished,
+	Error,
+	First = Waiting,
+	Last = Error
+};
+
 //constexpr int VIEWPOINT_ARRAY_SIZE = (int)Viewpoint::Last + 1;
 constexpr int VIEWPOINT_ARRAY_SIZE = 4;
 

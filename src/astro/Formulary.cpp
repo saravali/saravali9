@@ -172,7 +172,7 @@ std::vector<TermIdPair> Formulary::getFormDefPairs( const std::list<int> &formul
 ******************************************************/
 TermId Formulary::getAntiTerm( const TermId &id ) const
 {
-	assert_valid_enum<TermId>( id );
+	assert_valid_enum( id );
 
 	// total number of terms in one group of term/antiterm
 	constexpr int reflectionIndex = (int)TermId::LastSingleTerm + 1;
@@ -193,7 +193,7 @@ TermId Formulary::getAntiTerm( const TermId &id ) const
 ******************************************************/
 wxString Formulary::getTermName( const TermId &id, const TextFormat /*format*/ ) const
 {
-	assert_valid_enum<TermId>( id );
+	assert_valid_enum( id );
 	auto a = termnames.find( id );
 	if ( a != termnames.end()) return a->second;
 	else return "invalid term";

@@ -49,7 +49,6 @@ src/base/AtlasImporter.cpp
 src/base/AtlasLogic.cpp
 src/base/BaseDao.cpp
 src/base/Calculator.cpp
-src/base/CategoryHelper.cpp
 src/base/ChartGeometry.cpp
 src/base/ColorConfig.cpp
 src/base/Commands.cpp

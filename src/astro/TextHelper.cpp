@@ -197,7 +197,7 @@ int TextHelper::writeTextAnalysis( const WidgetCategory &cat, const Varga varga,
 
 		case WidgetCategory::TextDasaShort:
 		{
-			assert_valid_enum<DasaId>( dasa );
+			assert_valid_enum( dasa );
 			DasaTool *tool = DasaTool::get();
 			tool->writeShortReport( doc, (DasaId)dasa, props, show_header );
 		}
@@ -205,7 +205,7 @@ int TextHelper::writeTextAnalysis( const WidgetCategory &cat, const Varga varga,
 
 		case WidgetCategory::TextDasaCompact:
 		{
-			assert_valid_enum<DasaId>( dasa );
+			assert_valid_enum( dasa );
 			DasaTool *tool = DasaTool::get();
 			tool->writeCompactReport( doc, (DasaId)dasa, props, show_header );
 		}
@@ -213,7 +213,7 @@ int TextHelper::writeTextAnalysis( const WidgetCategory &cat, const Varga varga,
 
 		case WidgetCategory::TextDasaComprehensive:
 		{
-			assert_valid_enum<DasaId>( dasa );
+			assert_valid_enum( dasa );
 			DasaTool *tool = DasaTool::get();
 			tool->writeComprehensiveReport( doc, (DasaId)dasa, props, show_header );
 		}

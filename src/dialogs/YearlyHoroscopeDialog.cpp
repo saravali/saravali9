@@ -169,7 +169,7 @@ void YearlyHoroscopeDialog::OnYearSpin( wxCommandEvent& )
 void YearlyHoroscopeDialog::OnSearchLocation( wxCommandEvent& )
 {
 	TransferDataFromWindow();
-	AtlasDialogWrapper dialog( this, ATLASDIALOG_CALLER_DEFAULTLOCATIONPANEL, text_name->GetValue() );
+	AtlasDialogWrapper dialog( this, AtlasDialogCallerId::StandardLocationPanel, text_name->GetValue() );
 	if ( dialog.run() == wxID_OK )
 	{
 		AtlasEntry *e = dialog.getSelectedEntry();

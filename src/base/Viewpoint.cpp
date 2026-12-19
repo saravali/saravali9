@@ -622,7 +622,7 @@ Planets ViewpointHelper::getAvailablePlanets( const Viewpoint &viewpoint ) const
 ******************************************************/
 wxString ViewpointHelper::getColumnGroupName( const ColumnGroup &g, const TextFormat &format ) const
 {
-	assert_valid_enum<ColumnGroup>( g );
+	assert_valid_enum( g );
 	const static std::pair<wxString, wxString> k_group_name[(int)ColumnGroup::Last + 1] =
 	{
 		{ tr( "Object Name" ), tr( "Name" ) },

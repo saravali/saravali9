@@ -34,7 +34,6 @@
 #include "HybridChart.h"
 
 #include "astroconfig.h"
-#include "CategoryHelper.h"
 #include "ChartGeometry.h"
 #include "ConfigListItems.h"
 #include "ContextProperties.h"
@@ -59,7 +58,7 @@ extern Gdiconfig *gdiconfig;
 **
 ******************************************************/
 HybridChart::HybridChart( ContextProps_ptr props, const ChartConfigId &configId, const Varga &varga )
-	: GdiWidget( props, CategoryHelper::getWidgetCategory( configId )),
+	: GdiWidget( props, ::getWidgetCategory( configId )),
 		chartConfigId( configId ),
 		varga( varga )
 {
@@ -74,7 +73,7 @@ HybridChart::HybridChart( ContextProps_ptr props, const ChartConfigId &configId,
 **
 ******************************************************/
 HybridChart::HybridChart( ContextProps_ptr props, const ChartConfigId &configId, UranianSection *ucfg )
-	: GdiWidget( props, CategoryHelper::getWidgetCategory( configId ), ucfg ),
+	: GdiWidget( props, ::getWidgetCategory( configId ), ucfg ),
 		chartConfigId( configId ),
 		varga( Varga::Rasi )
 {

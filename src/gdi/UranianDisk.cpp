@@ -379,7 +379,7 @@ protected:
 			for( int j = 0; j < division; j++ )
 			{
 				const Sign sign = (Sign)( j * field_count + i );
-				assert_valid_enum<Sign>( sign );
+				assert_valid_enum( sign );
 
 				if ( chartCfg->showSignColors )
 				{

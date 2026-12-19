@@ -339,51 +339,13 @@ void PlanetRing::onCoordinatesChanged()
 		adjustLongitudes( i );
 	}
 }
-/*
-	Idee:
-	1. liste mit Elementsn, die die Zeiger auf die Items enthalten
-	2. durchiterieren: wenn der nachbar besetzt ist, versucht man, beide items zu verschieben (Achtung Übergang 0/360)
-	3. evtl mehrere durchgänge
 
-*/
-
-struct RingCorrectionRuler1
-{
-	RingCorrectionRuler1()
-	{
-		ruler.fill( 0 );
-	}
-
-	PlanetRingItem *getNextItem( const int &i )
-	{
-		assert( i >= 0 && i < 360 );
-		if ( i < 359 ) return ruler[i+1];
-		return ruler[0];
-	}
-
-	PlanetRingItem *getPreviousItem( const int &i )
-	{
-		assert( i >= 0 && i < 360 );
-		if ( i > 0 ) return ruler[i-1];
-		return ruler[359];
-	}
-
-	// TODO
-	void shiftItemUp();
-	void shiftItemDown();
-
-	std::array<PlanetRingItem*, 360> ruler;
-
-};
-
-/*
-	ideen:
-	- eigene liste aufbauen (sortierbar) mit den selben Items
-	- vielleicht besser vector, dann stimmt die Reihenfolge
-	- items nach longitude sortieren
-	- der Reihe nach Nachbarn suchen und verschieben
-	- wenn nachbar gefunden: beide verschieben
-*/
+/*************************************************//**
+*
+*  Helper class for correction of longitudes if items are close
+*  and the symbols would be overriden.
+*
+******************************************************/
 struct RingCorrectionRuler
 {
 	RingCorrectionRuler( const std::list<PlanetRingItem*> origitems )
@@ -458,7 +420,6 @@ void PlanetRing::adjustLongitudes( const uint &id )
 {
 	CgPlanetRing *geom = getGeom();
 	assert( geom );
-	//const ChartShape shape = geom->geometryType;
 
 	const HoroscopeRole role = chartRoles[id];
 	std::list<PlanetRingItem*> &roleItems = items[role];
@@ -467,7 +428,6 @@ void PlanetRing::adjustLongitudes( const uint &id )
 	debuglog << "PlanetRing::adjustLongitudes role " << role << " radius " << radius;
 #endif
 
-	// TODO correctedLongitude nach Füllstand berechnen
 	RingCorrectionRuler ruler( roleItems );
 	ruler.doCorrection();
 
@@ -504,7 +464,8 @@ void PlanetRing::paint( Painter *painter, const MRect& /*refreshRect*/ )
 	double p2radius = 0;
 
 	// step 1: print circles for each role > 0
-	for( uint i = 0; i < chartRoles.size(); i++ )
+	//for( uint i = 0; i < chartRoles.size(); i++ )
+	for( uint i = 0; i < chartRoles.size() - 1; i++ )
 	{
 		if ( i > 0 || ! reverseFirstRole )
 		{

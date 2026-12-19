@@ -644,7 +644,7 @@ void ApplicationWindow::OnConfigurationDialog( wxCommandEvent &event )
 ******************************************************/
 void ApplicationWindow::OnLocationDialog( wxCommandEvent& )
 {
-	AtlasDialogWrapper wrapper( this, ATLASDIALOG_CALLER_APPLICATIONWINDOW );
+	AtlasDialogWrapper wrapper( this, AtlasDialogCallerId::ApplicationWindow );
 	wrapper.run();
 	updateTools = true;
 }
@@ -891,14 +891,14 @@ void ApplicationWindow::OnAppMenuOpen( wxMenuEvent &event )
 ******************************************************/
 void ApplicationWindow::showLogWindow( const bool &doShow )
 {
-	if ( ! logWindow )
+	if ( ! logWindow && doShow )
 	{
 		class MyLogWindow : public wxLogWindow
 		{
 			public:
 				MyLogWindow( wxWindow *parent ) : wxLogWindow( parent, tr( "Log Window" ), true, false ) {}
 #if 1
-				virtual void DoLogRecord( wxLogLevel level, const wxString &msg, const wxLogRecordInfo& )
+				virtual void DoLogRecord( wxLogLevel level, const wxString &msg, const wxLogRecordInfo& ) override
 				{
 					if ( level <= LogAdapter::get()->convertToWxLogLevel( gdiconfig->view.uiLogLevel ))
 					{
@@ -928,11 +928,18 @@ void ApplicationWindow::showLogWindow( const bool &doShow )
 			frame->SetPosition(  wxPoint( a->second.x, a->second.y ));
 		}
 
-		// TODO does not work
-		//frame->SetAcceleratorTable( CommandHandler::get()->getAcceleratorTable() );
+		assert( logWindow );
+		logWindow->Show( true );
 	}
-	assert( logWindow );
-	logWindow->Show( doShow );
+	else if ( logWindow )
+	{
+		logWindow->Show( doShow );
+	}
+
+	if ( ! doShow )
+	{
+		(void) new wxLogNull;
+	}
 }
 
 /*****************************************************

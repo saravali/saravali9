@@ -710,7 +710,7 @@ void TableWriter::writeCustomDataEntry( Table *table, const BasedataAttribute &t
 			const CalculationConfig &config = astroconfig->getViewpointConfig( viewpoint ).calculation;
 			table->setEntry( col, row, tr( "Ayanamsa" ));
 			table->setEntry( col + 1, row, 
-				std::format( "{} \({})",
+				std::format( "{} ({})",
 					lang.getAyanamsaName( config.ayanamsa ), 
 					Formatter::get()->formatDegrees( h->getAyanamsa( viewpoint ), DegPrecision::Second )));
 		}

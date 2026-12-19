@@ -81,7 +81,7 @@ void DirectionExpert::setDirectionModes( const std::list<HoroscopeRole>& roles )
 
 	for( const auto &role : roles )
 	{
-		assert_valid_enum<HoroscopeRole>( role );
+		assert_valid_enum( role );
 		assert ( calculator->isDirectionRole( role ));
 
 		Horoscope_ptr h1 = props->getHoroscope( role );

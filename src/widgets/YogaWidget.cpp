@@ -138,7 +138,7 @@ public:
 			break;
 			default:
 				lagna = (Sign)(firsthouse - 3);
-				assert_valid_enum<Sign>( lagna );
+				assert_valid_enum( lagna );
 			break;
 		}
 		debuglog << "YogaWidget::OnDataChanged varga " << varga << " first house " << firsthouse

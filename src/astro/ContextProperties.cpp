@@ -34,7 +34,6 @@
 #include "ContextProperties.h"
 
 #include "astroconfig.h"
-#include "CategoryHelper.h"
 #include "ChartGeometry.h"
 #include "ConfigLoaderImpls.h"
 #include "enumserializer.h"

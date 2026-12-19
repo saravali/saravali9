@@ -221,7 +221,7 @@ public:
 	{
 		for( const auto tid : Enum<TermId>( TermId::Single, MAX_TERMID ))
 		{
-			assert_valid_enum<TermId>( tid );
+			assert_valid_enum( tid );
 			const int i = (int)tid;
 			assert( i >= 0 && i <= (int)MAX_TERMID );
 
@@ -244,7 +244,7 @@ protected:
 	{
 		const int id = event.GetId() - CD_CONFIG_MAINPEN;
 		const TermId tid = (TermId)id;
-		assert_valid_enum<TermId>( tid );
+		assert_valid_enum( tid );
 		debuglog << "OnMainPen id " << id << " tid " << tid;
 		UranianAspectPenStyle &style = cfg.penStyles[ tid ];
 
@@ -266,7 +266,7 @@ protected:
 	{
 		const int id = event.GetId() - CD_CONFIG_CONNECTORPEN;
 		const TermId tid = (TermId)id;
-		assert_valid_enum<TermId>( tid );
+		assert_valid_enum( tid );
 		debuglog << "OnConnectorPen id " << id << " tid " << tid;
 		UranianAspectPenStyle &style = cfg.penStyles[ tid ];
 

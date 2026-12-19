@@ -31,16 +31,18 @@
 
 ************************************************************************/
 
-#ifndef ATLASLOGIC_H
-#define ATLASLOGIC_H
+#ifndef ATLASLOGIC_H_
+#define ATLASLOGIC_H_
 
 #include "AtlasDao.h"
 #include "constants.h"
 
+#include <atomic>
 #include <list>
 #include <map>
+#include <mutex>
+#include <thread>
 #include <vector>
-#include <wx/event.h>
 
 /*************************************************//**
 *
@@ -49,67 +51,104 @@
 ******************************************************/
 class AtlasLogic
 {
-	friend class AtlasLogicWorker;
-	friend class AtlasLogicCountWorker;
-	friend class AtlasLogicFetchWorker;
-
 public:
 
 	AtlasLogic( const bool runWorkerThreads = false );
+
 	~AtlasLogic();
 
-	std::list<AtlasCountry> getAllCountries();
 	std::list<AtlasCountry> getFavouriteCountries( std::vector<wxString> );
-	wxString getCountryCodeForName( wxString name );
-
-	std::list<TimezoneEntry> getAllTimezones();
-
-	std::list<wxString> getAllAdminNamesForCountry( const wxString &country_code );
-	wxString getAdminCodeForCountryAndName( wxString country_code, wxString name );
 
 	void setFilterConditions( wxString f, wxString c, const int& m );
+
 	void updateFilter();
 
 	AtlasEntry *getEntryByRowId( const int &rowid );
+
 	AtlasEntry getFullEntry( const int &featureid );
 
-	bool countHasNews();
-	int getCount();
-	void aknowledgeCountHasNews();
+	// for AtlasDialog: update display of matching items
+	bool getCountHasNews() const { return a_countHasNews; }
 
-	bool fetchHasNews();
-	void aknowledgeFetchHasNews();
+	// reset flag after information is handled
+	void resetCountHasNews() { a_countHasNews = false; }
+
+	int getCount() const { return a_count; }
+
+	// for AtlasDialog: update display of matching items
+	bool getFetchHasNews() const { return a_fetchHasNews; }
+
+	// reset flag after information is handled
+	void resetFetchHasNews() { a_fetchHasNews = false; }
 
 	void saveEntry( AtlasEntry& );
+
 	void deleteEntry( const int& id );
 
 private:
 
-	class AtlasLogicSharedSection *sharedSection;
-	class AtlasLogicCountWorker *countWorker;
-	class AtlasLogicFetchWorker *fetchWorker;
-	class AtlasLogicLifeCycleWorker *lifeCycleWorker;
+	// thread for counting total number of matching items
+	std::thread countWorker;
+	void execCountWorker();
 
-	class AtlasDao *dao;
+	// for AtlasDialog: update display of matching items
+	std::atomic_bool a_countHasNews = true;
+
+	// for countWorker thread: start counting items
+	std::atomic_bool a_countHasOrder = false;
+
+	// total nnumber of matching items
+	std::atomic_int a_count = 0;
+
+	// thread for fetching atlas items
+	std::thread fetchWorker;
+	void execFetchWorker();
+
+	// for AtlasDialog: update items
+	std::atomic_bool a_fetchHasNews = true;
+
+	// for fetchWorker thread: start fetching items
+	std::atomic_bool a_fetchHasOrder = false;
+
+	// is true during replacement of items -> no read/write access from other threads 
+	std::atomic_bool a_fetchIsWorking = false;
+
+	// start fetching from this offset
+	std::atomic_int a_fetchOffset = 0;
+
+	// flag for termination of secondary threads
+	std::atomic_bool a_doExit = false;
+
+	std::mutex mutex;
+
+	class AtlasDao *dao = nullptr;
+
+	// maps for caching items
 	std::map<wxString, wxString> countrynames;
 	std::map<wxString, wxString> featurenames;
 	std::map<wxString, wxString> adminnames;
 
 	wxString getCountryName( wxString iso );
+
 	wxString getAdminName( wxString country_code, wxString admin1_code );
+
 	wxString getFeatureName( wxString feature_class, wxString feature_code );
+
+	// delete entry pointers. Attention: this action must be done exclusively (mutex)
 	void resetEntries();
 
 	wxString country;
+
 	wxString filter;
-	int mode;
+
+	// DB viewname for fetch: values 0,1,2 { "atlas", "atlas_ascii", "atlas_alias" };
+	int mode = 0;
+
+	// see constants.h ATLAS_MAX_GRID_ELEMENTS=50
 	AtlasEntry *entries[ATLAS_MAX_GRID_ELEMENTS];
 
 protected:
-
-
 };
 
-
-#endif
+#endif // ATLASLOGIC_H_
 

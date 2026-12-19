@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: maitreya 4.1\n"
 "Report-Msgid-Bugs-To: http://saravali.github.io/about.html\n"
-"POT-Creation-Date: 2026-12-07 14:06+0100\n"
+"POT-Creation-Date: 2026-12-18 07:54+0100\n"
 "PO-Revision-Date: 2012-05-19 08:16+0530\n"
 "Last-Translator: c.panneerselvam <cps54@hotmail.com>\n"
 "Language-Team: te <info@onlinejyotish.com>\n"
@@ -38,18 +38,18 @@ msgstr "House Cusps"
 
 #: src/astro/ArabicParts.cpp:293 src/astro/Ashtakoota.cpp:304
 #: src/astro/Hora.cpp:208 src/astro/Hora.cpp:213 src/astro/TextHelper.cpp:351
-#: src/astro/TextHelper.cpp:373 src/dialogs/PlanetConflet.cpp:234
+#: src/astro/TextHelper.cpp:373 src/dialogs/PlanetConflet.cpp:249
 msgid "No."
 msgstr "No."
 
-#: src/astro/ArabicParts.cpp:294 src/astro/SpWriter.cpp:306
+#: src/astro/ArabicParts.cpp:294 src/astro/SpWriter.cpp:305
 #: src/astro/TableWriter.cpp:579 src/astro/TextHelper.cpp:352
 #: src/base/FileConfig.cpp:744 src/base/Viewpoint.cpp:628
 #: src/dialogs/AtlasAliasDialog.cpp:67 src/dialogs/AtlasAliasDialog.cpp:106
-#: src/dialogs/AtlasDialog.cpp:233 src/dialogs/AtlasDialog.cpp:278
-#: src/dialogs/AtlasDialog.cpp:298 src/dialogs/AtlasDialog.cpp:321
-#: src/dialogs/AtlasEditDialog.cpp:80 src/dialogs/BirthDataDialog.cpp:93
-#: src/dialogs/ChartOptionsVarga.cpp:85 src/dialogs/PlanetConflet.cpp:234
+#: src/dialogs/AtlasDialog.cpp:256 src/dialogs/AtlasDialog.cpp:301
+#: src/dialogs/AtlasDialog.cpp:325 src/dialogs/AtlasDialog.cpp:348
+#: src/dialogs/AtlasEditDialog.cpp:79 src/dialogs/BirthDataDialog.cpp:93
+#: src/dialogs/ChartOptionsVarga.cpp:85 src/dialogs/PlanetConflet.cpp:249
 #: src/gui/WindowListCtrl.cpp:154
 msgid "Name"
 msgstr "தமிழ்மொழி "
@@ -58,8 +58,8 @@ msgstr "தமிழ்மொழி "
 #: src/astro/Nakshatra.cpp:244 src/astro/Nakshatra.cpp:338
 #: src/astro/TableWriter.cpp:630 src/astro/TextHelper.cpp:372
 #: src/astro/TextHelper.cpp:436 src/base/datelocation.cpp:256
-#: src/base/Viewpoint.cpp:629 src/dialogs/AtlasDialog.cpp:245
-#: src/dialogs/AtlasDialog.cpp:327 src/dialogs/AtlasEditDialog.cpp:106
+#: src/base/Viewpoint.cpp:629 src/dialogs/AtlasDialog.cpp:268
+#: src/dialogs/AtlasDialog.cpp:354 src/dialogs/AtlasEditDialog.cpp:105
 #: src/dialogs/BirthDataDialog.cpp:136
 #: src/dialogs/StandardLocationConflet.cpp:89
 #: src/dialogs/UranianControls.cpp:178
@@ -83,7 +83,7 @@ msgstr ""
 msgid "Flip"
 msgstr ""
 
-#: src/astro/ArabicParts.cpp:300 src/base/Lang.cpp:734
+#: src/astro/ArabicParts.cpp:300 src/base/Lang.cpp:737
 #: src/dialogs/PlanetConflet.cpp:142
 msgid "Arabic Parts"
 msgstr "Arabic Parts"
@@ -137,7 +137,7 @@ msgstr "Pinda"
 msgid "Planet"
 msgstr "Planet"
 
-#: src/astro/Ashtakavarga.cpp:279 src/base/Lang.cpp:103 src/base/Lang.cpp:805
+#: src/astro/Ashtakavarga.cpp:279 src/base/Lang.cpp:103 src/base/Lang.cpp:808
 msgid "Rasi"
 msgstr "Rasi"
 
@@ -536,7 +536,7 @@ msgstr "Eclipses"
 #: src/astro/Eclipse.cpp:108 src/astro/MatchWriter.cpp:205
 #: src/astro/Shadbala.cpp:876 src/astro/WesternAspect.cpp:391
 #: src/base/FileConfig.cpp:688 src/base/FileConfig.cpp:714
-#: src/base/FileConfig.cpp:745 src/dialogs/ToolbarConflet.cpp:138
+#: src/base/FileConfig.cpp:745 src/dialogs/ToolbarConflet.cpp:146
 #: src/dialogs/UranianAspectConflet.cpp:170
 #: src/dialogs/WesternAspectConflet.cpp:152 src/gui/WindowListCtrl.cpp:150
 msgid "Type"
@@ -555,18 +555,18 @@ msgstr "தே\tதி"
 msgid "Time"
 msgstr "Time"
 
-#: src/astro/Eclipse.cpp:111 src/astro/Ephemeris.cpp:594 src/base/Lang.cpp:453
+#: src/astro/Eclipse.cpp:111 src/astro/Ephemeris.cpp:594 src/base/Lang.cpp:456
 #: src/dialogs/KalavelaConflet.cpp:78
 msgid "Sun"
 msgstr "சூரியன்"
 
-#: src/astro/Eclipse.cpp:112 src/astro/Ephemeris.cpp:595 src/base/Lang.cpp:453
+#: src/astro/Eclipse.cpp:112 src/astro/Ephemeris.cpp:595 src/base/Lang.cpp:456
 #: src/dialogs/KalavelaConflet.cpp:79 src/gui/ToolPanel.cpp:371
 msgid "Moon"
 msgstr "சந்திரன்"
 
 #: src/astro/Eclipse.cpp:118 src/base/Commands.cpp:305 src/base/Lang.cpp:188
-#: src/base/Lang.cpp:1560 src/dialogs/ConfletFactory.cpp:120
+#: src/base/Lang.cpp:1563 src/dialogs/ConfletFactory.cpp:120
 #: src/gui/ToolPanel.cpp:254
 msgid "Solar"
 msgstr "Solar"
@@ -643,7 +643,7 @@ msgstr "Semi Square"
 
 #: src/astro/Ephemeris.cpp:735 src/astro/TableWriter.cpp:626
 #: src/base/datelocation.cpp:255 src/base/FileConfig.cpp:689
-#: src/dialogs/AtlasDialog.cpp:315 src/dialogs/BirthDataDialog.cpp:125
+#: src/dialogs/AtlasDialog.cpp:342 src/dialogs/BirthDataDialog.cpp:125
 #: src/dialogs/BirthDataDialog.cpp:129 src/dialogs/YearlyHoroscopeDialog.cpp:91
 #: src/gui/WindowListCtrl.cpp:162
 msgid "Location"
@@ -657,8 +657,8 @@ msgstr "None"
 
 #: src/astro/Ephemeris.cpp:737 src/astro/TableWriter.cpp:635
 #: src/base/datelocation.cpp:257 src/base/Viewpoint.cpp:634
-#: src/dialogs/AtlasDialog.cpp:242 src/dialogs/AtlasDialog.cpp:339
-#: src/dialogs/AtlasEditDialog.cpp:110 src/dialogs/BirthDataDialog.cpp:143
+#: src/dialogs/AtlasDialog.cpp:265 src/dialogs/AtlasDialog.cpp:366
+#: src/dialogs/AtlasEditDialog.cpp:109 src/dialogs/BirthDataDialog.cpp:143
 #: src/dialogs/StandardLocationConflet.cpp:93
 #: src/dialogs/YearlyHoroscopeDialog.cpp:105
 msgid "Latitude"
@@ -749,7 +749,7 @@ msgid "Anti Triple Sums"
 msgstr "Conjunctions"
 
 #: src/astro/Formulary.cpp:111 src/astro/MatchWriter.cpp:202
-#: src/base/Lang.cpp:290 src/base/Lang.cpp:310
+#: src/base/Lang.cpp:290 src/base/Lang.cpp:313
 #: src/dialogs/ChartColorConflet.cpp:156
 #: src/dialogs/ChartOptionsWestern.cpp:103 src/gui/MenuProvider.cpp:643
 #: src/gui/MenuProvider.cpp:790
@@ -772,7 +772,7 @@ msgstr "Mangala"
 msgid "Pingala"
 msgstr "Pingala"
 
-#: src/astro/GenericDasa.cpp:516 src/base/Lang.cpp:1313
+#: src/astro/GenericDasa.cpp:516 src/base/Lang.cpp:1316
 msgid "Dhanya"
 msgstr "Dhanya"
 
@@ -797,7 +797,7 @@ msgid "Sankata"
 msgstr "Sankata"
 
 #: src/astro/Hora.cpp:205 src/base/Commands.cpp:326 src/base/Lang.cpp:160
-#: src/base/Lang.cpp:807 src/dialogs/VargaConflet.cpp:97
+#: src/base/Lang.cpp:810 src/dialogs/VargaConflet.cpp:97
 msgid "Hora"
 msgstr "Hora"
 
@@ -1074,7 +1074,7 @@ msgstr "மாந்தி"
 msgid "Mandatara"
 msgstr "மாந்தி"
 
-#: src/astro/Shadbala.cpp:163 src/base/Lang.cpp:992
+#: src/astro/Shadbala.cpp:163 src/base/Lang.cpp:995
 msgid "Sama"
 msgstr ""
 
@@ -1102,7 +1102,7 @@ msgstr "Dhana"
 msgid "Dig"
 msgstr "శ్వాన"
 
-#: src/astro/Shadbala.cpp:722 src/base/Lang.cpp:664
+#: src/astro/Shadbala.cpp:722 src/base/Lang.cpp:667
 #: src/dialogs/KalavelaConflet.cpp:64
 msgid "Kala"
 msgstr "காலன் \t"
@@ -1144,7 +1144,7 @@ msgstr "Value (Percent)"
 msgid "Sthana Bala"
 msgstr "Kala Vela"
 
-#: src/astro/Shadbala.cpp:763 src/base/Lang.cpp:1021
+#: src/astro/Shadbala.cpp:763 src/base/Lang.cpp:1024
 msgid "Uchcha"
 msgstr ""
 
@@ -1161,7 +1161,7 @@ msgstr ""
 msgid "Kendradi"
 msgstr ""
 
-#: src/astro/Shadbala.cpp:767 src/base/Lang.cpp:808
+#: src/astro/Shadbala.cpp:767 src/base/Lang.cpp:811
 #: src/dialogs/VargaConflet.cpp:106
 msgid "Drekkana"
 msgstr "Drekkana"
@@ -1297,7 +1297,7 @@ msgstr ""
 
 #: src/astro/SpWriter.cpp:111 src/base/Commands.cpp:300 src/base/Lang.cpp:156
 #: src/base/Lang.cpp:222 src/dialogs/PlanetPropertyConflet.cpp:146
-#: src/dialogs/Sidebar.cpp:548 src/dialogs/ToolbarConflet.cpp:112
+#: src/dialogs/Sidebar.cpp:548 src/dialogs/ToolbarConflet.cpp:115
 #: src/widgets/AshtakavargaWidget.cpp:108 src/widgets/ShadbalaWidget.cpp:145
 msgid "Text"
 msgstr "Text"
@@ -1383,8 +1383,8 @@ msgstr "தே\tதி"
 msgid "Universal Time"
 msgstr "Universal Time"
 
-#: src/astro/TableWriter.cpp:639 src/dialogs/AtlasDialog.cpp:351
-#: src/dialogs/AtlasEditDialog.cpp:114 src/dialogs/BirthDataDialog.cpp:148
+#: src/astro/TableWriter.cpp:639 src/dialogs/AtlasDialog.cpp:378
+#: src/dialogs/AtlasEditDialog.cpp:113 src/dialogs/BirthDataDialog.cpp:148
 #: src/dialogs/CommonControls.cpp:310
 #: src/dialogs/StandardLocationConflet.cpp:97
 #: src/dialogs/YearlyHoroscopeDialog.cpp:109
@@ -1548,7 +1548,7 @@ msgstr "Krishnamurti Paddhati"
 msgid "Sign Lord"
 msgstr "Sign Lord"
 
-#: src/astro/TextHelper.cpp:438 src/base/Lang.cpp:825
+#: src/astro/TextHelper.cpp:438 src/base/Lang.cpp:828
 #: src/gdi/FieldWriter.cpp:258
 msgid "Bhava"
 msgstr "Bhava"
@@ -1593,32 +1593,32 @@ msgstr "No parts selected"
 msgid "Houses in Uranian Astrology"
 msgstr "Used in Uranian Astrology"
 
-#: src/astro/Varga.cpp:416
+#: src/astro/Varga.cpp:415
 msgid "Vargas"
 msgstr "Vargas"
 
-#: src/astro/Varga.cpp:446
+#: src/astro/Varga.cpp:445
 msgid "Dignities"
 msgstr "Dignities"
 
-#: src/astro/Varga.cpp:467
+#: src/astro/Varga.cpp:466
 msgid "Varga Viswa"
 msgstr "Varga Viswa"
 
-#: src/astro/Varga.cpp:485
+#: src/astro/Varga.cpp:484
 msgid "Vimsopaka Bala"
 msgstr "Vimsopaka Bala"
 
-#: src/astro/Varga.cpp:490 src/astro/Varga.cpp:493 src/astro/Varga.cpp:496
-#: src/astro/Varga.cpp:499
+#: src/astro/Varga.cpp:489 src/astro/Varga.cpp:492 src/astro/Varga.cpp:495
+#: src/astro/Varga.cpp:498
 msgid "Own Vargas"
 msgstr "Own Vargas"
 
-#: src/astro/Varga.cpp:501 src/gdi/VargaDiagrams.cpp:68
+#: src/astro/Varga.cpp:500 src/gdi/VargaDiagrams.cpp:68
 msgid "Average"
 msgstr ""
 
-#: src/astro/Varga.cpp:502
+#: src/astro/Varga.cpp:501
 msgid "Percent"
 msgstr "Percent"
 
@@ -1650,14 +1650,14 @@ msgid "Direction"
 msgstr "Directions"
 
 #: src/astro/WesternAspect.cpp:396 src/astro/WesternAspect.cpp:412
-#: src/astro/WesternAspect.cpp:428 src/dialogs/ChartConflet.cpp:154
-#: src/dialogs/ChartConflet.cpp:167 src/dialogs/ChartOptionsVarga.cpp:77
+#: src/astro/WesternAspect.cpp:428 src/dialogs/ChartConflet.cpp:151
+#: src/dialogs/ChartConflet.cpp:164 src/dialogs/ChartOptionsVarga.cpp:77
 #: src/dialogs/PlanetConflet.cpp:95 src/dialogs/PlanetPropertyConflet.cpp:96
 #: src/dialogs/PlanetPropertyConflet.cpp:145
 msgid "Symbol"
 msgstr "Symbol"
 
-#: src/astro/WesternAspect.cpp:397 src/base/Lang.cpp:194 src/base/Lang.cpp:1556
+#: src/astro/WesternAspect.cpp:397 src/base/Lang.cpp:194 src/base/Lang.cpp:1559
 msgid "Radix"
 msgstr "Radix"
 
@@ -2254,13 +2254,13 @@ msgstr ""
 msgid "Intellectuality"
 msgstr ""
 
-#: src/base/ArabicPartBase.cpp:215 src/base/Lang.cpp:684 src/base/Lang.cpp:1393
+#: src/base/ArabicPartBase.cpp:215 src/base/Lang.cpp:687 src/base/Lang.cpp:1396
 #: src/dialogs/ChartColorConflet.cpp:182 src/dialogs/ChartColorConflet.cpp:207
 #, fuzzy
 msgid "Earth"
 msgstr "తూర్పు"
 
-#: src/base/ArabicPartBase.cpp:216 src/base/Lang.cpp:1399
+#: src/base/ArabicPartBase.cpp:216 src/base/Lang.cpp:1402
 #: src/dialogs/ChartColorConflet.cpp:184 src/dialogs/ChartColorConflet.cpp:209
 #, fuzzy
 msgid "Water"
@@ -2271,7 +2271,7 @@ msgstr "తేదీ"
 msgid "Air and Wind"
 msgstr "ప్రధాన గవాక్షం"
 
-#: src/base/ArabicPartBase.cpp:218 src/base/Lang.cpp:1390
+#: src/base/ArabicPartBase.cpp:218 src/base/Lang.cpp:1393
 #: src/dialogs/ChartColorConflet.cpp:181 src/dialogs/ChartColorConflet.cpp:206
 #, fuzzy
 msgid "Fire"
@@ -2405,7 +2405,7 @@ msgstr ""
 msgid "Employers"
 msgstr ""
 
-#: src/base/ArabicPartBase.cpp:248 src/base/Lang.cpp:841
+#: src/base/ArabicPartBase.cpp:248 src/base/Lang.cpp:844
 msgid "Marriage"
 msgstr ""
 
@@ -2453,21 +2453,21 @@ msgstr "నిజ"
 msgid "Lost Objects"
 msgstr "పాశ్చాత్య గ్రహములు"
 
-#: src/base/AtlasImporter.cpp:465 src/base/BaseDao.cpp:252
+#: src/base/AtlasImporter.cpp:272 src/base/BaseDao.cpp:252
 msgid "No error"
 msgstr ""
 
-#: src/base/AtlasImporter.cpp:484
+#: src/base/AtlasImporter.cpp:293
 #, fuzzy
 #| msgid "Open file"
 msgid "Reading file"
 msgstr "Open file"
 
-#: src/base/AtlasImporter.cpp:488
+#: src/base/AtlasImporter.cpp:298
 msgid "Insert"
 msgstr ""
 
-#: src/base/AtlasImporter.cpp:492
+#: src/base/AtlasImporter.cpp:302
 msgid "Commit"
 msgstr ""
 
@@ -2491,7 +2491,7 @@ msgstr "Annular Total"
 msgid "unknown"
 msgstr "unknown"
 
-#: src/base/ChartGeometry.cpp:593
+#: src/base/ChartGeometry.cpp:568
 #, fuzzy
 msgid "Unknown"
 msgstr "unknown"
@@ -2591,7 +2591,7 @@ msgstr ""
 msgid "Varga Summary"
 msgstr "Varga Summary View"
 
-#: src/base/Commands.cpp:308 src/base/Lang.cpp:295
+#: src/base/Commands.cpp:308 src/base/Lang.cpp:298
 #, fuzzy
 msgid "Shadbala"
 msgstr "షడ్వర్గ"
@@ -2697,7 +2697,7 @@ msgstr "Ephemeris"
 msgid "Files and Directories"
 msgstr "Directions"
 
-#: src/base/Commands.cpp:332
+#: src/base/Commands.cpp:332 src/base/Lang.cpp:293
 msgid "License"
 msgstr ""
 
@@ -2734,7 +2734,7 @@ msgstr "Print"
 msgid "Yoga Editor"
 msgstr "Yoga Editor"
 
-#: src/base/Commands.cpp:346 src/dialogs/AtlasDialog.cpp:270
+#: src/base/Commands.cpp:346 src/dialogs/AtlasDialog.cpp:293
 #: src/dialogs/ConfletFactory.cpp:96
 msgid "Atlas"
 msgstr ""
@@ -2865,7 +2865,7 @@ msgstr "Goto Year"
 msgid "Goto"
 msgstr "Goto Year"
 
-#: src/base/Commands.cpp:376 src/dialogs/AtlasDialog.cpp:274
+#: src/base/Commands.cpp:376 src/dialogs/AtlasDialog.cpp:297
 #: src/dialogs/Sidebar.cpp:176 src/dialogs/Sidebar.cpp:193
 msgid "Filter"
 msgstr "Filter"
@@ -3173,7 +3173,7 @@ msgstr "Bhakoota"
 msgid "Yogas"
 msgstr "Yogas"
 
-#: src/base/Lang.cpp:239 src/base/Lang.cpp:313
+#: src/base/Lang.cpp:239 src/base/Lang.cpp:316
 msgid "Synastry"
 msgstr ""
 
@@ -3231,1746 +3231,1746 @@ msgstr "Vedic"
 msgid "Astronomical"
 msgstr "Astronomical"
 
-#: src/base/Lang.cpp:298
+#: src/base/Lang.cpp:301
 #, fuzzy
 msgid "Varga summary"
 msgstr "Varga Summary View"
 
-#: src/base/Lang.cpp:301
+#: src/base/Lang.cpp:304
 #, fuzzy
 #| msgid "Vedic Aspectarium"
 msgid "Vedic aspectarium"
 msgstr "Vedic Aspectarium"
 
-#: src/base/Lang.cpp:304
+#: src/base/Lang.cpp:307
 #, fuzzy
 #| msgid "Western Aspectarium"
 msgid "Western aspectarium"
 msgstr "Western Aspectarium"
 
-#: src/base/Lang.cpp:307
+#: src/base/Lang.cpp:310
 #, fuzzy
 msgid "Western aspects"
 msgstr "Western Aspectarium"
 
-#: src/base/Lang.cpp:316 src/base/Lang.cpp:1559
+#: src/base/Lang.cpp:319 src/base/Lang.cpp:1562
 #, fuzzy
 msgid "Composite"
 msgstr "Dasa (Short)"
 
-#: src/base/Lang.cpp:322
+#: src/base/Lang.cpp:325
 msgid "Vedic widgets: planet list, 2 charts and Dasa"
 msgstr ""
 
-#: src/base/Lang.cpp:325
+#: src/base/Lang.cpp:328
 #, fuzzy
 msgid "Vedic triple"
 msgstr "Vedic Chart Style"
 
-#: src/base/Lang.cpp:330 src/base/Viewpoint.cpp:654
+#: src/base/Lang.cpp:333 src/base/Viewpoint.cpp:654
 msgid "Empty"
 msgstr ""
 
-#: src/base/Lang.cpp:346 src/base/Lang.cpp:356
+#: src/base/Lang.cpp:349 src/base/Lang.cpp:359
 msgid "Aswini"
 msgstr "அஸ்வினி"
 
-#: src/base/Lang.cpp:346 src/base/Lang.cpp:356
+#: src/base/Lang.cpp:349 src/base/Lang.cpp:359
 msgid "Bharani"
 msgstr "பரணி"
 
-#: src/base/Lang.cpp:346 src/base/Lang.cpp:356
+#: src/base/Lang.cpp:349 src/base/Lang.cpp:359
 msgid "Krittika"
 msgstr "கார்த்திகை"
 
-#: src/base/Lang.cpp:346 src/base/Lang.cpp:356
+#: src/base/Lang.cpp:349 src/base/Lang.cpp:359
 msgid "Rohini"
 msgstr "ரோகிணி"
 
-#: src/base/Lang.cpp:347 src/base/Lang.cpp:357
+#: src/base/Lang.cpp:350 src/base/Lang.cpp:360
 msgid "Mrigasira"
 msgstr "மிருகசீரிடம்"
 
-#: src/base/Lang.cpp:347 src/base/Lang.cpp:357 src/base/Lang.cpp:1333
+#: src/base/Lang.cpp:350 src/base/Lang.cpp:360 src/base/Lang.cpp:1336
 msgid "Ardra"
 msgstr "திருவாதிரை"
 
-#: src/base/Lang.cpp:347 src/base/Lang.cpp:357
+#: src/base/Lang.cpp:350 src/base/Lang.cpp:360
 msgid "Punarvasu"
 msgstr "புனர்பூசம்"
 
-#: src/base/Lang.cpp:347 src/base/Lang.cpp:357
+#: src/base/Lang.cpp:350 src/base/Lang.cpp:360
 msgid "Pushyami"
 msgstr "பூசம்"
 
-#: src/base/Lang.cpp:348 src/base/Lang.cpp:358
+#: src/base/Lang.cpp:351 src/base/Lang.cpp:361
 msgid "Aslesha"
 msgstr "ஆயில்யம்"
 
-#: src/base/Lang.cpp:348 src/base/Lang.cpp:358
+#: src/base/Lang.cpp:351 src/base/Lang.cpp:361
 msgid "Magha"
 msgstr "மகம்"
 
-#: src/base/Lang.cpp:348
+#: src/base/Lang.cpp:351
 msgid "Poorvaphalguni"
 msgstr "பூரம்"
 
-#: src/base/Lang.cpp:349
+#: src/base/Lang.cpp:352
 msgid "Uttaraphalguni"
 msgstr "உத்திரம்"
 
-#: src/base/Lang.cpp:349 src/base/Lang.cpp:359
+#: src/base/Lang.cpp:352 src/base/Lang.cpp:362
 msgid "Hasta"
 msgstr "அஸ்தம்"
 
-#: src/base/Lang.cpp:349 src/base/Lang.cpp:359
+#: src/base/Lang.cpp:352 src/base/Lang.cpp:362
 msgid "Chitra"
 msgstr "சித்திரை"
 
-#: src/base/Lang.cpp:350 src/base/Lang.cpp:359
+#: src/base/Lang.cpp:353 src/base/Lang.cpp:362
 msgid "Swati"
 msgstr "சுவாதி"
 
-#: src/base/Lang.cpp:350 src/base/Lang.cpp:359
+#: src/base/Lang.cpp:353 src/base/Lang.cpp:362
 msgid "Visakha"
 msgstr "விசாகம்"
 
-#: src/base/Lang.cpp:350 src/base/Lang.cpp:360
+#: src/base/Lang.cpp:353 src/base/Lang.cpp:363
 msgid "Anuradha"
 msgstr "அனுஷம்"
 
-#: src/base/Lang.cpp:350 src/base/Lang.cpp:360
+#: src/base/Lang.cpp:353 src/base/Lang.cpp:363
 msgid "Jyeshta"
 msgstr "கேட்டை"
 
-#: src/base/Lang.cpp:351 src/base/Lang.cpp:360
+#: src/base/Lang.cpp:354 src/base/Lang.cpp:363
 msgid "Moola"
 msgstr "மூலம்"
 
-#: src/base/Lang.cpp:351
+#: src/base/Lang.cpp:354
 msgid "Poorvashadha"
 msgstr "பூராடம்"
 
-#: src/base/Lang.cpp:351
+#: src/base/Lang.cpp:354
 msgid "Uttarashadha"
 msgstr "உத்திராடம்"
 
-#: src/base/Lang.cpp:351 src/base/Lang.cpp:361
+#: src/base/Lang.cpp:354 src/base/Lang.cpp:364
 msgid "Abhijit"
 msgstr "அபிஜித் \t \t"
 
-#: src/base/Lang.cpp:352 src/base/Lang.cpp:361
+#: src/base/Lang.cpp:355 src/base/Lang.cpp:364
 msgid "Sravana"
 msgstr "திருவோணம்"
 
-#: src/base/Lang.cpp:352 src/base/Lang.cpp:361
+#: src/base/Lang.cpp:355 src/base/Lang.cpp:364
 msgid "Dhanista"
 msgstr "அவிட்டம்"
 
-#: src/base/Lang.cpp:352
+#: src/base/Lang.cpp:355
 msgid "Satabhisha"
 msgstr "சதயம்"
 
-#: src/base/Lang.cpp:352
+#: src/base/Lang.cpp:355
 msgid "Poorvabhadra"
 msgstr "பூரட்டாதி"
 
-#: src/base/Lang.cpp:353
+#: src/base/Lang.cpp:356
 msgid "Uttarabhadra"
 msgstr "உத்திரட்டாதி"
 
-#: src/base/Lang.cpp:353 src/base/Lang.cpp:362
+#: src/base/Lang.cpp:356 src/base/Lang.cpp:365
 msgid "Revati"
 msgstr "ரேவதி"
 
-#: src/base/Lang.cpp:358
+#: src/base/Lang.cpp:361
 msgid "P.Phalguni"
 msgstr "பூரம்"
 
-#: src/base/Lang.cpp:358
+#: src/base/Lang.cpp:361
 msgid "U.Phalguni"
 msgstr "உத்திரம்"
 
-#: src/base/Lang.cpp:360
+#: src/base/Lang.cpp:363
 msgid "P.Shadha"
 msgstr "பூராடம்"
 
-#: src/base/Lang.cpp:361
+#: src/base/Lang.cpp:364
 msgid "U.Shadha"
 msgstr "உத்திராடம்"
 
-#: src/base/Lang.cpp:362
+#: src/base/Lang.cpp:365
 msgid "Satabisha"
 msgstr "சதயம்"
 
-#: src/base/Lang.cpp:362
+#: src/base/Lang.cpp:365
 msgid "P.Bhadra"
 msgstr "பூரட்டாதி"
 
-#: src/base/Lang.cpp:362
+#: src/base/Lang.cpp:365
 msgid "U.Bhadra"
 msgstr "உத்திரட்டாதி"
 
-#: src/base/Lang.cpp:365
+#: src/base/Lang.cpp:368
 msgid "Asw"
 msgstr "அஸ்"
 
-#: src/base/Lang.cpp:365
+#: src/base/Lang.cpp:368
 msgid "Bhr"
 msgstr "பர"
 
-#: src/base/Lang.cpp:365
+#: src/base/Lang.cpp:368
 msgid "Kri"
 msgstr "கார்"
 
-#: src/base/Lang.cpp:365
+#: src/base/Lang.cpp:368
 msgid "Roh"
 msgstr "ரோ"
 
-#: src/base/Lang.cpp:366
+#: src/base/Lang.cpp:369
 msgid "Mri"
 msgstr "மிரு"
 
-#: src/base/Lang.cpp:366
+#: src/base/Lang.cpp:369
 msgid "Ard"
 msgstr "திரு"
 
-#: src/base/Lang.cpp:366
+#: src/base/Lang.cpp:369
 msgid "Pun"
 msgstr "புனர்"
 
-#: src/base/Lang.cpp:366
+#: src/base/Lang.cpp:369
 msgid "Pus"
 msgstr "பூச"
 
-#: src/base/Lang.cpp:366
+#: src/base/Lang.cpp:369
 msgid "Asl"
 msgstr "ஆயில்"
 
-#: src/base/Lang.cpp:366
+#: src/base/Lang.cpp:369
 msgid "Mak"
 msgstr "மக"
 
-#: src/base/Lang.cpp:366
+#: src/base/Lang.cpp:369
 msgid "PPl"
 msgstr "பூர"
 
-#: src/base/Lang.cpp:367
+#: src/base/Lang.cpp:370
 msgid "UPl"
 msgstr "உத்"
 
-#: src/base/Lang.cpp:367
+#: src/base/Lang.cpp:370
 msgid "Hst"
 msgstr "அஸ்"
 
-#: src/base/Lang.cpp:367
+#: src/base/Lang.cpp:370
 msgid "Cit"
 msgstr "சித்"
 
-#: src/base/Lang.cpp:367
+#: src/base/Lang.cpp:370
 msgid "Sva"
 msgstr "சுவா"
 
-#: src/base/Lang.cpp:367
+#: src/base/Lang.cpp:370
 msgid "Vis"
 msgstr "விசா"
 
-#: src/base/Lang.cpp:367
+#: src/base/Lang.cpp:370
 msgid "Anu"
 msgstr "அனு"
 
-#: src/base/Lang.cpp:367
+#: src/base/Lang.cpp:370
 msgid "Jye"
 msgstr "கேட்"
 
-#: src/base/Lang.cpp:368
+#: src/base/Lang.cpp:371
 msgid "Mul"
 msgstr "மூல"
 
-#: src/base/Lang.cpp:368
+#: src/base/Lang.cpp:371
 msgid "PSa"
 msgstr "பூரா"
 
-#: src/base/Lang.cpp:368
+#: src/base/Lang.cpp:371
 msgid "USa"
 msgstr "உத் \t"
 
-#: src/base/Lang.cpp:368
+#: src/base/Lang.cpp:371
 msgid "Abh"
 msgstr "அபி"
 
-#: src/base/Lang.cpp:368
+#: src/base/Lang.cpp:371
 msgid "Sra"
 msgstr "திரு"
 
-#: src/base/Lang.cpp:368
+#: src/base/Lang.cpp:371
 msgid "Dha"
 msgstr "அவி"
 
-#: src/base/Lang.cpp:368
+#: src/base/Lang.cpp:371
 msgid "Sat"
 msgstr "சத"
 
-#: src/base/Lang.cpp:369
+#: src/base/Lang.cpp:372
 msgid "PBa"
 msgstr "பூர"
 
-#: src/base/Lang.cpp:369
+#: src/base/Lang.cpp:372
 msgid "UBa"
 msgstr "உத்"
 
-#: src/base/Lang.cpp:369
+#: src/base/Lang.cpp:372
 msgid "Rev"
 msgstr "ரே"
 
-#: src/base/Lang.cpp:453 src/dialogs/KalavelaConflet.cpp:81
+#: src/base/Lang.cpp:456 src/dialogs/KalavelaConflet.cpp:81
 msgid "Mercury"
 msgstr "புதன்"
 
-#: src/base/Lang.cpp:453 src/dialogs/KalavelaConflet.cpp:83
+#: src/base/Lang.cpp:456 src/dialogs/KalavelaConflet.cpp:83
 msgid "Venus"
 msgstr "சுக்கிரன்"
 
-#: src/base/Lang.cpp:453 src/dialogs/KalavelaConflet.cpp:80
+#: src/base/Lang.cpp:456 src/dialogs/KalavelaConflet.cpp:80
 msgid "Mars"
 msgstr "செவ்வாய்"
 
-#: src/base/Lang.cpp:453 src/dialogs/FontConflet.cpp:308
+#: src/base/Lang.cpp:456 src/dialogs/FontConflet.cpp:308
 #: src/dialogs/KalavelaConflet.cpp:82
 msgid "Jupiter"
 msgstr "வியாழன்"
 
-#: src/base/Lang.cpp:453 src/dialogs/KalavelaConflet.cpp:84
+#: src/base/Lang.cpp:456 src/dialogs/KalavelaConflet.cpp:84
 msgid "Saturn"
 msgstr "சனி"
 
-#: src/base/Lang.cpp:455
+#: src/base/Lang.cpp:458
 msgid "Surya"
 msgstr "சூரியன் "
 
-#: src/base/Lang.cpp:455
+#: src/base/Lang.cpp:458
 msgid "Chandra"
 msgstr "சந்திரன்"
 
-#: src/base/Lang.cpp:455
+#: src/base/Lang.cpp:458
 msgid "Budha"
 msgstr "புதன்"
 
-#: src/base/Lang.cpp:455
+#: src/base/Lang.cpp:458
 msgid "Shukra"
 msgstr "சுக்கிரன் "
 
-#: src/base/Lang.cpp:455
+#: src/base/Lang.cpp:458
 msgid "Kuja"
 msgstr "செவ்வாய்"
 
-#: src/base/Lang.cpp:455 src/base/Lang.cpp:1538
+#: src/base/Lang.cpp:458 src/base/Lang.cpp:1541
 msgid "Guru"
 msgstr "வியாழன்"
 
-#: src/base/Lang.cpp:455
+#: src/base/Lang.cpp:458
 msgid "Shani"
 msgstr "சனி"
 
-#: src/base/Lang.cpp:466 src/dialogs/PlanetConflet.cpp:110
+#: src/base/Lang.cpp:469 src/dialogs/PlanetConflet.cpp:110
 msgid "Uranus"
 msgstr "யுரேனஸ்"
 
-#: src/base/Lang.cpp:466
+#: src/base/Lang.cpp:469
 msgid "Neptune"
 msgstr "நெப்டியூன்"
 
-#: src/base/Lang.cpp:466 src/dialogs/PlanetConflet.cpp:125
+#: src/base/Lang.cpp:469 src/dialogs/PlanetConflet.cpp:125
 msgid "Pluto"
 msgstr "புளூட்டோ"
 
-#: src/base/Lang.cpp:473
+#: src/base/Lang.cpp:476
 msgid "Outer"
 msgstr ""
 
-#: src/base/Lang.cpp:492
+#: src/base/Lang.cpp:495
 msgid "Dragon Head"
 msgstr ""
 
-#: src/base/Lang.cpp:501
+#: src/base/Lang.cpp:504
 msgid "Rahu"
 msgstr "ராகு \t"
 
-#: src/base/Lang.cpp:505 src/dialogs/PlanetConflet.cpp:103
+#: src/base/Lang.cpp:508 src/dialogs/PlanetConflet.cpp:103
 #, fuzzy
 msgid "Node"
 msgstr "Mean Node"
 
-#: src/base/Lang.cpp:526
+#: src/base/Lang.cpp:529
 msgid "Dragon Tail"
 msgstr ""
 
-#: src/base/Lang.cpp:534
+#: src/base/Lang.cpp:537
 msgid "Ketu"
 msgstr "கேது \t"
 
-#: src/base/Lang.cpp:547
+#: src/base/Lang.cpp:550
 #, fuzzy
 msgid "Desc Node"
 msgstr "Mean Node"
 
-#: src/base/Lang.cpp:556 src/base/Lang.cpp:1352
+#: src/base/Lang.cpp:559 src/base/Lang.cpp:1355
 msgid "Lagna"
 msgstr "லக்னம் \t"
 
-#: src/base/Lang.cpp:556 src/dialogs/FontConflet.cpp:301
+#: src/base/Lang.cpp:559 src/dialogs/FontConflet.cpp:301
 #: src/dialogs/StandardLocationConflet.cpp:147 src/gui/ToolPanel.cpp:371
 #: src/gui/ToolPanel.cpp:375
 msgid "Ascendant"
 msgstr "லக்னம்"
 
-#: src/base/Lang.cpp:567 src/dialogs/FontConflet.cpp:294
+#: src/base/Lang.cpp:570 src/dialogs/FontConflet.cpp:294
 #: src/dialogs/StandardLocationConflet.cpp:151
 msgid "Meridian"
 msgstr "Meridian"
 
-#: src/base/Lang.cpp:572
+#: src/base/Lang.cpp:575
 #, fuzzy
 msgid "Descendant"
 msgstr "லக்னம்"
 
-#: src/base/Lang.cpp:583
+#: src/base/Lang.cpp:586
 msgid "Imum Coeli"
 msgstr ""
 
-#: src/base/Lang.cpp:593
+#: src/base/Lang.cpp:596
 msgid "Cupido"
 msgstr "Cupido"
 
-#: src/base/Lang.cpp:593
+#: src/base/Lang.cpp:596
 msgid "Hades"
 msgstr "Hades"
 
-#: src/base/Lang.cpp:593
+#: src/base/Lang.cpp:596
 msgid "Zeus"
 msgstr "Zeus"
 
-#: src/base/Lang.cpp:593
+#: src/base/Lang.cpp:596
 msgid "Kronos"
 msgstr "Kronos"
 
-#: src/base/Lang.cpp:604
+#: src/base/Lang.cpp:607
 #, fuzzy
 msgid "Apollon"
 msgstr "Apollon"
 
-#: src/base/Lang.cpp:604
+#: src/base/Lang.cpp:607
 msgid "Admetos"
 msgstr "Admetos"
 
-#: src/base/Lang.cpp:604
+#: src/base/Lang.cpp:607
 msgid "Vulkanus"
 msgstr "Vulkanus"
 
-#: src/base/Lang.cpp:604
+#: src/base/Lang.cpp:607
 msgid "Poseidon"
 msgstr "Poseidon"
 
-#: src/base/Lang.cpp:611
+#: src/base/Lang.cpp:614
 #, fuzzy
 msgid "Chiron"
 msgstr "చిత్త"
 
-#: src/base/Lang.cpp:614
+#: src/base/Lang.cpp:617
 #, fuzzy
 msgid "Pholus"
 msgstr "గంటలు"
 
-#: src/base/Lang.cpp:621
+#: src/base/Lang.cpp:624
 #, fuzzy
 msgid "Ceres"
 msgstr "అంశలు"
 
-#: src/base/Lang.cpp:621
+#: src/base/Lang.cpp:624
 #, fuzzy
 msgid "Pallas"
 msgstr "పాదములు"
 
-#: src/base/Lang.cpp:621
+#: src/base/Lang.cpp:624
 #, fuzzy
 msgid "Juno"
 msgstr "జూన్"
 
-#: src/base/Lang.cpp:621
+#: src/base/Lang.cpp:624
 #, fuzzy
 msgid "Vesta"
 msgstr "జ్యేష్ట"
 
-#: src/base/Lang.cpp:628
+#: src/base/Lang.cpp:631
 msgid "Lilith"
 msgstr ""
 
-#: src/base/Lang.cpp:631 src/base/Lang.cpp:1277 src/gui/ToolPanel.cpp:372
+#: src/base/Lang.cpp:634 src/base/Lang.cpp:1280 src/gui/ToolPanel.cpp:372
 msgid "Aries"
 msgstr "மேஷம் \t"
 
-#: src/base/Lang.cpp:634 src/base/Lang.cpp:1278 src/gui/ToolPanel.cpp:372
+#: src/base/Lang.cpp:637 src/base/Lang.cpp:1281 src/gui/ToolPanel.cpp:372
 msgid "Cancer"
 msgstr "கடகம்"
 
-#: src/base/Lang.cpp:637 src/base/Lang.cpp:1279 src/gui/ToolPanel.cpp:372
+#: src/base/Lang.cpp:640 src/base/Lang.cpp:1282 src/gui/ToolPanel.cpp:372
 msgid "Libra"
 msgstr "துலாம்"
 
-#: src/base/Lang.cpp:640 src/base/Lang.cpp:1280 src/gui/ToolPanel.cpp:373
+#: src/base/Lang.cpp:643 src/base/Lang.cpp:1283 src/gui/ToolPanel.cpp:373
 msgid "Capricorn"
 msgstr "மகரம்"
 
-#: src/base/Lang.cpp:650
+#: src/base/Lang.cpp:653
 msgid "Dhuma"
 msgstr "தூமன்"
 
-#: src/base/Lang.cpp:650
+#: src/base/Lang.cpp:653
 msgid "Vyatipata"
 msgstr "வியதீபாதன் \t \t"
 
-#: src/base/Lang.cpp:650
+#: src/base/Lang.cpp:653
 msgid "Parivesha"
 msgstr "பரிவேடன் \t"
 
-#: src/base/Lang.cpp:650
+#: src/base/Lang.cpp:653
 msgid "Chapa"
 msgstr "சாபன் \t"
 
-#: src/base/Lang.cpp:650
+#: src/base/Lang.cpp:653
 msgid "Upaketu"
 msgstr "உபகேது \t \t"
 
-#: src/base/Lang.cpp:664 src/dialogs/KalavelaConflet.cpp:65
+#: src/base/Lang.cpp:667 src/dialogs/KalavelaConflet.cpp:65
 msgid "Mrityu"
 msgstr "மிருத்யூ \t"
 
-#: src/base/Lang.cpp:664 src/dialogs/KalavelaConflet.cpp:66
+#: src/base/Lang.cpp:667 src/dialogs/KalavelaConflet.cpp:66
 msgid "Ardhaprahara"
 msgstr "அர்தபிரகாரா"
 
-#: src/base/Lang.cpp:664
+#: src/base/Lang.cpp:667
 msgid "Yamaghantaka"
 msgstr "யமகண்டகா"
 
-#: src/base/Lang.cpp:664 src/base/Lang.cpp:1333
+#: src/base/Lang.cpp:667 src/base/Lang.cpp:1336
 #: src/dialogs/KalavelaConflet.cpp:68
 msgid "Gulika"
 msgstr "குளிகன் \t"
 
-#: src/base/Lang.cpp:664 src/dialogs/KalavelaConflet.cpp:69
+#: src/base/Lang.cpp:667 src/dialogs/KalavelaConflet.cpp:69
 msgid "Mandi"
 msgstr "மாந்தி"
 
-#: src/base/Lang.cpp:674
+#: src/base/Lang.cpp:677
 msgid "Bhava Lagna"
 msgstr "பாவலக்னம்"
 
-#: src/base/Lang.cpp:674
+#: src/base/Lang.cpp:677
 msgid "Hora Lagna"
 msgstr "ஹோரலக்னம்"
 
-#: src/base/Lang.cpp:674
+#: src/base/Lang.cpp:677
 msgid "Ghatika Lagna"
 msgstr "கடிகலக்னம்"
 
-#: src/base/Lang.cpp:681
+#: src/base/Lang.cpp:684
 msgid "D9Lagna"
 msgstr "D9லக்னம்"
 
-#: src/base/Lang.cpp:706
+#: src/base/Lang.cpp:709
 #, fuzzy
 msgid "Inner TNP"
 msgstr "After Planets"
 
-#: src/base/Lang.cpp:709
+#: src/base/Lang.cpp:712
 #, fuzzy
 msgid "Outer TNP"
 msgstr "3 Outer Planets"
 
-#: src/base/Lang.cpp:712
+#: src/base/Lang.cpp:715
 #, fuzzy
 msgid "Planetoids"
 msgstr "4 Planetoids"
 
-#: src/base/Lang.cpp:716
+#: src/base/Lang.cpp:719
 #, fuzzy
 msgid "Upagrahas"
 msgstr "5 Upagrahas"
 
-#: src/base/Lang.cpp:719 src/dialogs/ConfletFactory.cpp:112
+#: src/base/Lang.cpp:722 src/dialogs/ConfletFactory.cpp:112
 #: src/dialogs/KalavelaConflet.cpp:58
 msgid "Kalavelas"
 msgstr "Kalavelas"
 
-#: src/base/Lang.cpp:722
+#: src/base/Lang.cpp:725
 #, fuzzy
 msgid "Special Lagnas"
 msgstr "3 Special Lagnas"
 
-#: src/base/Lang.cpp:725
+#: src/base/Lang.cpp:728
 #, fuzzy
 #| msgid "Houses"
 msgid "Six Houses"
 msgstr "Houses"
 
-#: src/base/Lang.cpp:728
+#: src/base/Lang.cpp:731
 #, fuzzy
 #| msgid "Houses"
 msgid "Four Houses"
 msgstr "Houses"
 
-#: src/base/Lang.cpp:731
+#: src/base/Lang.cpp:734
 #, fuzzy
 msgid "All Houses"
 msgstr "Houses"
 
-#: src/base/Lang.cpp:806 src/base/Viewpoint.cpp:642
+#: src/base/Lang.cpp:809 src/base/Viewpoint.cpp:642
 msgid "Navamsa"
 msgstr "Navamsa"
 
-#: src/base/Lang.cpp:809 src/dialogs/VargaConflet.cpp:115
+#: src/base/Lang.cpp:812 src/dialogs/VargaConflet.cpp:115
 msgid "Chaturtamsa"
 msgstr "Chaturtamsa"
 
-#: src/base/Lang.cpp:810
+#: src/base/Lang.cpp:813
 msgid "Sastamsa"
 msgstr ""
 
-#: src/base/Lang.cpp:811
+#: src/base/Lang.cpp:814
 msgid "Saptamamsa"
 msgstr "Saptamamsa"
 
-#: src/base/Lang.cpp:812
+#: src/base/Lang.cpp:815
 msgid "Ashtamsa"
 msgstr "Ashtamsa"
 
-#: src/base/Lang.cpp:813
+#: src/base/Lang.cpp:816
 msgid "Dasamsa"
 msgstr "Dasamsa"
 
-#: src/base/Lang.cpp:814
+#: src/base/Lang.cpp:817
 msgid "Dvadasamsa"
 msgstr "Dvadasamsa"
 
-#: src/base/Lang.cpp:815
+#: src/base/Lang.cpp:818
 msgid "Shodasamsa"
 msgstr "Shodasamsa"
 
-#: src/base/Lang.cpp:816
+#: src/base/Lang.cpp:819
 msgid "Vimsamsa"
 msgstr "Vimsamsa"
 
-#: src/base/Lang.cpp:817
+#: src/base/Lang.cpp:820
 msgid "Siddhamsa"
 msgstr "Siddhamsa"
 
-#: src/base/Lang.cpp:818
+#: src/base/Lang.cpp:821
 msgid "Bhamsa"
 msgstr "Bhamsa"
 
-#: src/base/Lang.cpp:819
+#: src/base/Lang.cpp:822
 msgid "Trimsamsa"
 msgstr "Trimsamsa"
 
-#: src/base/Lang.cpp:820
+#: src/base/Lang.cpp:823
 msgid "Chatvarimsamsa"
 msgstr "Chatvarimsamsa"
 
-#: src/base/Lang.cpp:821
+#: src/base/Lang.cpp:824
 msgid "Akshavedamsa"
 msgstr "Akshavedamsa"
 
-#: src/base/Lang.cpp:822
+#: src/base/Lang.cpp:825
 msgid "Shastiamsa"
 msgstr "Shastiamsa"
 
-#: src/base/Lang.cpp:823
+#: src/base/Lang.cpp:826
 msgid "Ashtottaramsa"
 msgstr "Ashtottaramsa"
 
-#: src/base/Lang.cpp:824
+#: src/base/Lang.cpp:827
 #, fuzzy
 msgid "Dvadas-Dvadasamsa"
 msgstr "Dvadas-Davadamsa"
 
-#: src/base/Lang.cpp:840
+#: src/base/Lang.cpp:843
 msgid "Physique"
 msgstr ""
 
-#: src/base/Lang.cpp:842
+#: src/base/Lang.cpp:845
 msgid "Wealth"
 msgstr ""
 
-#: src/base/Lang.cpp:843
+#: src/base/Lang.cpp:846
 msgid "Coborn"
 msgstr ""
 
-#: src/base/Lang.cpp:844
+#: src/base/Lang.cpp:847
 #, fuzzy
 msgid "Fortunes"
 msgstr "నిజ"
 
-#: src/base/Lang.cpp:845
+#: src/base/Lang.cpp:848
 msgid "Health"
 msgstr ""
 
-#: src/base/Lang.cpp:846
+#: src/base/Lang.cpp:849
 msgid "Children"
 msgstr ""
 
-#: src/base/Lang.cpp:847
-msgid "Troubles"
-msgstr ""
-
-#: src/base/Lang.cpp:848
-#, fuzzy
-msgid "Profession"
-msgstr "పోసెడాన్"
-
-#: src/base/Lang.cpp:849
-#, fuzzy
-msgid "Parents"
-msgstr "Apparent"
-
 #: src/base/Lang.cpp:850
-msgid "Conveyances"
+msgid "Troubles"
 msgstr ""
 
 #: src/base/Lang.cpp:851
 #, fuzzy
+msgid "Profession"
+msgstr "పోసెడాన్"
+
+#: src/base/Lang.cpp:852
+#, fuzzy
+msgid "Parents"
+msgstr "Apparent"
+
+#: src/base/Lang.cpp:853
+msgid "Conveyances"
+msgstr ""
+
+#: src/base/Lang.cpp:854
+#, fuzzy
 msgid "Spirituality"
 msgstr "గుణము"
 
-#: src/base/Lang.cpp:852
+#: src/base/Lang.cpp:855
 msgid "Learning"
 msgstr ""
 
-#: src/base/Lang.cpp:853 src/base/Lang.cpp:1537
+#: src/base/Lang.cpp:856 src/base/Lang.cpp:1540
 #, fuzzy
 msgid "Strength"
 msgstr "Step Length"
 
-#: src/base/Lang.cpp:854
+#: src/base/Lang.cpp:857
 msgid "Evils"
 msgstr ""
 
-#: src/base/Lang.cpp:855
+#: src/base/Lang.cpp:858
 msgid "Maternal Legacy"
 msgstr ""
 
-#: src/base/Lang.cpp:856
+#: src/base/Lang.cpp:859
 msgid "Paternal Legacy"
 msgstr ""
 
-#: src/base/Lang.cpp:857
+#: src/base/Lang.cpp:860
 #, fuzzy
 msgid "Past Karma"
 msgstr "Karma"
 
-#: src/base/Lang.cpp:873 src/base/Lang.cpp:1328 src/base/Lang.cpp:1332
+#: src/base/Lang.cpp:876 src/base/Lang.cpp:1331 src/base/Lang.cpp:1335
 msgid "Deva"
 msgstr "దేవ"
 
-#: src/base/Lang.cpp:873
+#: src/base/Lang.cpp:876
 msgid "Manuj"
 msgstr "మనుష్య"
 
-#: src/base/Lang.cpp:873
+#: src/base/Lang.cpp:876
 msgid "Rakshas"
 msgstr "రాక్షస"
 
-#: src/base/Lang.cpp:889
+#: src/base/Lang.cpp:892
 msgid "Janma"
 msgstr "జన్మ"
 
-#: src/base/Lang.cpp:889
+#: src/base/Lang.cpp:892
 msgid "Sampat"
 msgstr "సంపత్"
 
-#: src/base/Lang.cpp:889
+#: src/base/Lang.cpp:892
 msgid "Vipat"
 msgstr "విపత్"
 
-#: src/base/Lang.cpp:889
+#: src/base/Lang.cpp:892
 msgid "Kshema"
 msgstr "క్షేమ"
 
-#: src/base/Lang.cpp:890
+#: src/base/Lang.cpp:893
 msgid "Pratyak"
 msgstr "ప్రత్యక్"
 
-#: src/base/Lang.cpp:890
+#: src/base/Lang.cpp:893
 msgid "Sadhaka"
 msgstr "సాధన"
 
-#: src/base/Lang.cpp:890
+#: src/base/Lang.cpp:893
 msgid "Vadha"
 msgstr "వధ"
 
-#: src/base/Lang.cpp:890 src/base/Lang.cpp:991
+#: src/base/Lang.cpp:893 src/base/Lang.cpp:994
 msgid "Mitra"
 msgstr "మిత్ర"
 
-#: src/base/Lang.cpp:890
+#: src/base/Lang.cpp:893
 msgid "Parma Mitra"
 msgstr "పరమ మిత్ర"
 
-#: src/base/Lang.cpp:905
+#: src/base/Lang.cpp:908
 msgid "Adi (Vata)"
 msgstr "ఆది (వాత)"
 
-#: src/base/Lang.cpp:905
+#: src/base/Lang.cpp:908
 msgid "Madhya (Pitta)"
 msgstr "మధ్య (పిత్త)"
 
-#: src/base/Lang.cpp:905
+#: src/base/Lang.cpp:908
 msgid "Antya (Kapha)"
 msgstr "అంత్య (కఫ)"
 
-#: src/base/Lang.cpp:920
+#: src/base/Lang.cpp:923
 msgid "Brahmin"
 msgstr "బ్రాహ్మణ"
 
-#: src/base/Lang.cpp:921
+#: src/base/Lang.cpp:924
 msgid "Kshattriya"
 msgstr "క్షత్రియ"
 
-#: src/base/Lang.cpp:922
+#: src/base/Lang.cpp:925
 msgid "Vaishya"
 msgstr "వైశ్య"
 
-#: src/base/Lang.cpp:923
+#: src/base/Lang.cpp:926
 msgid "Shudra"
 msgstr "శూద్ర"
 
-#: src/base/Lang.cpp:939
+#: src/base/Lang.cpp:942
 msgid "Quadruped"
 msgstr ""
 
-#: src/base/Lang.cpp:942
+#: src/base/Lang.cpp:945
 msgid "Human"
 msgstr ""
 
-#: src/base/Lang.cpp:945
+#: src/base/Lang.cpp:948
 #, fuzzy
 msgid "Jalachara"
 msgstr "Kalachakra Dasa"
 
-#: src/base/Lang.cpp:948 src/base/Lang.cpp:1278 src/gui/ToolPanel.cpp:372
+#: src/base/Lang.cpp:951 src/base/Lang.cpp:1281 src/gui/ToolPanel.cpp:372
 msgid "Leo"
 msgstr "சிம்மம்"
 
-#: src/base/Lang.cpp:951 src/base/Lang.cpp:1279 src/gui/ToolPanel.cpp:373
+#: src/base/Lang.cpp:954 src/base/Lang.cpp:1282 src/gui/ToolPanel.cpp:373
 msgid "Scorpio"
 msgstr "விருசிச்சிகம் \t \t \t"
 
-#: src/base/Lang.cpp:969
+#: src/base/Lang.cpp:972
 msgid "Aroha"
 msgstr ""
 
-#: src/base/Lang.cpp:969
+#: src/base/Lang.cpp:972
 msgid "Avaroha"
 msgstr ""
 
-#: src/base/Lang.cpp:972
+#: src/base/Lang.cpp:975
 msgid "Pada (foot)"
 msgstr ""
 
-#: src/base/Lang.cpp:972
+#: src/base/Lang.cpp:975
 msgid "Kati (waist)"
 msgstr ""
 
-#: src/base/Lang.cpp:973
+#: src/base/Lang.cpp:976
 msgid "Nabhi (navel)"
 msgstr ""
 
-#: src/base/Lang.cpp:973
+#: src/base/Lang.cpp:976
 #, fuzzy
 msgid "Kantha (neck)"
 msgstr "Kantaka"
 
-#: src/base/Lang.cpp:973
+#: src/base/Lang.cpp:976
 msgid "Siro (head)"
 msgstr ""
 
-#: src/base/Lang.cpp:991
+#: src/base/Lang.cpp:994
 #, fuzzy
 msgid "Adhimitra"
 msgstr "சித்திரை"
 
-#: src/base/Lang.cpp:992 src/base/Lang.cpp:1353
+#: src/base/Lang.cpp:995 src/base/Lang.cpp:1356
 msgid "Satru"
 msgstr "Satru"
 
-#: src/base/Lang.cpp:992
+#: src/base/Lang.cpp:995
 #, fuzzy
 msgid "Adhisatru"
 msgstr "Bhratru"
 
-#: src/base/Lang.cpp:996
+#: src/base/Lang.cpp:999
 #, fuzzy
 msgid "Best friend"
 msgstr "அதிநட்பு"
 
-#: src/base/Lang.cpp:996
+#: src/base/Lang.cpp:999
 msgid "Friend"
 msgstr "நட்பு"
 
-#: src/base/Lang.cpp:997
+#: src/base/Lang.cpp:1000
 msgid "Neutral"
 msgstr "சமம்"
 
-#: src/base/Lang.cpp:997
+#: src/base/Lang.cpp:1000
 msgid "Enemy"
 msgstr "பகை"
 
-#: src/base/Lang.cpp:997
+#: src/base/Lang.cpp:1000
 #, fuzzy
 msgid "Sworn enemy"
 msgstr "அதிபகை"
 
-#: src/base/Lang.cpp:1001
+#: src/base/Lang.cpp:1004
 msgid "BstFr"
 msgstr ""
 
-#: src/base/Lang.cpp:1001
+#: src/base/Lang.cpp:1004
 msgid "Frnd"
 msgstr "நட்பு"
 
-#: src/base/Lang.cpp:1002
+#: src/base/Lang.cpp:1005
 msgid "Neutr"
 msgstr "சமம்"
 
-#: src/base/Lang.cpp:1002
+#: src/base/Lang.cpp:1005
 msgid "Enem"
 msgstr "பகை"
 
-#: src/base/Lang.cpp:1002
+#: src/base/Lang.cpp:1005
 msgid "SwrEn"
 msgstr ""
 
-#: src/base/Lang.cpp:1021
+#: src/base/Lang.cpp:1024
 msgid "Nicha"
 msgstr ""
 
-#: src/base/Lang.cpp:1021 src/base/Lang.cpp:1025
+#: src/base/Lang.cpp:1024 src/base/Lang.cpp:1028
 msgid "Moolatrikona"
 msgstr "மூலதிரிகோணம்"
 
-#: src/base/Lang.cpp:1021
+#: src/base/Lang.cpp:1024
 #, fuzzy
 msgid "Svakshetra"
 msgstr "Nakshatra"
 
-#: src/base/Lang.cpp:1025
+#: src/base/Lang.cpp:1028
 msgid "Exalted"
 msgstr ""
 
-#: src/base/Lang.cpp:1025
+#: src/base/Lang.cpp:1028
 msgid "Debilated"
 msgstr "நீச்சம்"
 
-#: src/base/Lang.cpp:1025 src/base/Lang.cpp:1027
+#: src/base/Lang.cpp:1028 src/base/Lang.cpp:1030
 msgid "Own"
 msgstr "ஆட்சி"
 
-#: src/base/Lang.cpp:1027
+#: src/base/Lang.cpp:1030
 msgid "Exal"
 msgstr "உச்சம்"
 
-#: src/base/Lang.cpp:1027
+#: src/base/Lang.cpp:1030
 msgid "Deb"
 msgstr "நீச்சம்"
 
-#: src/base/Lang.cpp:1027
+#: src/base/Lang.cpp:1030
 msgid "Mool"
 msgstr "மூலதிரிகோணம்"
 
-#: src/base/Lang.cpp:1080 src/base/Lang.cpp:1084
+#: src/base/Lang.cpp:1083 src/base/Lang.cpp:1087
 msgid "Kimsuka"
 msgstr ""
 
-#: src/base/Lang.cpp:1080 src/base/Lang.cpp:1084
+#: src/base/Lang.cpp:1083 src/base/Lang.cpp:1087
 #, fuzzy
 msgid "Vyanjana"
 msgstr "ఆయనాంశ"
 
-#: src/base/Lang.cpp:1080 src/base/Lang.cpp:1084
+#: src/base/Lang.cpp:1083 src/base/Lang.cpp:1087
 #, fuzzy
 msgid "Chamara"
 msgstr "చంద్రముఖి"
 
-#: src/base/Lang.cpp:1080 src/base/Lang.cpp:1085
+#: src/base/Lang.cpp:1083 src/base/Lang.cpp:1088
 #, fuzzy
 msgid "Chatra"
 msgstr "చిత్త"
 
-#: src/base/Lang.cpp:1080 src/base/Lang.cpp:1085
+#: src/base/Lang.cpp:1083 src/base/Lang.cpp:1088
 #, fuzzy
 msgid "Kundala"
 msgstr "కాల"
 
-#: src/base/Lang.cpp:1085
+#: src/base/Lang.cpp:1088
 msgid "Mukuta"
 msgstr ""
 
-#: src/base/Lang.cpp:1089
+#: src/base/Lang.cpp:1092
 msgid "Parijata"
 msgstr "పారిజాత"
 
-#: src/base/Lang.cpp:1089
+#: src/base/Lang.cpp:1092
 msgid "Uttama"
 msgstr "ఉత్తమ"
 
-#: src/base/Lang.cpp:1089
+#: src/base/Lang.cpp:1092
 msgid "Gopura"
 msgstr "గోపుర"
 
-#: src/base/Lang.cpp:1089
+#: src/base/Lang.cpp:1092
 msgid "Simhasana"
 msgstr "సింహాసన"
 
-#: src/base/Lang.cpp:1089
+#: src/base/Lang.cpp:1092
 msgid "Paravata"
 msgstr "పర్వత"
 
-#: src/base/Lang.cpp:1090
+#: src/base/Lang.cpp:1093
 msgid "Devaloka"
 msgstr "దేవలోక"
 
-#: src/base/Lang.cpp:1090
+#: src/base/Lang.cpp:1093
 msgid "Brahmaloka"
 msgstr "బ్రహ్మలోక"
 
-#: src/base/Lang.cpp:1090
+#: src/base/Lang.cpp:1093
 msgid "Sakravahana"
 msgstr "శక్రవాహన"
 
-#: src/base/Lang.cpp:1090
+#: src/base/Lang.cpp:1093
 msgid "Sridhama"
 msgstr "శ్రీధామ"
 
-#: src/base/Lang.cpp:1094
+#: src/base/Lang.cpp:1097
 #, fuzzy
 msgid "Bhedaka"
 msgstr "భావ"
 
-#: src/base/Lang.cpp:1094
+#: src/base/Lang.cpp:1097
 #, fuzzy
 msgid "Kusumia"
 msgstr "క్షేమ"
 
-#: src/base/Lang.cpp:1094
+#: src/base/Lang.cpp:1097
 msgid "Nagapushpa"
 msgstr ""
 
-#: src/base/Lang.cpp:1094
+#: src/base/Lang.cpp:1097
 #, fuzzy
 msgid "Kanduka"
 msgstr "కంటక"
 
-#: src/base/Lang.cpp:1095
+#: src/base/Lang.cpp:1098
 #, fuzzy
 msgid "Kerala"
 msgstr "కాల"
 
-#: src/base/Lang.cpp:1095
+#: src/base/Lang.cpp:1098
 #, fuzzy
 msgid "Kalpa Vriksha"
 msgstr "కల"
 
-#: src/base/Lang.cpp:1095
+#: src/base/Lang.cpp:1098
 #, fuzzy
 msgid "Chandana Vana"
 msgstr "చంద్ర రేఖ"
 
-#: src/base/Lang.cpp:1095
+#: src/base/Lang.cpp:1098
 #, fuzzy
 msgid "PoornaChandra"
 msgstr "పూర్ణచంద్ర"
 
-#: src/base/Lang.cpp:1096
+#: src/base/Lang.cpp:1099
 msgid "Uchchaisrava"
 msgstr ""
 
-#: src/base/Lang.cpp:1096
+#: src/base/Lang.cpp:1099
 #, fuzzy
 msgid "Dhanvantari"
 msgstr "ధనిష్ట"
 
-#: src/base/Lang.cpp:1096
+#: src/base/Lang.cpp:1099
 #, fuzzy
 msgid "Suryakanta"
 msgstr "శ్రవణం"
 
-#: src/base/Lang.cpp:1096
+#: src/base/Lang.cpp:1099
 msgid "Vidruma"
 msgstr ""
 
-#: src/base/Lang.cpp:1097
+#: src/base/Lang.cpp:1100
 #, fuzzy
 msgid "Chakra Simhasana"
 msgstr "సింహాసన"
 
-#: src/base/Lang.cpp:1097
+#: src/base/Lang.cpp:1100
 msgid "Goloki"
 msgstr ""
 
-#: src/base/Lang.cpp:1097
+#: src/base/Lang.cpp:1100
 msgid "Sri Vallabha"
 msgstr ""
 
-#: src/base/Lang.cpp:1136
+#: src/base/Lang.cpp:1139
 msgid "Sukla - Pratipad"
 msgstr "சுக்ல-பிரதமை \t \t"
 
-#: src/base/Lang.cpp:1137
+#: src/base/Lang.cpp:1140
 msgid "Sukla - Dviteeya"
 msgstr "சுக்ல-துதியை \t"
 
-#: src/base/Lang.cpp:1138
+#: src/base/Lang.cpp:1141
 msgid "Sukla - Triteeya"
 msgstr "சுக்ல-திரிதியை"
 
-#: src/base/Lang.cpp:1139
+#: src/base/Lang.cpp:1142
 msgid "Sukla - Chaturthi"
 msgstr "சுக்ல-சதுர்த்தி \t"
 
-#: src/base/Lang.cpp:1140
+#: src/base/Lang.cpp:1143
 msgid "Sukla - Panchami"
 msgstr "சுக்ல-பஞ்சமி"
 
-#: src/base/Lang.cpp:1141
+#: src/base/Lang.cpp:1144
 msgid "Sukla - Shasti"
 msgstr "சுக்ல-ஷஷ்டி"
 
-#: src/base/Lang.cpp:1142
+#: src/base/Lang.cpp:1145
 msgid "Sukla - Saptami"
 msgstr "சுக்ல-சப்தமி"
 
-#: src/base/Lang.cpp:1143
+#: src/base/Lang.cpp:1146
 msgid "Sukla - Asthami"
 msgstr "சுக்ல-அஷ்டமி"
 
-#: src/base/Lang.cpp:1144
+#: src/base/Lang.cpp:1147
 msgid "Sukla - Navami"
 msgstr "சுக்ல-நவமி"
 
-#: src/base/Lang.cpp:1145
+#: src/base/Lang.cpp:1148
 msgid "Sukla - Dasami"
 msgstr "சுக்ல-தசமி"
 
-#: src/base/Lang.cpp:1146
+#: src/base/Lang.cpp:1149
 msgid "Sukla - Ekadasi"
 msgstr "சுக்ல-ஏகாதசி"
 
-#: src/base/Lang.cpp:1147
+#: src/base/Lang.cpp:1150
 msgid "Sukla - Dvadasi"
 msgstr "சுக்ல-துவாதசி"
 
-#: src/base/Lang.cpp:1148
+#: src/base/Lang.cpp:1151
 msgid "Sukla - Trayodasi"
 msgstr "சுக்ல-திரயோதசி"
 
-#: src/base/Lang.cpp:1149
+#: src/base/Lang.cpp:1152
 msgid "Sukla - Chaturdasi"
 msgstr "சுக்ல-சதுர்தசி"
 
-#: src/base/Lang.cpp:1150
+#: src/base/Lang.cpp:1153
 msgid "Sukla - Purnima"
 msgstr "சுக்ல-பௌர்ணமி"
 
-#: src/base/Lang.cpp:1151
+#: src/base/Lang.cpp:1154
 msgid "Krishna - Pratipad"
 msgstr "கிருஷ்ண-பிரதமை"
 
-#: src/base/Lang.cpp:1152
+#: src/base/Lang.cpp:1155
 msgid "Krishna - Dviteeya"
 msgstr "கிருஷ்ண-துதியை "
 
-#: src/base/Lang.cpp:1153
+#: src/base/Lang.cpp:1156
 msgid "Krishna - Triteeya"
 msgstr "கிருஷ்ண-திரிதியை"
 
-#: src/base/Lang.cpp:1154
+#: src/base/Lang.cpp:1157
 msgid "Krishna - Chaturthi"
 msgstr "கிருஷ்ண-சதுர்த்தி"
 
-#: src/base/Lang.cpp:1155
+#: src/base/Lang.cpp:1158
 msgid "Krishna - Panchami"
 msgstr "கிருஷ்ண-பஞ்சமி"
 
-#: src/base/Lang.cpp:1156
+#: src/base/Lang.cpp:1159
 msgid "Krishna - Shasti"
 msgstr "கிருஷ்ண-ஷஷ்டி"
 
-#: src/base/Lang.cpp:1157
+#: src/base/Lang.cpp:1160
 msgid "Krishna - Saptami"
 msgstr "கிருஷ்ண-சப்தமி"
 
-#: src/base/Lang.cpp:1158
+#: src/base/Lang.cpp:1161
 msgid "Krishna - Asthami"
 msgstr "கிருஷ்ண-அஷ்டமி"
 
-#: src/base/Lang.cpp:1159
+#: src/base/Lang.cpp:1162
 msgid "Krishna - Navami"
 msgstr "கிருஷ்ண-நவமி"
 
-#: src/base/Lang.cpp:1160
+#: src/base/Lang.cpp:1163
 msgid "Krishna - Dasami"
 msgstr "கிருஷ்ண-தசமி"
 
-#: src/base/Lang.cpp:1161
+#: src/base/Lang.cpp:1164
 msgid "Krishna - Ekadasi"
 msgstr "கிருஷ்ண-ஏகாதசி"
 
-#: src/base/Lang.cpp:1162
+#: src/base/Lang.cpp:1165
 msgid "Krishna - Dvadasi"
 msgstr "கிருஷ்ண-துவாதசி"
 
-#: src/base/Lang.cpp:1163
+#: src/base/Lang.cpp:1166
 msgid "Krishna - Trayodasi"
 msgstr "கிருஷ்ண-திரயோதசி"
 
-#: src/base/Lang.cpp:1164
+#: src/base/Lang.cpp:1167
 msgid "Krishna - Chaturdasi"
 msgstr "கிருஷ்ண-சதுர்தசி"
 
-#: src/base/Lang.cpp:1165
+#: src/base/Lang.cpp:1168
 msgid "Krishna - Amavasya"
 msgstr "கிருஷ்ண-அமாவாசை"
 
-#: src/base/Lang.cpp:1180
+#: src/base/Lang.cpp:1183
 msgid "Sunday"
 msgstr "ஞாயிற்றுக்கிழமை"
 
-#: src/base/Lang.cpp:1180
+#: src/base/Lang.cpp:1183
 msgid "Monday"
 msgstr "திங்கட்கிழமை"
 
-#: src/base/Lang.cpp:1180
+#: src/base/Lang.cpp:1183
 msgid "Tuesday"
 msgstr "செவ்வாய்க்கிழமை"
 
-#: src/base/Lang.cpp:1181
+#: src/base/Lang.cpp:1184
 msgid "Wednesday"
 msgstr "புதன்கிழமை"
 
-#: src/base/Lang.cpp:1181
+#: src/base/Lang.cpp:1184
 msgid "Thursday"
 msgstr "வியாழக்கிழமை"
 
-#: src/base/Lang.cpp:1181
+#: src/base/Lang.cpp:1184
 msgid "Friday"
 msgstr "வெள்ளிக்கிழமை"
 
-#: src/base/Lang.cpp:1181
+#: src/base/Lang.cpp:1184
 msgid "Saturday"
 msgstr "சனிக்கிழமை"
 
-#: src/base/Lang.cpp:1233
+#: src/base/Lang.cpp:1236
 msgid "Ar"
 msgstr "\tமே"
 
-#: src/base/Lang.cpp:1233
+#: src/base/Lang.cpp:1236
 msgid "Ta"
 msgstr "ரி"
 
-#: src/base/Lang.cpp:1233
+#: src/base/Lang.cpp:1236
 msgid "Ge"
 msgstr "மி"
 
-#: src/base/Lang.cpp:1233
+#: src/base/Lang.cpp:1236
 msgid "Cn"
 msgstr "கட"
 
-#: src/base/Lang.cpp:1233
+#: src/base/Lang.cpp:1236
 msgid "Le"
 msgstr "சி"
 
-#: src/base/Lang.cpp:1233
+#: src/base/Lang.cpp:1236
 msgid "Vi"
 msgstr "கன்"
 
-#: src/base/Lang.cpp:1234
+#: src/base/Lang.cpp:1237
 msgid "Li"
 msgstr "து"
 
-#: src/base/Lang.cpp:1234
+#: src/base/Lang.cpp:1237
 msgid "Sc"
 msgstr "வி"
 
-#: src/base/Lang.cpp:1234
+#: src/base/Lang.cpp:1237
 msgid "Sa"
 msgstr "த"
 
-#: src/base/Lang.cpp:1234
+#: src/base/Lang.cpp:1237
 msgid "Cp"
 msgstr "ம"
 
-#: src/base/Lang.cpp:1234
+#: src/base/Lang.cpp:1237
 msgid "Aq"
 msgstr "கு"
 
-#: src/base/Lang.cpp:1234
+#: src/base/Lang.cpp:1237
 msgid "Pi"
 msgstr "மீ"
 
-#: src/base/Lang.cpp:1277 src/gui/ToolPanel.cpp:372
+#: src/base/Lang.cpp:1280 src/gui/ToolPanel.cpp:372
 msgid "Taurus"
 msgstr "ரிஷபம்"
 
-#: src/base/Lang.cpp:1277 src/gui/ToolPanel.cpp:372
+#: src/base/Lang.cpp:1280 src/gui/ToolPanel.cpp:372
 msgid "Gemini"
 msgstr "மிதுனம்"
 
-#: src/base/Lang.cpp:1278 src/gui/ToolPanel.cpp:372
+#: src/base/Lang.cpp:1281 src/gui/ToolPanel.cpp:372
 msgid "Virgo"
 msgstr "கன்னி"
 
-#: src/base/Lang.cpp:1279 src/gui/ToolPanel.cpp:373
+#: src/base/Lang.cpp:1282 src/gui/ToolPanel.cpp:373
 msgid "Sagittarius"
 msgstr "தனுசு \t"
 
-#: src/base/Lang.cpp:1280 src/gui/ToolPanel.cpp:373
+#: src/base/Lang.cpp:1283 src/gui/ToolPanel.cpp:373
 msgid "Aquarius"
 msgstr "கும்பம் \t"
 
-#: src/base/Lang.cpp:1280 src/gui/ToolPanel.cpp:373
+#: src/base/Lang.cpp:1283 src/gui/ToolPanel.cpp:373
 msgid "Pisces"
 msgstr "மீனம்"
 
-#: src/base/Lang.cpp:1311 src/base/Lang.cpp:1533
+#: src/base/Lang.cpp:1314 src/base/Lang.cpp:1536
 msgid "Atma"
 msgstr "Atma"
 
-#: src/base/Lang.cpp:1311
+#: src/base/Lang.cpp:1314
 msgid "Amatya"
 msgstr "Amatya"
 
-#: src/base/Lang.cpp:1311
+#: src/base/Lang.cpp:1314
 msgid "Bhratru"
 msgstr "Bhratru"
 
-#: src/base/Lang.cpp:1312
+#: src/base/Lang.cpp:1315
 msgid "Matru"
 msgstr "Matru"
 
-#: src/base/Lang.cpp:1312
+#: src/base/Lang.cpp:1315
 msgid "Pitru"
 msgstr "Pitru"
 
-#: src/base/Lang.cpp:1312 src/base/Lang.cpp:1353
+#: src/base/Lang.cpp:1315 src/base/Lang.cpp:1356
 msgid "Putra"
 msgstr "Putra"
 
-#: src/base/Lang.cpp:1313
+#: src/base/Lang.cpp:1316
 msgid "Gnati"
 msgstr "Gnati"
 
-#: src/base/Lang.cpp:1328 src/base/Lang.cpp:1334
+#: src/base/Lang.cpp:1331 src/base/Lang.cpp:1337
 msgid "Ghora"
 msgstr "Ghora"
 
-#: src/base/Lang.cpp:1328
+#: src/base/Lang.cpp:1331
 msgid "Rakshasa"
 msgstr "Rakshasa"
 
-#: src/base/Lang.cpp:1328
+#: src/base/Lang.cpp:1331
 msgid "Kubera"
 msgstr "Kubera"
 
-#: src/base/Lang.cpp:1328
+#: src/base/Lang.cpp:1331
 msgid "Yaksha"
 msgstr "Yaksha"
 
-#: src/base/Lang.cpp:1329
+#: src/base/Lang.cpp:1332
 msgid "Kinnara"
 msgstr "Kinnara"
 
-#: src/base/Lang.cpp:1329
+#: src/base/Lang.cpp:1332
 msgid "Bhrashta"
 msgstr "Bhrashta"
 
-#: src/base/Lang.cpp:1329
+#: src/base/Lang.cpp:1332
 msgid "Kulaghna"
 msgstr "Kulaghna"
 
-#: src/base/Lang.cpp:1329
+#: src/base/Lang.cpp:1332
 msgid "Garala"
 msgstr "Garala"
 
-#: src/base/Lang.cpp:1329
+#: src/base/Lang.cpp:1332
 msgid "Vahni"
 msgstr "Vahni"
 
-#: src/base/Lang.cpp:1330
+#: src/base/Lang.cpp:1333
 msgid "Maya"
 msgstr "Maya"
 
-#: src/base/Lang.cpp:1330
+#: src/base/Lang.cpp:1333
 msgid "Purishaka"
 msgstr "Purishaka"
 
-#: src/base/Lang.cpp:1330
+#: src/base/Lang.cpp:1333
 msgid "Apampathi"
 msgstr "Apampathi"
 
-#: src/base/Lang.cpp:1330
+#: src/base/Lang.cpp:1333
 msgid "Marut"
 msgstr "Marut"
 
-#: src/base/Lang.cpp:1330 src/base/Lang.cpp:1334 src/base/Lang.cpp:1336
+#: src/base/Lang.cpp:1333 src/base/Lang.cpp:1337 src/base/Lang.cpp:1339
 msgid "Kaala"
 msgstr "Kaala"
 
-#: src/base/Lang.cpp:1331
+#: src/base/Lang.cpp:1334
 msgid "Sarpa"
 msgstr "Sarpa"
 
-#: src/base/Lang.cpp:1331 src/base/Lang.cpp:1335 src/base/Lang.cpp:1339
+#: src/base/Lang.cpp:1334 src/base/Lang.cpp:1338 src/base/Lang.cpp:1342
 msgid "Amrita"
 msgstr "Amrita"
 
-#: src/base/Lang.cpp:1331
+#: src/base/Lang.cpp:1334
 msgid "Indu"
 msgstr "Indu"
 
-#: src/base/Lang.cpp:1331
+#: src/base/Lang.cpp:1334
 msgid "Mridu"
 msgstr "Mridu"
 
-#: src/base/Lang.cpp:1331 src/base/Lang.cpp:1337
+#: src/base/Lang.cpp:1334 src/base/Lang.cpp:1340
 msgid "Komala"
 msgstr "Komala"
 
-#: src/base/Lang.cpp:1332
+#: src/base/Lang.cpp:1335
 msgid "Heramba"
 msgstr "Heramba"
 
-#: src/base/Lang.cpp:1332
+#: src/base/Lang.cpp:1335
 msgid "Brahma"
 msgstr "Brahma"
 
-#: src/base/Lang.cpp:1332
+#: src/base/Lang.cpp:1335
 msgid "Vishnu"
 msgstr "Vishnu"
 
-#: src/base/Lang.cpp:1332
+#: src/base/Lang.cpp:1335
 msgid "Maheswara"
 msgstr "Maheswara"
 
-#: src/base/Lang.cpp:1333
+#: src/base/Lang.cpp:1336
 msgid "Kalinasa"
 msgstr "Kalinasa"
 
-#: src/base/Lang.cpp:1333
+#: src/base/Lang.cpp:1336
 msgid "Kshiteesa"
 msgstr "Kshiteesa"
 
-#: src/base/Lang.cpp:1333
+#: src/base/Lang.cpp:1336
 msgid "Kamalakara"
 msgstr "Kamalakara"
 
-#: src/base/Lang.cpp:1334
+#: src/base/Lang.cpp:1337
 msgid "Mrithyu"
 msgstr "Mrithyu"
 
-#: src/base/Lang.cpp:1334
+#: src/base/Lang.cpp:1337
 msgid "Davagani"
 msgstr "Davagani"
 
-#: src/base/Lang.cpp:1334
+#: src/base/Lang.cpp:1337
 msgid "Yama"
 msgstr "Yama"
 
-#: src/base/Lang.cpp:1335
+#: src/base/Lang.cpp:1338
 msgid "Kantaka"
 msgstr "Kantaka"
 
-#: src/base/Lang.cpp:1335
+#: src/base/Lang.cpp:1338
 msgid "Sudha"
 msgstr "Sudha"
 
-#: src/base/Lang.cpp:1335
+#: src/base/Lang.cpp:1338
 msgid "Poornachandra"
 msgstr "Poornachandra"
 
-#: src/base/Lang.cpp:1335
+#: src/base/Lang.cpp:1338
 msgid "Vishadagdha"
 msgstr "Vishadagdha"
 
-#: src/base/Lang.cpp:1336
+#: src/base/Lang.cpp:1339
 msgid "Kulanasa"
 msgstr "Kulanasa"
 
-#: src/base/Lang.cpp:1336
+#: src/base/Lang.cpp:1339
 msgid "Vamsakshaya"
 msgstr "Vamsakshaya"
 
-#: src/base/Lang.cpp:1336
+#: src/base/Lang.cpp:1339
 msgid "Utpata"
 msgstr "Utpata"
 
-#: src/base/Lang.cpp:1336 src/base/Lang.cpp:1338
+#: src/base/Lang.cpp:1339 src/base/Lang.cpp:1341
 msgid "Saumya"
 msgstr "Saumya"
 
-#: src/base/Lang.cpp:1337
+#: src/base/Lang.cpp:1340
 msgid "Seetala"
 msgstr "Seetala"
 
-#: src/base/Lang.cpp:1337
+#: src/base/Lang.cpp:1340
 msgid "Karaladamshtra"
 msgstr "Karaladamshtra"
 
-#: src/base/Lang.cpp:1337
+#: src/base/Lang.cpp:1340
 msgid "Chandramukhi"
 msgstr "Chandramukhi"
 
-#: src/base/Lang.cpp:1337
+#: src/base/Lang.cpp:1340
 msgid "Praveena"
 msgstr "Praveena"
 
-#: src/base/Lang.cpp:1338
+#: src/base/Lang.cpp:1341
 msgid "Kaala Pavaka"
 msgstr "Kaala Pavaka"
 
-#: src/base/Lang.cpp:1338
+#: src/base/Lang.cpp:1341
 msgid "Dandayudha"
 msgstr "Dandayudha"
 
-#: src/base/Lang.cpp:1338
+#: src/base/Lang.cpp:1341
 msgid "Nirmala"
 msgstr "Nirmala"
 
-#: src/base/Lang.cpp:1338
+#: src/base/Lang.cpp:1341
 msgid "Kroora"
 msgstr "Kroora"
 
-#: src/base/Lang.cpp:1339
+#: src/base/Lang.cpp:1342
 msgid "Atiseetala"
 msgstr "Atiseetala"
 
-#: src/base/Lang.cpp:1339
+#: src/base/Lang.cpp:1342
 msgid "Payodhi"
 msgstr "Payodhi"
 
-#: src/base/Lang.cpp:1339
+#: src/base/Lang.cpp:1342
 msgid "Bhramana"
 msgstr "Bhramana"
 
-#: src/base/Lang.cpp:1339
+#: src/base/Lang.cpp:1342
 msgid "Chandra Rekha"
 msgstr "Chandra Rekha"
 
-#: src/base/Lang.cpp:1352
+#: src/base/Lang.cpp:1355
 msgid "Dhana"
 msgstr "Dhana"
 
-#: src/base/Lang.cpp:1353
+#: src/base/Lang.cpp:1356
 msgid "Sahaja"
 msgstr "Sahaja"
 
-#: src/base/Lang.cpp:1353
+#: src/base/Lang.cpp:1356
 msgid "Bandhu"
 msgstr "Bandhu"
 
-#: src/base/Lang.cpp:1353
+#: src/base/Lang.cpp:1356
 msgid "Yuvati"
 msgstr "Yuvati"
 
-#: src/base/Lang.cpp:1354
+#: src/base/Lang.cpp:1357
 msgid "Randhra"
 msgstr "Randhra"
 
-#: src/base/Lang.cpp:1354
+#: src/base/Lang.cpp:1357
 msgid "Dharma"
 msgstr "Dharma"
 
-#: src/base/Lang.cpp:1354
+#: src/base/Lang.cpp:1357
 msgid "Karma"
 msgstr "Karma"
 
-#: src/base/Lang.cpp:1354
+#: src/base/Lang.cpp:1357
 msgid "Labha"
 msgstr "Labha"
 
-#: src/base/Lang.cpp:1354
+#: src/base/Lang.cpp:1357
 msgid "Vyaya"
 msgstr "Vyaya"
 
-#: src/base/Lang.cpp:1368
+#: src/base/Lang.cpp:1371
 msgid "January"
 msgstr "January"
 
-#: src/base/Lang.cpp:1368
+#: src/base/Lang.cpp:1371
 msgid "February"
 msgstr "February"
 
-#: src/base/Lang.cpp:1368
+#: src/base/Lang.cpp:1371
 msgid "March"
 msgstr "March"
 
-#: src/base/Lang.cpp:1369
+#: src/base/Lang.cpp:1372
 msgid "April"
 msgstr "April"
 
-#: src/base/Lang.cpp:1369
+#: src/base/Lang.cpp:1372
 msgid "May"
 msgstr "May"
 
-#: src/base/Lang.cpp:1369
+#: src/base/Lang.cpp:1372
 msgid "June"
 msgstr "June"
 
-#: src/base/Lang.cpp:1370
+#: src/base/Lang.cpp:1373
 msgid "July"
 msgstr "July"
 
-#: src/base/Lang.cpp:1370
+#: src/base/Lang.cpp:1373
 msgid "August"
 msgstr "August"
 
-#: src/base/Lang.cpp:1370
+#: src/base/Lang.cpp:1373
 msgid "September"
 msgstr "September"
 
-#: src/base/Lang.cpp:1371
+#: src/base/Lang.cpp:1374
 msgid "October"
 msgstr "October"
 
-#: src/base/Lang.cpp:1371
+#: src/base/Lang.cpp:1374
 msgid "November"
 msgstr "November"
 
-#: src/base/Lang.cpp:1371
+#: src/base/Lang.cpp:1374
 msgid "December"
 msgstr "December"
 
-#: src/base/Lang.cpp:1396 src/dialogs/ChartColorConflet.cpp:183
+#: src/base/Lang.cpp:1399 src/dialogs/ChartColorConflet.cpp:183
 #: src/dialogs/ChartColorConflet.cpp:208
 #, fuzzy
 msgid "Air"
 msgstr "\tமே"
 
-#: src/base/Lang.cpp:1419
+#: src/base/Lang.cpp:1422
 #, fuzzy
 msgid "Movable"
 msgstr "Table"
 
-#: src/base/Lang.cpp:1422 src/dialogs/GeneralConfigConflet.cpp:93
+#: src/base/Lang.cpp:1425 src/dialogs/GeneralConfigConflet.cpp:93
 msgid "Fixed"
 msgstr ""
 
-#: src/base/Lang.cpp:1425
+#: src/base/Lang.cpp:1428
 msgid "Dual"
 msgstr ""
 
-#: src/base/Lang.cpp:1445
+#: src/base/Lang.cpp:1448
 msgid "Above horizon"
 msgstr ""
 
-#: src/base/Lang.cpp:1448
+#: src/base/Lang.cpp:1451
 #, fuzzy
 msgid "Western part"
 msgstr "Western Chart"
 
-#: src/base/Lang.cpp:1451
+#: src/base/Lang.cpp:1454
 msgid "Below horizon"
 msgstr ""
 
-#: src/base/Lang.cpp:1454
+#: src/base/Lang.cpp:1457
 #, fuzzy
 msgid "Eastern part"
 msgstr "Western Chart"
 
-#: src/base/Lang.cpp:1534
+#: src/base/Lang.cpp:1537
 msgid "Mind"
 msgstr ""
 
-#: src/base/Lang.cpp:1535
+#: src/base/Lang.cpp:1538
 msgid "Speech"
 msgstr ""
 
-#: src/base/Lang.cpp:1536
+#: src/base/Lang.cpp:1539
 msgid "Semen"
 msgstr ""
 
-#: src/base/Lang.cpp:1539
+#: src/base/Lang.cpp:1542
 msgid "Grief"
 msgstr ""
 
-#: src/base/Lang.cpp:1557
+#: src/base/Lang.cpp:1560
 msgid "Partner1"
 msgstr "Partner1"
 
-#: src/base/Lang.cpp:1558
+#: src/base/Lang.cpp:1561
 msgid "Partner2"
 msgstr "Partner2"
 
-#: src/base/Lang.cpp:1561
+#: src/base/Lang.cpp:1564
 msgid "Transit"
 msgstr "Transit"
 
-#: src/base/Lang.cpp:1562
+#: src/base/Lang.cpp:1565
 msgid "Progressive"
 msgstr "Progressive"
 
-#: src/base/Lang.cpp:1563
+#: src/base/Lang.cpp:1566
 msgid "Solar Arc"
 msgstr "Solar Arc"
 
-#: src/base/Lang.cpp:1564
+#: src/base/Lang.cpp:1567
 #, fuzzy
 msgid "Reverse Solar Arc"
 msgstr "Solar Arc"
 
-#: src/base/Lang.cpp:1565
+#: src/base/Lang.cpp:1568
 #, fuzzy
 msgid "Double Solar Arc"
 msgstr "Solar Arc"
 
-#: src/base/Lang.cpp:1566
+#: src/base/Lang.cpp:1569
 #, fuzzy
 #| msgid "Duration"
 msgid "Lunations"
 msgstr "Duration"
 
-#: src/base/Lang.cpp:1567
+#: src/base/Lang.cpp:1570
 #, fuzzy
 msgid "Profections"
 msgstr "పోసెడాన్"
 
-#: src/base/Lang.cpp:1568
+#: src/base/Lang.cpp:1571
 msgid "Shifted Gravitation Point"
 msgstr ""
 
-#: src/base/Lang.cpp:1569
+#: src/base/Lang.cpp:1572
 #, fuzzy
 msgid "Shifted Meridian"
 msgstr "Meridian"
 
-#: src/base/Lang.cpp:1570
+#: src/base/Lang.cpp:1573
 msgid "Lunar Arc"
 msgstr "Lunar Arc"
 
-#: src/base/Lang.cpp:1571
+#: src/base/Lang.cpp:1574
 msgid "Constant Arc"
 msgstr "Constant Arc"
 
-#: src/base/Lang.cpp:1587
+#: src/base/Lang.cpp:1590
 #, fuzzy
 msgid "Tropical"
 msgstr "Graphical"
 
-#: src/base/Lang.cpp:1590 src/dialogs/CalculationConflet.cpp:127
+#: src/base/Lang.cpp:1593 src/dialogs/CalculationConflet.cpp:127
 #: src/dialogs/CommonControls.cpp:80
 msgid "Custom"
 msgstr "Custom"
 
-#: src/base/Lang.cpp:1597
+#: src/base/Lang.cpp:1600
 msgid "ERROR"
 msgstr ""
 
@@ -5120,30 +5120,29 @@ msgstr "Version"
 #: src/dialogs/AboutDialog.cpp:271 src/dialogs/AboutDialog.cpp:275
 #: src/dialogs/AboutDialog.cpp:279 src/dialogs/AboutDialog.cpp:283
 #: src/dialogs/AboutDialog.cpp:287 src/dialogs/AboutDialog.cpp:291
-#: src/dialogs/AtlasAliasDialog.cpp:76 src/dialogs/AtlasConflet.cpp:97
-#: src/dialogs/AtlasDialog.cpp:287 src/dialogs/AtlasDialog.cpp:288
-#: src/dialogs/AtlasDialog.cpp:289 src/dialogs/AtlasDialog.cpp:290
-#: src/dialogs/AtlasDialog.cpp:308 src/dialogs/AtlasDialog.cpp:324
-#: src/dialogs/AtlasDialog.cpp:330 src/dialogs/AtlasDialog.cpp:336
-#: src/dialogs/AtlasDialog.cpp:342 src/dialogs/AtlasDialog.cpp:348
-#: src/dialogs/AtlasDialog.cpp:354 src/dialogs/AtlasDialog.cpp:360
-#: src/dialogs/AtlasDialog.cpp:366 src/dialogs/AtlasDialog.cpp:372
-#: src/dialogs/AtlasDialog.cpp:378 src/dialogs/AtlasEditDialog.cpp:91
-#: src/dialogs/AtlasEditDialog.cpp:98 src/dialogs/AtlasEditDialog.cpp:117
-#: src/dialogs/AtlasEditDialog.cpp:123 src/dialogs/AtlasImportDialog.cpp:73
-#: src/dialogs/BardiagramConflet.cpp:196 src/dialogs/BardiagramConflet.cpp:197
-#: src/dialogs/BardiagramConflet.cpp:198 src/dialogs/BardiagramConflet.cpp:199
-#: src/dialogs/BardiagramConflet.cpp:200 src/dialogs/BardiagramConflet.cpp:201
-#: src/dialogs/BardiagramConflet.cpp:202 src/dialogs/BardiagramConflet.cpp:203
-#: src/dialogs/BardiagramConflet.cpp:204 src/dialogs/BardiagramConflet.cpp:205
-#: src/dialogs/CalculationConflet.cpp:86 src/dialogs/CalculationConflet.cpp:87
-#: src/dialogs/CalculationConflet.cpp:104 src/dialogs/ChartColorConflet.cpp:159
-#: src/dialogs/ChartColorConflet.cpp:160 src/dialogs/ChartColorConflet.cpp:161
-#: src/dialogs/ChartColorConflet.cpp:162 src/dialogs/ChartColorConflet.cpp:163
-#: src/dialogs/ChartConflet.cpp:137 src/dialogs/ChartConflet.cpp:144
-#: src/dialogs/FontConflet.cpp:105 src/dialogs/FontConflet.cpp:114
-#: src/dialogs/FontConflet.cpp:133 src/dialogs/FontConflet.cpp:152
-#: src/dialogs/GeneralConfigConflet.cpp:107
+#: src/dialogs/AtlasAliasDialog.cpp:76 src/dialogs/AtlasDialog.cpp:310
+#: src/dialogs/AtlasDialog.cpp:311 src/dialogs/AtlasDialog.cpp:312
+#: src/dialogs/AtlasDialog.cpp:313 src/dialogs/AtlasDialog.cpp:335
+#: src/dialogs/AtlasDialog.cpp:351 src/dialogs/AtlasDialog.cpp:357
+#: src/dialogs/AtlasDialog.cpp:363 src/dialogs/AtlasDialog.cpp:369
+#: src/dialogs/AtlasDialog.cpp:375 src/dialogs/AtlasDialog.cpp:381
+#: src/dialogs/AtlasDialog.cpp:387 src/dialogs/AtlasDialog.cpp:393
+#: src/dialogs/AtlasDialog.cpp:399 src/dialogs/AtlasDialog.cpp:405
+#: src/dialogs/AtlasEditDialog.cpp:90 src/dialogs/AtlasEditDialog.cpp:97
+#: src/dialogs/AtlasEditDialog.cpp:116 src/dialogs/AtlasEditDialog.cpp:122
+#: src/dialogs/AtlasImportDialog.cpp:73 src/dialogs/BardiagramConflet.cpp:196
+#: src/dialogs/BardiagramConflet.cpp:197 src/dialogs/BardiagramConflet.cpp:198
+#: src/dialogs/BardiagramConflet.cpp:199 src/dialogs/BardiagramConflet.cpp:200
+#: src/dialogs/BardiagramConflet.cpp:201 src/dialogs/BardiagramConflet.cpp:202
+#: src/dialogs/BardiagramConflet.cpp:203 src/dialogs/BardiagramConflet.cpp:204
+#: src/dialogs/BardiagramConflet.cpp:205 src/dialogs/CalculationConflet.cpp:86
+#: src/dialogs/CalculationConflet.cpp:87 src/dialogs/CalculationConflet.cpp:104
+#: src/dialogs/ChartColorConflet.cpp:159 src/dialogs/ChartColorConflet.cpp:160
+#: src/dialogs/ChartColorConflet.cpp:161 src/dialogs/ChartColorConflet.cpp:162
+#: src/dialogs/ChartColorConflet.cpp:163 src/dialogs/ChartConflet.cpp:134
+#: src/dialogs/ChartConflet.cpp:141 src/dialogs/FontConflet.cpp:105
+#: src/dialogs/FontConflet.cpp:114 src/dialogs/FontConflet.cpp:133
+#: src/dialogs/FontConflet.cpp:152 src/dialogs/GeneralConfigConflet.cpp:107
 #: src/dialogs/GeneralConfigConflet.cpp:108
 #: src/dialogs/GeneralConfigConflet.cpp:109
 #: src/dialogs/GeneralConfigConflet.cpp:110
@@ -5220,7 +5219,7 @@ msgid "Jsoncpp"
 msgstr ""
 
 #: src/dialogs/AboutDialog.cpp:295 src/dialogs/AtlasAliasDialog.cpp:93
-#: src/dialogs/AtlasDialog.cpp:399 src/dialogs/AtlasEditDialog.cpp:134
+#: src/dialogs/AtlasDialog.cpp:426 src/dialogs/AtlasEditDialog.cpp:133
 #: src/dialogs/BirthDataDialog.cpp:179 src/dialogs/BrushDialog.cpp:176
 #: src/dialogs/ConfigurationDialog.cpp:110 src/dialogs/ExportDialog.cpp:79
 #: src/dialogs/PenDialog.cpp:165 src/dialogs/PlanetFilterDialog.cpp:110
@@ -5327,7 +5326,7 @@ msgstr "Mantreswar"
 msgid "Edit Aliases"
 msgstr ""
 
-#: src/dialogs/AtlasAliasDialog.cpp:71 src/dialogs/AtlasEditDialog.cpp:125
+#: src/dialogs/AtlasAliasDialog.cpp:71 src/dialogs/AtlasEditDialog.cpp:124
 msgid "Aliases"
 msgstr ""
 
@@ -5337,18 +5336,18 @@ msgid "Add Entry"
 msgstr "Add Country"
 
 #: src/dialogs/AtlasAliasDialog.cpp:85 src/dialogs/AtlasAliasDialog.cpp:157
-#: src/dialogs/AtlasDialog.cpp:391
+#: src/dialogs/AtlasDialog.cpp:418
 #, fuzzy
 msgid "Edit Entry"
 msgstr "Entry"
 
-#: src/dialogs/AtlasAliasDialog.cpp:87 src/dialogs/AtlasDialog.cpp:393
+#: src/dialogs/AtlasAliasDialog.cpp:87 src/dialogs/AtlasDialog.cpp:420
 #, fuzzy
 msgid "Delete Entry"
 msgstr "Delete Country"
 
-#: src/dialogs/AtlasAliasDialog.cpp:95 src/dialogs/AtlasDialog.cpp:401
-#: src/dialogs/AtlasEditDialog.cpp:136 src/dialogs/AtlasImportDialog.cpp:75
+#: src/dialogs/AtlasAliasDialog.cpp:95 src/dialogs/AtlasDialog.cpp:428
+#: src/dialogs/AtlasEditDialog.cpp:135 src/dialogs/AtlasImportDialog.cpp:75
 #: src/dialogs/BirthDataDialog.cpp:186 src/dialogs/BrushDialog.cpp:179
 #: src/dialogs/ConfigurationDialog.cpp:113 src/dialogs/ExportDialog.cpp:81
 #: src/dialogs/PenDialog.cpp:168 src/dialogs/PlanetFilterDialog.cpp:113
@@ -5361,187 +5360,184 @@ msgstr "Cancel"
 msgid "Alias"
 msgstr ""
 
-#: src/dialogs/AtlasConflet.cpp:72
+#: src/dialogs/AtlasConflet.cpp:71
 #, fuzzy
 msgid "Database File"
 msgstr "Save File"
 
-#: src/dialogs/AtlasConflet.cpp:74 src/dialogs/AtlasConflet.cpp:83
+#: src/dialogs/AtlasConflet.cpp:73 src/dialogs/AtlasConflet.cpp:82
 #: src/dialogs/EphemerisConflet.cpp:126
 msgid "Choose ..."
 msgstr "Choose ..."
 
-#: src/dialogs/AtlasConflet.cpp:78 src/dialogs/AtlasConflet.cpp:87
-#: src/dialogs/AtlasConflet.cpp:197
+#: src/dialogs/AtlasConflet.cpp:77 src/dialogs/AtlasConflet.cpp:86
+#: src/dialogs/AtlasConflet.cpp:177
 #, fuzzy
 msgid "Status"
 msgstr "State"
 
-#: src/dialogs/AtlasConflet.cpp:81
+#: src/dialogs/AtlasConflet.cpp:80
 msgid "Database  Import"
 msgstr ""
 
-#: src/dialogs/AtlasConflet.cpp:90
+#: src/dialogs/AtlasConflet.cpp:89
 #, fuzzy
 msgid "Start Import"
 msgstr "Start Date"
 
-#: src/dialogs/AtlasConflet.cpp:94
-msgid "Manage Favourite Countries"
-msgstr ""
-
-#: src/dialogs/AtlasConflet.cpp:102
-msgid "Change Countries ..."
-msgstr ""
-
-#: src/dialogs/AtlasConflet.cpp:153
+#: src/dialogs/AtlasConflet.cpp:134
 msgid "Database error"
 msgstr ""
 
-#: src/dialogs/AtlasConflet.cpp:167
+#: src/dialogs/AtlasConflet.cpp:148
 #, fuzzy
 msgid "Select database file"
 msgstr "Select Dasas"
 
-#: src/dialogs/AtlasConflet.cpp:201
+#: src/dialogs/AtlasConflet.cpp:181
 msgid "File not found"
 msgstr ""
 
-#: src/dialogs/AtlasConflet.cpp:206
+#: src/dialogs/AtlasConflet.cpp:186
 msgid "File not readable"
 msgstr ""
 
-#: src/dialogs/AtlasConflet.cpp:211
+#: src/dialogs/AtlasConflet.cpp:191
 msgid "File size zero"
 msgstr ""
 
-#: src/dialogs/AtlasConflet.cpp:214
+#: src/dialogs/AtlasConflet.cpp:194
 msgid "Ok"
 msgstr ""
 
-#: src/dialogs/AtlasConflet.cpp:228
+#: src/dialogs/AtlasConflet.cpp:208
 msgid "Select import file"
 msgstr ""
 
-#: src/dialogs/AtlasConflet.cpp:253
+#: src/dialogs/AtlasConflet.cpp:233
 msgid "Import was successfull"
 msgstr ""
 
-#: src/dialogs/AtlasConflet.cpp:257
+#: src/dialogs/AtlasConflet.cpp:237
 msgid "Import was canceled"
 msgstr ""
 
-#: src/dialogs/AtlasConflet.cpp:262
+#: src/dialogs/AtlasConflet.cpp:242
 msgid "Import had errors"
 msgstr ""
 
-#: src/dialogs/AtlasConflet.cpp:331
-msgid "Choose Favourite Countries"
-msgstr ""
-
-#: src/dialogs/AtlasDialog.cpp:114
+#: src/dialogs/AtlasDialog.cpp:120
 msgid "First Time Import of Atlas Data"
 msgstr ""
 
-#: src/dialogs/AtlasDialog.cpp:236 src/dialogs/AtlasDialog.cpp:284
-#: src/dialogs/AtlasDialog.cpp:345 src/dialogs/AtlasEditDialog.cpp:88
+#: src/dialogs/AtlasDialog.cpp:259 src/dialogs/AtlasDialog.cpp:307
+#: src/dialogs/AtlasDialog.cpp:372 src/dialogs/AtlasEditDialog.cpp:87
 msgid "Country"
 msgstr "Country"
 
-#: src/dialogs/AtlasDialog.cpp:239
+#: src/dialogs/AtlasDialog.cpp:262
 #, fuzzy
 msgid "Admin Division"
 msgstr "Division"
 
-#: src/dialogs/AtlasDialog.cpp:282
+#: src/dialogs/AtlasDialog.cpp:305
 msgid ""
 "\"*\" or \"%\" can be used for multiple character wildcards, \"?\" or \"_\" "
 "for single character wildcards"
 msgstr ""
 
-#: src/dialogs/AtlasDialog.cpp:295
+#: src/dialogs/AtlasDialog.cpp:319
+#, fuzzy
+msgid "Configure Favourite Countries"
+msgstr "Set Filter"
+
+#: src/dialogs/AtlasDialog.cpp:322
 msgid "Key Field"
 msgstr ""
 
-#: src/dialogs/AtlasDialog.cpp:299 src/dialogs/AtlasDialog.cpp:333
-#: src/dialogs/AtlasEditDialog.cpp:84
+#: src/dialogs/AtlasDialog.cpp:326 src/dialogs/AtlasDialog.cpp:360
+#: src/dialogs/AtlasEditDialog.cpp:83
 #, fuzzy
 msgid "ASCII Name"
 msgstr "Sign Names"
 
-#: src/dialogs/AtlasDialog.cpp:300
+#: src/dialogs/AtlasDialog.cpp:327
 #, fuzzy
 msgid "Alias Name"
 msgstr "Sign Names"
 
-#: src/dialogs/AtlasDialog.cpp:357 src/dialogs/AtlasEditDialog.cpp:95
+#: src/dialogs/AtlasDialog.cpp:384 src/dialogs/AtlasEditDialog.cpp:94
 msgid "Admin Code"
 msgstr ""
 
-#: src/dialogs/AtlasDialog.cpp:363 src/dialogs/AtlasEditDialog.cpp:121
+#: src/dialogs/AtlasDialog.cpp:390 src/dialogs/AtlasEditDialog.cpp:120
 #, fuzzy
 msgid "TZ Hours"
 msgstr "Hours"
 
-#: src/dialogs/AtlasDialog.cpp:369 src/dialogs/AtlasEditDialog.cpp:102
+#: src/dialogs/AtlasDialog.cpp:396 src/dialogs/AtlasEditDialog.cpp:101
 #, fuzzy
 msgid "Population"
 msgstr "గణితము"
 
-#: src/dialogs/AtlasDialog.cpp:375
+#: src/dialogs/AtlasDialog.cpp:402
 msgid "Internal ID"
 msgstr ""
 
-#: src/dialogs/AtlasDialog.cpp:381
+#: src/dialogs/AtlasDialog.cpp:408
 #, fuzzy
 msgid "Alias Names"
 msgstr "Sign Names"
 
-#: src/dialogs/AtlasDialog.cpp:387 src/dialogs/StyleManagerDialog.cpp:74
+#: src/dialogs/AtlasDialog.cpp:414 src/dialogs/StyleManagerDialog.cpp:74
 msgid "Actions"
 msgstr "Actions"
 
-#: src/dialogs/AtlasDialog.cpp:389 src/dialogs/StyleManagerDialog.cpp:185
+#: src/dialogs/AtlasDialog.cpp:416 src/dialogs/StyleManagerDialog.cpp:185
 #, fuzzy
 msgid "New Entry"
 msgstr "Entry"
 
-#: src/dialogs/AtlasDialog.cpp:513
+#: src/dialogs/AtlasDialog.cpp:543
 #, fuzzy
 msgid "All Countries"
 msgstr "Add Country"
 
-#: src/dialogs/AtlasDialog.cpp:618
+#: src/dialogs/AtlasDialog.cpp:656
 #, fuzzy, c-format
 msgid "%d entries"
 msgstr "%d Entries match"
 
-#: src/dialogs/AtlasDialog.cpp:619
+#: src/dialogs/AtlasDialog.cpp:657
 #, fuzzy
 msgid "No match"
 msgstr "Match"
 
-#: src/dialogs/AtlasDialog.cpp:756 src/dialogs/AtlasDialog.cpp:759
+#: src/dialogs/AtlasDialog.cpp:800 src/dialogs/AtlasDialog.cpp:803
 #: src/dialogs/YogaEditorPanel.cpp:580
 #, fuzzy
 msgid "Copy of"
 msgstr "నఖలు"
 
-#: src/dialogs/AtlasDialog.cpp:805
+#: src/dialogs/AtlasDialog.cpp:849
 #, fuzzy, c-format
 msgid "Delete %s?"
 msgstr "Delete"
 
-#: src/dialogs/AtlasEditDialog.cpp:74
+#: src/dialogs/AtlasDialog.cpp:877
+msgid "Choose Favourite Countries"
+msgstr ""
+
+#: src/dialogs/AtlasEditDialog.cpp:73
 msgid "Edit Atlas Entry"
 msgstr ""
 
-#: src/dialogs/AtlasEditDialog.cpp:76 src/dialogs/BrushDialog.cpp:136
+#: src/dialogs/AtlasEditDialog.cpp:75 src/dialogs/BrushDialog.cpp:136
 #: src/dialogs/PenDialog.cpp:128
 msgid "Attributes"
 msgstr ""
 
-#: src/dialogs/AtlasEditDialog.cpp:127
+#: src/dialogs/AtlasEditDialog.cpp:126
 msgid "Edit Aliases ..."
 msgstr ""
 
@@ -5604,7 +5600,7 @@ msgstr "సంపత్"
 msgid "Select Builtin Ayanamsa"
 msgstr "Western Ayanamsa"
 
-#: src/dialogs/BardiagramConflet.cpp:193 src/dialogs/ChartConflet.cpp:148
+#: src/dialogs/BardiagramConflet.cpp:193 src/dialogs/ChartConflet.cpp:145
 #, fuzzy
 msgid "Planet Style"
 msgstr "Planets in Bhavas"
@@ -5644,7 +5640,7 @@ msgstr "Corner Radius"
 
 #: src/dialogs/BardiagramConflet.cpp:233 src/dialogs/BasedataConflet.cpp:87
 #: src/dialogs/ChartColorConflet.cpp:174 src/dialogs/ChartColorConflet.cpp:199
-#: src/dialogs/ChartColorConflet.cpp:224 src/dialogs/ChartPreviewPanel.cpp:278
+#: src/dialogs/ChartColorConflet.cpp:224 src/dialogs/ChartPreviewPanel.cpp:277
 #: src/dialogs/PlanetConflet.cpp:148 src/dialogs/PlanetPropertyConflet.cpp:165
 #: src/dialogs/TableStyleConflet.cpp:164
 #: src/dialogs/UranianAspectConflet.cpp:173
@@ -5901,80 +5897,80 @@ msgstr "Line Style"
 msgid "Houses"
 msgstr "Houses"
 
-#: src/dialogs/ChartConflet.cpp:130
+#: src/dialogs/ChartConflet.cpp:127
 #, fuzzy
 msgid "General Configuration"
 msgstr "Save Configuration"
 
-#: src/dialogs/ChartConflet.cpp:134 src/dialogs/PrintoutConflet.cpp:130
+#: src/dialogs/ChartConflet.cpp:131 src/dialogs/PrintoutConflet.cpp:130
 #: src/gui/MenuProvider.cpp:655 src/gui/MenuProvider.cpp:734
 msgid "Geometry"
 msgstr ""
 
-#: src/dialogs/ChartConflet.cpp:141 src/dialogs/PrintoutConflet.cpp:138
+#: src/dialogs/ChartConflet.cpp:138 src/dialogs/PrintoutConflet.cpp:138
 #: src/gui/MenuProvider.cpp:649 src/gui/MenuProvider.cpp:767
 msgid "Skin"
 msgstr "Skin"
 
-#: src/dialogs/ChartConflet.cpp:151 src/dialogs/PlanetConflet.cpp:92
+#: src/dialogs/ChartConflet.cpp:148 src/dialogs/PlanetConflet.cpp:92
 #: src/dialogs/PlanetPropertyConflet.cpp:93
 #: src/dialogs/PlanetPropertyConflet.cpp:158
 #, fuzzy
 msgid "Short Text"
 msgstr "Save Text"
 
-#: src/dialogs/ChartConflet.cpp:152 src/dialogs/PlanetConflet.cpp:93
+#: src/dialogs/ChartConflet.cpp:149 src/dialogs/PlanetConflet.cpp:93
 #: src/dialogs/PlanetPropertyConflet.cpp:94
 #: src/dialogs/PlanetPropertyConflet.cpp:159
 #, fuzzy
 msgid "Medium Text"
 msgstr "Medium"
 
-#: src/dialogs/ChartConflet.cpp:153 src/dialogs/PlanetConflet.cpp:94
+#: src/dialogs/ChartConflet.cpp:150 src/dialogs/PlanetConflet.cpp:94
 #: src/dialogs/PlanetPropertyConflet.cpp:95
 #: src/dialogs/PlanetPropertyConflet.cpp:160
 #, fuzzy
 msgid "Long Text"
 msgstr "Save Text"
 
-#: src/dialogs/ChartConflet.cpp:159 src/dialogs/FontConflet.cpp:139
+#: src/dialogs/ChartConflet.cpp:156 src/dialogs/FontConflet.cpp:139
 #, fuzzy
 msgid "Font Size"
 msgstr "Horizontal Size"
 
-#: src/dialogs/ChartConflet.cpp:163
+#: src/dialogs/ChartConflet.cpp:160
 #, fuzzy
 msgid "Retrogression Style"
 msgstr "Show Retrogression (R)"
 
-#: src/dialogs/ChartConflet.cpp:166 src/dialogs/ChartOptionsUranian.cpp:78
+#: src/dialogs/ChartConflet.cpp:163 src/dialogs/ChartOptionsUranian.cpp:78
 #: src/dialogs/ChartOptionsVarga.cpp:95
 msgid "Nothing"
 msgstr "Nothing"
 
-#: src/dialogs/ChartConflet.cpp:168
+#: src/dialogs/ChartConflet.cpp:165
 #, fuzzy
 msgid "Planet+R"
 msgstr "Planet"
 
-#: src/dialogs/ChartConflet.cpp:169
+#: src/dialogs/ChartConflet.cpp:166
 #, fuzzy
 msgid "(Planet)"
 msgstr "Planet"
 
-#: src/dialogs/ChartConflet.cpp:174
+#: src/dialogs/ChartConflet.cpp:171
 msgid "Behavior on Mouseover"
 msgstr ""
 
-#: src/dialogs/ChartConflet.cpp:176
+#: src/dialogs/ChartConflet.cpp:173
 msgid "Highlight"
 msgstr ""
 
-#: src/dialogs/ChartConflet.cpp:180
+#: src/dialogs/ChartConflet.cpp:177
 msgid "Zoom"
 msgstr "Zoom"
 
-#: src/dialogs/ChartConflet.cpp:184 src/dialogs/UranianConflet.cpp:194
+#: src/dialogs/ChartConflet.cpp:181 src/dialogs/UranianConflet.cpp:194
 msgid "%"
 msgstr ""
 
@@ -6244,7 +6240,7 @@ msgstr "Use Colors for Planet Symbols"
 msgid "House Numbers"
 msgstr "House System"
 
-#: src/dialogs/ChartPreviewPanel.cpp:95
+#: src/dialogs/ChartPreviewPanel.cpp:94
 #, fuzzy
 msgid "Show Secondary Chart"
 msgstr "Print Chart"
@@ -6552,7 +6548,7 @@ msgstr ""
 msgid "Choose a directory"
 msgstr "Choose a directory"
 
-#: src/dialogs/ExportDialog.cpp:58 src/widgets/BasicWidget.cpp:1183
+#: src/dialogs/ExportDialog.cpp:58 src/widgets/BasicWidget.cpp:1161
 msgid "Export Picture"
 msgstr "Export Picture"
 
@@ -7085,21 +7081,26 @@ msgstr "Vedic Mode"
 msgid "No parts selected"
 msgstr "No parts selected"
 
-#: src/dialogs/PlanetConflet.cpp:214
+#: src/dialogs/PlanetConflet.cpp:224
 msgid "No part selected"
 msgstr "No part selected"
 
-#: src/dialogs/PlanetConflet.cpp:223
+#: src/dialogs/PlanetConflet.cpp:228
+#, fuzzy
+msgid "Arabic parts deselected"
+msgstr "No parts selected"
+
+#: src/dialogs/PlanetConflet.cpp:237
 #, fuzzy
 msgid "parts selected"
 msgstr "No parts selected"
 
-#: src/dialogs/PlanetConflet.cpp:261
+#: src/dialogs/PlanetConflet.cpp:276
 #, fuzzy
 msgid "No planet groups selected"
 msgstr "No parts selected"
 
-#: src/dialogs/PlanetConflet.cpp:292
+#: src/dialogs/PlanetConflet.cpp:307
 msgid "Choose Arabic Parts"
 msgstr ""
 
@@ -7664,54 +7665,59 @@ msgstr "Order"
 msgid "Show Grid"
 msgstr "Show Arudhas"
 
-#: src/dialogs/ToolbarConflet.cpp:75
+#: src/dialogs/ToolbarConflet.cpp:76
 msgid "Available Items"
 msgstr ""
 
-#: src/dialogs/ToolbarConflet.cpp:86
+#: src/dialogs/ToolbarConflet.cpp:87
 msgid "Move selected item to toolbar"
 msgstr ""
 
-#: src/dialogs/ToolbarConflet.cpp:90
+#: src/dialogs/ToolbarConflet.cpp:91
 msgid "Remove selected item from toolbar"
 msgstr ""
 
-#: src/dialogs/ToolbarConflet.cpp:94
+#: src/dialogs/ToolbarConflet.cpp:95
 msgid "Move selected item up"
 msgstr ""
 
-#: src/dialogs/ToolbarConflet.cpp:98
+#: src/dialogs/ToolbarConflet.cpp:99
 msgid "Move selected item down"
 msgstr ""
 
-#: src/dialogs/ToolbarConflet.cpp:100
+#: src/dialogs/ToolbarConflet.cpp:101
 msgid "Items in Toolbar"
 msgstr "Items in Toolbar"
 
-#: src/dialogs/ToolbarConflet.cpp:107
+#: src/dialogs/ToolbarConflet.cpp:108
 #, fuzzy
 msgid "Toolbar Options"
 msgstr "Chart Options"
 
-#: src/dialogs/ToolbarConflet.cpp:109
+#: src/dialogs/ToolbarConflet.cpp:112
 #, fuzzy
 msgid "Show Tools as"
 msgstr "Show Toolbar"
 
-#: src/dialogs/ToolbarConflet.cpp:113
+#: src/dialogs/ToolbarConflet.cpp:116
 #, fuzzy
 msgid "Icon"
 msgstr "Big Icons"
 
-#: src/dialogs/ToolbarConflet.cpp:114
+#: src/dialogs/ToolbarConflet.cpp:117
 msgid "Text and Icon"
 msgstr ""
 
-#: src/dialogs/ToolbarConflet.cpp:206 src/dialogs/ToolbarConflet.cpp:342
+#: src/dialogs/ToolbarConflet.cpp:122
+#, fuzzy
+msgid "Button Size"
+msgstr "Horizontal Size"
+
+#: src/dialogs/ToolbarConflet.cpp:230 src/dialogs/ToolbarConflet.cpp:366
 msgid "Separator"
 msgstr "Separator"
 
-#: src/dialogs/ToolbarConflet.cpp:309
+#: src/dialogs/ToolbarConflet.cpp:333
 msgid "Item already in toolbar at position"
 msgstr ""
 
@@ -8336,21 +8342,21 @@ msgstr "Rasi Diagram"
 msgid "Pinda Diagram"
 msgstr "Pinda Diagram"
 
-#: src/widgets/BasicWidget.cpp:1059
+#: src/widgets/BasicWidget.cpp:1037
 #, fuzzy
 msgid "Export as Pdf"
 msgstr "Export Picture"
 
-#: src/widgets/BasicWidget.cpp:1142
+#: src/widgets/BasicWidget.cpp:1120
 #, fuzzy
 msgid "Image exported to clipboard"
 msgstr "Text exported to %s"
 
-#: src/widgets/BasicWidget.cpp:1202
+#: src/widgets/BasicWidget.cpp:1180
 msgid "Cannot export image, wrong image extension"
 msgstr ""
 
-#: src/widgets/BasicWidget.cpp:1214
+#: src/widgets/BasicWidget.cpp:1192
 #, fuzzy
 msgid "Image exported to"
 msgstr "Text exported to %s"

@@ -68,18 +68,14 @@ public:
 private:
 
 	void OnChooseDbFile( wxCommandEvent& );
-	//void OnTextChanged( wxCommandEvent& );
 
 	void OnChooseSqlFile( wxCommandEvent& );
+
 	void updateSqlFileStatus();
 
 	void OnStartImport( wxCommandEvent& );
 
-	void OnCountries( wxCommandEvent& );
-	void updateCountryList();
-
 	bool getFileStatus( wxString filename, wxString &message );
-
 
 protected:
 	// begin wxGlade: AtlasConflet::attributes
@@ -90,8 +86,6 @@ protected:
 	wxTextCtrl* text_sqlfile;
 	wxStaticText* text_sqlfilestatus;
 	wxButton* button_startimport;
-	wxListBox* list_countries;
-	wxButton* button_countries;
 	// end wxGlade
 }; // wxGlade: end class
 

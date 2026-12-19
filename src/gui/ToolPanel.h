@@ -141,6 +141,8 @@ private:
 	void addButton( wxToolBar*, const ToolbarCmd& );
 
 	void addTool( wxToolBar*, const CommandId&,  const wxItemKind = wxITEM_NORMAL );
+
+	void setBitmapSize( wxToolBar* );
 };
 
 #endif

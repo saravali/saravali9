@@ -44,14 +44,15 @@
 class AtlasDialog;
 class AtlasGridTable;
 class AtlasLogic;
+class wxBitmapButton;
 class wxButton;
 class wxChoice;
+class wxGrid;
 class wxGridEvent;
 class wxStaticBox;
 class wxStaticText;
 class wxTextCtrl;
 class wxTimer;
-class wxGrid;
 class MultiLineStaticText;
 
 #include <wx/dialog.h>
@@ -59,7 +60,13 @@ class MultiLineStaticText;
 #include "AtlasDao.h"
 #include "bootstrap.h"
 
-enum { ATLASDIALOG_CALLER_APPLICATIONWINDOW, ATLASDIALOG_CALLER_DATADIALOG, ATLASDIALOG_CALLER_DEFAULTLOCATIONPANEL };
+enum class AtlasDialogCallerId
+{
+	None = -1,
+	ApplicationWindow,
+	DataDialog,
+	StandardLocationPanel
+};
 
 /*************************************************//**
 *
@@ -69,7 +76,8 @@ enum { ATLASDIALOG_CALLER_APPLICATIONWINDOW, ATLASDIALOG_CALLER_DATADIALOG, ATLA
 class AtlasDialogWrapper
 {
 public:
-	AtlasDialogWrapper( wxWindow *parent, const int &callerId, wxString searchString = wxEmptyString );
+	AtlasDialogWrapper( wxWindow *parent, const AtlasDialogCallerId &callerId, wxString searchString = wxEmptyString );
+
 	~AtlasDialogWrapper();
 
 	int run();
@@ -77,10 +85,14 @@ public:
 	AtlasEntry *getSelectedEntry();
 
 private:
-	const int callerId;
+
+	const AtlasDialogCallerId callerId = AtlasDialogCallerId::None;
+
 	wxString searchString;
-	wxWindow *parent;
-	AtlasDialog *dialog;
+
+	wxWindow *parent = nullptr;
+
+	AtlasDialog *dialog = nullptr;
 
 };
 
@@ -95,41 +107,63 @@ public:
     // begin wxGlade: AtlasDialog::ids
     // end wxGlade
 
-	AtlasDialog(wxWindow* parent, const int &callerId, wxString searchString = wxEmptyString );
+	AtlasDialog(wxWindow* parent, const AtlasDialogCallerId &callerId, wxString searchString = wxEmptyString );
+
 	~AtlasDialog();
 
 	AtlasEntry &getSelectedEntry() { return selectedEntry; }
 
 private:
 
-	void OnFilterChanged( wxCommandEvent& );
+	void OnFilterChanged( wxCommandEvent& ) { updateFilter(); }
+
 	void OnCellChange( wxGridEvent& );
+
 	void OnCellDClick( wxGridEvent& );
+
 	void OnSelectLabel( wxGridEvent& );
 
 	void OnIdle( wxIdleEvent& );
+
 	void OnAddEntry( wxCommandEvent& );
+
 	void OnEditEntry( wxCommandEvent& );
+
 	void OnDeleteEntry( wxCommandEvent& );
+
+	void OnFavouriteCountries( wxCommandEvent& );
+
 	void OnKeyDown( wxKeyEvent& );
+
 	void OnTimer( class wxTimerEvent& );
 
+	void updateFilter();
+
 	void editEntry();
+
 	void updateFilterMatchLabel( const int& );
+
 	void updateEntryDetails();
+
 	wxString getSelectedCountryISO();
+
 	void updateCountryChoice();
+
 	void checkNews();
 
-	const int callerId;
+	const AtlasDialogCallerId callerId = AtlasDialogCallerId::None;
+
 	const wxString configkey;
 
-	int selectedRow;
+	int selectedRow = 0;
+
 	AtlasEntry selectedEntry;
 
-	AtlasLogic *logic;
-	AtlasGridTable *gridTable;
-	wxTimer *timer;
+	AtlasLogic *logic = nullptr;
+
+	AtlasGridTable *gridTable = nullptr;
+
+	wxTimer *timer = nullptr;
 
 protected:
     // begin wxGlade: AtlasDialog::attributes
@@ -137,6 +171,7 @@ protected:
     wxTextCtrl* filter_edit;
     wxStaticText* label_filtercountry;
     wxChoice* country_choice;
+    wxBitmapButton* button_favourite_countries;
     wxStaticText* label_mode;
     wxChoice* choice_mode;
     wxGrid* locgrid;

@@ -815,7 +815,7 @@ Json::Value CgLabelledAnnulus::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgPlanetRing defined in src/base/geometry.h line 373
+// IN class CgPlanetRing defined in src/base/geometry.h line 347
 void CgPlanetRing::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "nextOuterRadiusDelta" ] )
@@ -901,7 +901,7 @@ void CgPlanetRing::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgPlanetRing defined in src/base/geometry.h line 373
+// OUT class CgPlanetRing defined in src/base/geometry.h line 347
 Json::Value CgPlanetRing::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -929,7 +929,7 @@ Json::Value CgPlanetRing::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgUranianDisk defined in src/base/geometry.h line 405
+// IN class CgUranianDisk defined in src/base/geometry.h line 379
 void CgUranianDisk::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "degreeMarker" ] )
@@ -1055,7 +1055,7 @@ void CgUranianDisk::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgUranianDisk defined in src/base/geometry.h line 405
+// OUT class CgUranianDisk defined in src/base/geometry.h line 379
 Json::Value CgUranianDisk::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -2541,7 +2541,7 @@ Json::Value WidgetSkin::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class YogaConfig defined in src/base/ConfigListItems.h line 145
+// IN class YogaConfig defined in src/base/ConfigListItems.h line 147
 void YogaConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "description" ] )
@@ -2567,7 +2567,7 @@ void YogaConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class YogaConfig defined in src/base/ConfigListItems.h line 145
+// OUT class YogaConfig defined in src/base/ConfigListItems.h line 147
 Json::Value YogaConfig::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -2781,6 +2781,10 @@ void ToolbarConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 	{
 		extractFromJson( v[ "toolbarStyle" ], toolbarStyle, jh ); 
 	}
+	if ( v[ "iconSize" ] )
+	{
+		extractFromJson( v[ "iconSize" ], iconSize, jh ); 
+	}
 }
 
 
@@ -2790,11 +2794,12 @@ Json::Value ToolbarConfig::toJsonValue( JsonHandler &jh ) const
 	Json::Value v;
 	v[ "mainToolbarItems" ] = writeToJson( mainToolbarItems, jh );
 	v[ "toolbarStyle" ] = writeToJson( toolbarStyle, jh );
+	v[ "iconSize" ] = writeToJson( iconSize, jh );
 	return v;
 }
 
 
-// IN class ViewPreferencesConfig defined in src/base/gdiconfig.h line 75
+// IN class ViewPreferencesConfig defined in src/base/gdiconfig.h line 77
 void ViewPreferencesConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "widgetSize" ] )
@@ -2921,6 +2926,22 @@ void ViewPreferencesConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh
 	{
 		extractFromJson( v[ "chartPreviewDivision" ], chartPreviewDivision, jh ); 
 	}
+	if ( v[ "atlasDialogFilterMode" ] )
+	{
+		extractFromJson( v[ "atlasDialogFilterMode" ], atlasDialogFilterMode, jh ); 
+	}
+	if ( v[ "atlasDialogLastSelectedCountry" ] )
+	{
+		extractFromJson( v[ "atlasDialogLastSelectedCountry" ], atlasDialogLastSelectedCountry, jh ); 
+	}
+	if ( v[ "atlasDialogGridColumnSizes" ] )
+	{
+		extractFromJson( v[ "atlasDialogGridColumnSizes" ], atlasDialogGridColumnSizes, jh ); 
+	}
+	if ( v[ "atlasDialogFavouriteCountries" ] )
+	{
+		extractFromJson( v[ "atlasDialogFavouriteCountries" ], atlasDialogFavouriteCountries, jh ); 
+	}
 	if ( v[ "recentFiles" ] )
 	{
 		extractFromJson( v[ "recentFiles" ], recentFiles, jh ); 
@@ -2956,7 +2977,7 @@ void ViewPreferencesConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh
 }
 
 
-// OUT class ViewPreferencesConfig defined in src/base/gdiconfig.h line 75
+// OUT class ViewPreferencesConfig defined in src/base/gdiconfig.h line 77
 Json::Value ViewPreferencesConfig::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -2991,6 +3012,10 @@ Json::Value ViewPreferencesConfig::toJsonValue( JsonHandler &jh ) const
 	v[ "horaTimezone" ] = writeToJson( horaTimezone, jh );
 	v[ "chartPreviewShowTransits" ] = writeToJson( chartPreviewShowTransits, jh );
 	v[ "chartPreviewDivision" ] = writeToJson( chartPreviewDivision, jh );
+	v[ "atlasDialogFilterMode" ] = writeToJson( atlasDialogFilterMode, jh );
+	v[ "atlasDialogLastSelectedCountry" ] = writeToJson( atlasDialogLastSelectedCountry, jh );
+	v[ "atlasDialogGridColumnSizes" ] = writeToJson( atlasDialogGridColumnSizes, jh );
+	v[ "atlasDialogFavouriteCountries" ] = writeToJson( atlasDialogFavouriteCountries, jh );
 	v[ "recentFiles" ] = writeToJson( recentFiles, jh );
 	v[ "defOpenPath" ] = writeToJson( defOpenPath, jh );
 	v[ "defSavePath" ] = writeToJson( defSavePath, jh );
@@ -3003,7 +3028,7 @@ Json::Value ViewPreferencesConfig::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class ViewConfig defined in src/base/gdiconfig.h line 164
+// IN class ViewConfig defined in src/base/gdiconfig.h line 170
 void ViewConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "doHandleResponsiveWidgetEvents" ] )
@@ -3085,7 +3110,7 @@ void ViewConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class ViewConfig defined in src/base/gdiconfig.h line 164
+// OUT class ViewConfig defined in src/base/gdiconfig.h line 170
 Json::Value ViewConfig::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -3112,7 +3137,7 @@ Json::Value ViewConfig::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class FontConfig defined in src/base/gdiconfig.h line 220
+// IN class FontConfig defined in src/base/gdiconfig.h line 226
 void FontConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "standardFontFacename" ] )
@@ -3146,7 +3171,7 @@ void FontConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class FontConfig defined in src/base/gdiconfig.h line 220
+// OUT class FontConfig defined in src/base/gdiconfig.h line 226
 Json::Value FontConfig::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -3161,7 +3186,7 @@ Json::Value FontConfig::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class AtlasConfig defined in src/base/gdiconfig.h line 243
+// IN class AtlasConfig defined in src/base/gdiconfig.h line 249
 void AtlasConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "databaseFile" ] )
@@ -3172,45 +3197,15 @@ void AtlasConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 	{
 		extractFromJson( v[ "sqlFile" ], sqlFile, jh ); 
 	}
-	if ( v[ "favouriteCountries" ] )
-	{
-		extractFromJson( v[ "favouriteCountries" ], favouriteCountries, jh ); 
-	}
-	if ( v[ "filterMode" ] )
-	{
-		extractFromJson( v[ "filterMode" ], filterMode, jh ); 
-	}
-	if ( v[ "lastSelectedCountry" ] )
-	{
-		extractFromJson( v[ "lastSelectedCountry" ], lastSelectedCountry, jh ); 
-	}
-	if ( v[ "gridColumnSizes" ] )
-	{
-		extractFromJson( v[ "gridColumnSizes" ], gridColumnSizes, jh ); 
-	}
-	if ( v[ "filterCaseSensitive" ] )
-	{
-		extractFromJson( v[ "filterCaseSensitive" ], filterCaseSensitive, jh ); 
-	}
-	if ( v[ "cacheSize" ] )
-	{
-		extractFromJson( v[ "cacheSize" ], cacheSize, jh ); 
-	}
 }
 
 
-// OUT class AtlasConfig defined in src/base/gdiconfig.h line 243
+// OUT class AtlasConfig defined in src/base/gdiconfig.h line 249
 Json::Value AtlasConfig::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
 	v[ "databaseFile" ] = writeToJson( databaseFile, jh );
 	v[ "sqlFile" ] = writeToJson( sqlFile, jh );
-	v[ "favouriteCountries" ] = writeToJson( favouriteCountries, jh );
-	v[ "filterMode" ] = writeToJson( filterMode, jh );
-	v[ "lastSelectedCountry" ] = writeToJson( lastSelectedCountry, jh );
-	v[ "gridColumnSizes" ] = writeToJson( gridColumnSizes, jh );
-	v[ "filterCaseSensitive" ] = writeToJson( filterCaseSensitive, jh );
-	v[ "cacheSize" ] = writeToJson( cacheSize, jh );
 	return v;
 }
 

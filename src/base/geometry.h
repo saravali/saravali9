@@ -341,33 +341,7 @@ public:
 
 /*************************************************//**
 *
-* Data structure of planets in western and uranian chart, used in calss PlanetRing.
-*
-	Params
-	------
-	radius: outer radius of the planets
-	innerRadius: connection with the disk (can be larger in case of western chart)
-	rLabels. radius of first role planets
-	markerLength: radius of the markers from disk to the point where the markers get a buckle (in case of corrected lomgitude)
-	nextOuterRadiusDelta: distance from ring radius to next ring radius
-
-	Remark: PlanetRing does not prolabels a degree scale
-
-	Scenarios
-	---------
-	1. All Planets outside a disk (UranianDisk or (unusual) zodiacal signs with no planets inside
-	Condition: rLabels >= radius.
-	 - First set of planets is at rLabels
-	 - Area of next role begins at radius + n * nextOuterRadiusDelta
-	 - Next set of planets rLabels + n * nextOuterRadiusDelta
-	 - innerRadius is UNUSED
-
-	2. First set of planets (radix) inside, other sets (like directions, solar, second partner) outside the disk: Western chart
-	Condition: rLabels < radius
-	 - First set of planets is at rLabels
-	 - Marker lines of first set from innerRadius to rLabels
-	 - Next set of planets at TODO
-	 - Next area of planets at radius + n * nextOuterRadiusDelta
+* Data structure of planets in western and uranian chart, see doc of PlanetRing in gdi folder.
 *
 ******************************************************/
 class CgPlanetRing : public CgLabelledAnnulus 

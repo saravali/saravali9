@@ -154,7 +154,7 @@ wxString resolveCamelNotation( wxString s )
 ***************************************************************/
 const wxString getHouseNumberFormatted( const House &house, const HouseNumberFormat style )
 {
-	assert_valid_enum<House>( house );
+	assert_valid_enum( house );
 	const static char* rnumber[12] =
 	{
 		"I", "II", "III",
@@ -405,6 +405,74 @@ void trimTextFormat( TextFormat &tf, const TextFormat &maxTextFormat )
     default:
     break;
   }
+}
+
+/*****************************************************
+**
+**   getChartConfigId
+**
+******************************************************/
+ChartConfigId getChartConfigId( const WidgetCategory &cat )
+{
+	switch( cat )
+  {
+		case WidgetCategory::WesternChart:
+		case WidgetCategory::WesternChartWidget:
+			return ChartConfigId::Western;
+    break;
+
+		case WidgetCategory::UranianChart:
+		case WidgetCategory::UranianChartWidget:
+    	return ChartConfigId::Uranian;
+    break;
+
+		case WidgetCategory::VargaChart:
+		case WidgetCategory::RasiNavamsaGrid:
+		case WidgetCategory::Varga1Grid:
+		case WidgetCategory::Varga2Grid:
+		case WidgetCategory::Varga3Grid:
+		case WidgetCategory::VargaChartWidget:
+    	return ChartConfigId::Varga;
+    break;
+
+		case WidgetCategory::SarvatobhadraChart:
+		case WidgetCategory::SbcWidget:
+    	return ChartConfigId::Sbc;
+    break;
+
+    default:
+    break;
+  }
+	return ChartConfigId::None;
+}
+	
+
+
+/*****************************************************
+**
+**   getWidgetCategory
+**
+******************************************************/
+WidgetCategory getWidgetCategory( const ChartConfigId &id )
+{
+	switch( id )
+  {
+    case ChartConfigId::Western:
+      return WidgetCategory::WesternChart;
+    break;
+    case ChartConfigId::Uranian:
+      return WidgetCategory::UranianChart;
+    break;
+    case ChartConfigId::Varga:
+      return WidgetCategory::VargaChart;
+    break;
+    case ChartConfigId::Sbc:
+      return WidgetCategory::SarvatobhadraChart;
+    break;
+    default:
+    break;
+  }
+	return WidgetCategory::None;
 }
 
 /**************************************************************

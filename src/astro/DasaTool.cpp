@@ -74,7 +74,7 @@ extern Gdiconfig *gdiconfig;
 wxString DasaTool::getDasaName( const DasaId &dasa )
 {
 	// similar to enum_to_string but with spaces
-	assert_valid_enum<DasaId>( dasa );
+	assert_valid_enum( dasa );
 	static wxString k_dasa_name[enum_count<DasaId>()]  = 
 	{
 		tr( "Vimsottari" ),
@@ -403,7 +403,7 @@ void DasaTool::writeDasaDocumentation( MDocument_ptr doc, Horoscope_ptr horoscop
 	if ( expert )
 	{
 		const DasaId dasaId = expert->getDasaId();
-		assert_valid_enum<DasaId>( dasaId );
+		assert_valid_enum( dasaId );
 		expert->writeDasaHeader( doc, horoscope, dasa );
 
 		if ( dasa )

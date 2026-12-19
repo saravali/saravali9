@@ -31,32 +31,17 @@
 
 ************************************************************************/
 
-#ifndef _ATLASIMPORTER_H
-#define _ATLASIMPORTER_H
+#ifndef _ATLASIMPORTER_H_
+#define _ATLASIMPORTER_H_
+
+#include "constants.h"
 
 #include <wx/string.h>
+#include <atomic>
+#include <mutex>
+#include <thread>
 
-class AtlasImportLifeCycleWorker;
-class AtlasImportWorker;
-class AtlasImportSharedSection;
-
-enum class ThreadStatus
-{ 
-	None = -1,
-	Waiting,
-	Working,
-	Canceled,
-	Finished,
-	Error
-};
-
-enum class ThreadOrder
-{
-	None = -1,
-	Work,
-	Cancel,
-	Exit
-};
+class AtlasDao;
 
 /*************************************************//**
 *
@@ -68,32 +53,73 @@ class AtlasImporter
 public:
 
 	AtlasImporter();
+
 	~AtlasImporter();
 
-	bool isRunning() { return getImportStatus() == ThreadStatus::Working; }
-	bool isCanceled() { return getImportStatus() == ThreadStatus::Canceled;; }
-	bool isFinished() { return getImportStatus() == ThreadStatus::Finished; }
-	bool hasErrors() { return getImportStatus() == ThreadStatus::Error; }
+	ThreadStatus getThreadStatus() const { return a_workerStatus; }
 
-	bool hasNews();
-	void aknowledgeNews();
-	void abort();
-	void run();
+	// cancel import
+	void doCancel() { a_workerHasCancelOrder = true; }
 
-	ThreadStatus getImportStatus();
+	// start import
+	void run() { a_workerHasStartOrder = true; }
 
-	void setImportFile( wxString );
-	void setDatabaseFile( wxString );
+	void setImportFile( const wxString& );
 
-	wxString writeRunStatus();
-	wxString writeErrorStatus();
+	void setDatabaseFile( const wxString& );
+
+	// get description for current status (used by import dialog)
+	wxString getRunStatusDescription() const;
+
+	// get description for error (used by import dialog)
+	wxString getErrorStatusDescrption() const;
 
 protected:
-	AtlasImportSharedSection *sharedSection;
-	AtlasImportLifeCycleWorker *lifeCycleWorker;
-	AtlasImportWorker *importWorker;
+
+	std::thread worker;
+
+	void execWorker();
+
+	void addQueryPart( const wxString& );
+
+	void execQueryBundle();
+
+	std::atomic_bool a_workerHasStartOrder = false;
+
+	std::atomic_bool a_workerHasCancelOrder = false;
+
+	// progress in percent
+	std::atomic_int a_importProgress = 0;
+
+	// current line of sqlfile importer is working on
+	std::atomic_int a_currentLine = 0;
+
+	// needed for progress information
+	std::atomic_int a_totalSqlfileSize = 0;
+
+	// needed for progress information
+	std::atomic_int a_finishedSqlfileSize = 0;
+
+	std::atomic_bool a_doExit = false;
+
+	std::atomic<ThreadStatus> a_workerStatus = ThreadStatus::Waiting;
+
+	std::mutex mutex;
+
+	wxString errorMessage;
+
+	wxString dbfile;
+
+	wxString sqlfile;
+
+	wxString currentQuery;
+
+	AtlasDao *dao = nullptr;
+
+	// current query bundle
+	std::list<wxString> qb;
+
 };
 
-
-#endif
+#endif // _ATLASIMPORTER_H_
 

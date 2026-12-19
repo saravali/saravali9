@@ -40,7 +40,9 @@ struct ChartFieldPattern;
 
 /*************************************************//**
 *
-* 
+*  This ChartElement shows an annulus with items (signs, houses etc). A degree scale can be shown optionally.
+*
+*  The three abstract virtual methods must be implemented (see WesternSigns etc)
 *
 ******************************************************/
 class CeLabelledAnnulus : public ChartElement<CgLabelledAnnulus>

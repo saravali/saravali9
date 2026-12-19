@@ -34,316 +34,19 @@
 #include "AtlasImporter.h"
 
 #include "AtlasDao.h"
+#include "enumserializer.h"
 #include "FileConfig.h"
 #include "logger.h"
-#include "mathbase.h"
 
 #include <wx/filename.h>
-#include <wx/stopwatch.h>
-#include <wx/string.h>
 #include <wx/textfile.h>
-#include <wx/txtstrm.h>
-#include <wx/thread.h>
-#include <wx/wfstream.h>
-#include <wx/zipstrm.h>
 
 #include <format>
 
-#define IMPORT_THREAD_SLEEP_MILLISEC 100
-#define LIFECYCLE_THREAD_SLEEP_MILLISEC 5
-
 #define QUERY_BUNDLESIZE 100
-
 #define THREE_DOTS " ..."
 
-static wxMutex theMutex;
-
-/*************************************************//**
-*
-*
-*
-******************************************************/
-class AtlasImportSharedSection
-{
-public:
-	AtlasImportSharedSection()
-	{
-		init();
-	}
-
-	void init()
-	{
-		threadOrder = ThreadOrder::None;
-		threadStatus = ThreadStatus::Waiting;
-
-		progress = totalSize = readSize = currentLine = 0;
-		errorCount = 0;
-		hasNews = false;
-
-		sqlfile.Clear();
-		dbfile.Clear();
-		errorMessage.Clear();
-	}
-
-	long progress;
-	long totalSize;
-	long readSize;
-	long currentLine;
-	int errorCount;
-	wxString errorMessage;
-
-	ThreadOrder threadOrder;
-	ThreadStatus threadStatus;
-	bool hasNews;
-
-	wxString sqlfile;
-	wxString dbfile;
-};
-
-/*************************************************//**
-*
-* 
-*
-******************************************************/
-class AtlasImportLifeCycleWorker : public wxThread
-{
-public:
-	AtlasImportLifeCycleWorker( AtlasImportSharedSection *sharedSection )
-			: wxThread( wxTHREAD_JOINABLE ),
-			sharedSection( sharedSection )
-	{
-		//SetPriority( WXTHREAD_DEFAULT_PRIORITY );
-		sharedSection->threadStatus = ThreadStatus::Waiting;
-	}
-
-	/*****************************************************
-	**
-	**   AtlasImportLifeCycleWorker   ---   Entry
-	**
-	******************************************************/
-	ExitCode Entry()
-	{
-		while ( true )
-		{
-			Sleep( LIFECYCLE_THREAD_SLEEP_MILLISEC );
-			if ( sharedSection->threadOrder == ThreadOrder::Exit )
-			{
-				infolog << "AtlasImportLifeCycleWorker received interrupt order";
-				dao = new AtlasDao( sharedSection->dbfile );
-				dao->interruptAllQueries();
-				infolog << "AtlasImportLifeCycleWorker: DB operations canceled";
-				delete dao;
-				break;
-			}
-		}
-		return 0;
-	}
-
-private:
-	AtlasImportSharedSection *sharedSection;
-	AtlasDao *dao;
-};
-
-/*************************************************//**
-*
-*
-*
-******************************************************/
-class AtlasImportWorker : public wxThread
-{
-public:
-
-	AtlasImportWorker( AtlasImportSharedSection *sharedSection )
-			: wxThread( wxTHREAD_JOINABLE ),
-			sharedSection( sharedSection )
-	{
-		//SetPriority( WXTHREAD_DEFAULT_PRIORITY );
-		sharedSection->threadStatus = ThreadStatus::Waiting;
-	}
-
-	~AtlasImportWorker()
-	{
-		sharedSection->threadStatus = ThreadStatus::Finished;
-	}
-
-	/*****************************************************
-	**
-	**   AtlasImportWorker   ---   Entry
-	**
-	******************************************************/
-	ExitCode Entry()
-	{
-		sharedSection->threadStatus = ThreadStatus::Waiting;
-
-		while ( sharedSection->threadOrder != ThreadOrder::Exit )
-		{
-			Sleep( IMPORT_THREAD_SLEEP_MILLISEC );
-			if ( sharedSection->threadOrder == ThreadOrder::Work )
-			{
-				TestDestroy();
-				sharedSection->progress = 0;
-				sharedSection->threadOrder = ThreadOrder::None;
-				sharedSection->threadStatus = ThreadStatus::Working;
-				sharedSection->errorCount = 0;
-				totalsize = wxFileName::GetSize( sharedSection->sqlfile ).ToULong();
-				doit();
-
-				// set status to finished if not canceled or error
-				if (  sharedSection->threadStatus == ThreadStatus::Working )
-				{
-					sharedSection->threadStatus = ThreadStatus::Finished;
-				}
-				sharedSection->hasNews = true;
-			}
-		}
-		return 0;
-	}
-
-private:
-
-	/*****************************************************
-	**
-	**   AtlasImportWorker   ---   doit
-	**
-	******************************************************/
-	int doit()
-	{
-		if ( wxFileName::Exists( sharedSection->dbfile ))
-		{
-			FileConfig::get()->backupFile( sharedSection->dbfile );
-			wxRemoveFile( sharedSection->dbfile );
-		}
-
-		dao = new AtlasDao( sharedSection->dbfile );
-		sharedSection->progress = 0;
-		sharedSection->hasNews = true;
-		currentQuery.Clear();
-		qb.clear();
-
-		const int ret = readSqlFile();
-
-		delete dao;
-		return ret;
-	}
-
-	/*****************************************************
-	**
-	**   AtlasImportWorker   ---   readSqlFile
-	**
-	******************************************************/
-	int readSqlFile()
-	{
-		wxString buf;
-		wxTextFile textfile;
-
-		if ( ! textfile.Open( sharedSection->sqlfile, wxConvUTF8 ))
-		{
-			errorlog << "cannot open file filename " << sharedSection->sqlfile;
-			sharedSection->errorCount++;
-			return 1;
-		}
-
-		sharedSection->totalSize = (long)wxFileName::GetSize( sharedSection->sqlfile ).ToULong();
-
-		for ( buf = textfile.GetFirstLine(); ! textfile.Eof(); buf = textfile.GetNextLine())
-		{
-			sharedSection->currentLine++;
-			if ( checkCancelOrExit() ) break;
-			addQueryPart( buf );
-			if ( checkCancelOrExit() ) break;
-		}
-		textfile.Close();
-		if ( qb.size() > 0 ) execQueryBundle();
-		return 0;
-	}
-
-
-	/*****************************************************
-	**
-	**   AtlasImportWorker   ---   addQueryPart
-	**
-	******************************************************/
-	void addQueryPart( wxString buf )
-	{
-		buf = buf.Trim( true ).Trim( false );
-
-		// Comment, skip
-		if ( buf.StartsWith( "--" )) return;
-
-		if ( ! currentQuery.IsEmpty()) currentQuery << " ";
-		currentQuery << buf;
-
-		if ( buf.Find( ';' ) != wxNOT_FOUND )
-		{
-			sharedSection->readSize += buf.Length();
-			sharedSection->readSize += 2;
-			sharedSection->progress = (long)(100.0 * (double)sharedSection->readSize / (double)sharedSection->totalSize);
-			qb.push_back( currentQuery );
-			currentQuery.Clear();
-			if ( qb.size() > 0 &&  ( qb.size() % QUERY_BUNDLESIZE ) == 0 )
-			{
-				execQueryBundle();
-			}
-		}
-	}
-
-	/*****************************************************
-	**
-	**   AtlasImportWorker   ---   execQueryBundle
-	**
-	******************************************************/
-	int execQueryBundle()
-	{
-		int ret = dao->executeQueryBundle( qb, false );
-		if( ret != (int)qb.size())
-		{
-			theMutex.Lock();
-			sharedSection->errorCount++;
-			sharedSection->errorMessage = dao->getLastErrorMessage();
-			sharedSection->threadStatus = ThreadStatus::Error;
-			theMutex.Unlock();
-		}
-		qb.clear();
-		return ret;
-	}
-
-	/*****************************************************
-	**
-	**   AtlasImportWorker   ---   checkCancelOrExit
-	**
-	******************************************************/
-	bool checkCancelOrExit()
-	{
-		if ( sharedSection->threadOrder == ThreadOrder::Exit )
-		{
-			wxRemoveFile( sharedSection->dbfile );
-			sharedSection->threadStatus = ThreadStatus::Finished;
-			return true;
-		}
-		else if ( sharedSection->threadOrder == ThreadOrder::Cancel )
-		{
-			wxRemoveFile( sharedSection->dbfile );
-			sharedSection->threadStatus = ThreadStatus::Canceled;
-			sharedSection->threadOrder = ThreadOrder::None;
-			return true;
-		}
-		else if ( sharedSection->errorCount > 0 )
-		{
-			wxRemoveFile( sharedSection->dbfile );
-			sharedSection->threadStatus = ThreadStatus::Error;
-			sharedSection->threadOrder = ThreadOrder::None;
-			return true;
-		}
-		return false;
-	}
-
-	AtlasImportSharedSection *sharedSection;
-	unsigned long totalsize;
-	AtlasDao *dao;
-	wxString currentQuery;
-	std::list<wxString> qb;
-};
-
+//#define DEBUG_ATLAS_IMPORTER
 
 /*****************************************************
 **
@@ -352,32 +55,12 @@ private:
 ******************************************************/
 AtlasImporter::AtlasImporter()
 {
-	sharedSection = new AtlasImportSharedSection;
-	lifeCycleWorker = new AtlasImportLifeCycleWorker( sharedSection );
-	wxThreadError te1 = lifeCycleWorker->Create();
-	if ( te1 != wxTHREAD_NO_ERROR )
-	{
-		errorlog << "AtlasImporter: create life cycle thread: code " << te1;
-	}
-	wxThreadError te2 = lifeCycleWorker->Run();
-	if ( te2 != wxTHREAD_NO_ERROR )
-	{
-		errorlog << "AtlasImporter: run life cycle thread: code " << te2;
-	}
-	debuglog << "Atlas life cycle thread started";
+#ifdef DEBUG_ATLAS_IMPORTER
+	debuglog << "AtlasImportWorker Constructor";
+#endif
 
-	importWorker = new AtlasImportWorker( sharedSection );
-	wxThreadError te3 = importWorker->Create();
-	if ( te3 != wxTHREAD_NO_ERROR )
-	{
-		errorlog << "AtlasImporter: create import thread: code " << te3;
-	}
-	wxThreadError te4 = importWorker->Run();
-	if ( te4 != wxTHREAD_NO_ERROR )
-	{
-		errorlog << "AtlasImporter: run import thread: code " << te4;
-	}
-	debuglog << "AtlasImportWorker started";
+	dao = new AtlasDao;
+	worker = std::thread( &AtlasImporter::execWorker, this );
 }
 
 /*****************************************************
@@ -387,105 +70,232 @@ AtlasImporter::AtlasImporter()
 ******************************************************/
 AtlasImporter::~AtlasImporter()
 {
-	sharedSection->threadOrder = ThreadOrder::Exit;
-	if ( importWorker->IsRunning())
+	a_doExit = true;
+	worker.join();
+	delete dao;
+}
+
+/*****************************************************
+**
+**   AtlasImporter   ---   execWorker
+**
+******************************************************/
+void AtlasImporter::execWorker()
+{
+	while( ! a_doExit )
 	{
-		debuglog << "AtlasImportDialog destructor waiting for import worker to join ...";
-		wxLongLong starttime = wxGetLocalTimeMillis();
-		importWorker->Wait();
-		wxLongLong duration = wxGetLocalTimeMillis() - starttime;
-		infolog << "Import worker stopped in " << duration.ToLong() << " millisec";
+		if ( a_workerHasStartOrder )
+		{
+			a_workerHasStartOrder = false;
+			a_currentLine = 0;
+			a_workerStatus = ThreadStatus::Working;
+			a_totalSqlfileSize = 0;
+			a_finishedSqlfileSize = 0;
+			a_importProgress = 0;
+
+	#ifdef DEBUG_ATLAS_IMPORTER
+			debuglog << "AtlasImporter::execWorker import started";
+	#endif
+			wxString buf;
+			wxTextFile textfile;
+
+			if ( ! textfile.Open( sqlfile, wxConvUTF8 ))
+			{
+				errorMessage = "Cannot open file " + sqlfile;
+				errorlog << errorMessage;
+				a_workerStatus = ThreadStatus::Error;
+			}
+
+			if ( a_workerStatus == ThreadStatus::Working )
+			{
+				a_totalSqlfileSize = (long)wxFileName::GetSize( sqlfile ).ToULong();
+
+				if ( wxFileName::Exists( dbfile ))
+				{
+					if ( ! FileConfig::get()->backupFile( dbfile ))
+					{
+						errorMessage = "Cannot backup database file " + dbfile;
+						errorlog << errorMessage;
+						a_workerStatus = ThreadStatus::Error;
+					}
+					if ( a_workerStatus == ThreadStatus::Working &&  ! wxRemoveFile( dbfile ))
+					{
+						errorMessage = "Cannot remove database file " + dbfile;
+						errorlog << errorMessage;
+						a_workerStatus = ThreadStatus::Error;
+					}
+				}
+			}
+
+			if ( a_workerStatus == ThreadStatus::Working )
+			{
+				for ( buf = textfile.GetFirstLine(); ! textfile.Eof(); buf = textfile.GetNextLine())
+				{
+					buf = buf.Trim( true ).Trim( false );
+					a_currentLine++;
+
+					if ( a_workerHasCancelOrder || a_doExit )
+					{
+						a_workerStatus = ThreadStatus::Canceled;
+						break;
+					}
+					if ( a_workerStatus == ThreadStatus::Error )
+					{
+						break;
+					}
+					addQueryPart( buf );
+				}
+				textfile.Close();
+			}
+
+			// Process remaining queries
+			if ( a_workerStatus == ThreadStatus::Working && qb.size() > 0 )
+			{
+				execQueryBundle();
+			}
+
+			// Finished, set thread status if still working (i.e. no error, cancel or exit command)
+			if ( a_workerStatus == ThreadStatus::Working )
+			{
+				a_workerStatus = ThreadStatus::Finished;
+			}
+			a_workerHasCancelOrder = false;
+
+			const auto errorStack = dao->getErrorStack();
+			if ( errorStack.size())
+			{
+				errorlog << "AtlasImporter::execWorker import had " << errorStack.size() << " errors.";
+			}
+
+#ifdef DEBUG_ATLAS_IMPORTER
+			debuglog << "AtlasImporter::execWorker import finished, " << a_currentLine
+				<< " lines imported, thread status " << enum_to_string( a_workerStatus ) << ", "
+				<< errorStack.size() << " errors";
+#endif
+		}
 	}
-	delete importWorker;
-
-	delete sharedSection;
-}
-	
-/*****************************************************
-**
-**   AtlasImporter   ---   various
-**
-******************************************************/
-ThreadStatus AtlasImporter::getImportStatus()
-{
-	assert( sharedSection );
-	return sharedSection->threadStatus;
-}
-bool AtlasImporter::hasNews()
-{
-	assert( sharedSection );
-	return sharedSection->hasNews;
-}
-void AtlasImporter::aknowledgeNews()
-{
-	assert( sharedSection );
-	sharedSection->hasNews = false;
-}
-void AtlasImporter::abort()
-{
-	assert( sharedSection );
-	sharedSection->threadOrder = ThreadOrder::Cancel;
-}
-void AtlasImporter::run()
-{
-	assert( sharedSection );
-	sharedSection->threadOrder = ThreadOrder::Work;
-}
-void AtlasImporter::setImportFile( wxString s )
-{
-	assert( sharedSection );
-	theMutex.Lock();
-	sharedSection->sqlfile = s;
-	theMutex.Unlock();
-}
-void AtlasImporter::setDatabaseFile( wxString s )
-{
-	assert( sharedSection );
-	theMutex.Lock();
-	sharedSection->dbfile = s;
-	theMutex.Unlock();
 }
 
 /*****************************************************
 **
-**   AtlasImporter   ---   writeErrorStatus
+**   AtlasImporter   ---   addQueryPart
 **
 ******************************************************/
-wxString AtlasImporter::writeErrorStatus()
+void AtlasImporter::addQueryPart( const wxString &buf )
+{
+	if ( a_workerStatus != ThreadStatus::Working )
+	{
+		const ThreadStatus status = a_workerStatus;
+		errorlog << "AtlasImporter::addQueryPart called with wrong thread status " << enum_to_string( status );
+		return;
+	}
+
+	// Comment, skip
+	if ( buf.StartsWith( "--" )) return;
+
+	if ( ! currentQuery.IsEmpty()) currentQuery << " ";
+	currentQuery << buf;
+
+	if ( buf.Find( ';' ) != wxNOT_FOUND )
+	{
+		a_finishedSqlfileSize += buf.Length();
+		a_finishedSqlfileSize += 2;
+		a_importProgress = (long)(100.0 * (double)a_finishedSqlfileSize / (double)a_totalSqlfileSize );
+		qb.push_back( currentQuery );
+		currentQuery.Clear();
+		if ( qb.size() > 0 &&  ( qb.size() % QUERY_BUNDLESIZE ) == 0 )
+		{
+			execQueryBundle();
+		}
+	}
+}
+
+/*****************************************************
+**
+**   AtlasImporter   ---   execQueryBundle
+**
+******************************************************/
+void AtlasImporter::execQueryBundle()
+{
+	#ifdef DEBUG_ATLAS_IMPORTER
+			debuglog << "AtlasImporter::execQueryBundle size " << qb.size();
+	#endif
+
+	assert( dao );
+	int ret = dao->executeQueryBundle( qb, false );
+	if( ret != (int)qb.size())
+	{
+		a_workerStatus = ThreadStatus::Error;
+		errorMessage = dao->getLastErrorMessage();
+	}
+	qb.clear();
+}
+
+/*****************************************************
+**
+**   AtlasImporter   ---   setImportFile
+**
+******************************************************/
+void AtlasImporter::setImportFile( const wxString &s )
+{
+	std::lock_guard guard( mutex );
+	sqlfile = s;
+}
+
+/*****************************************************
+**
+**   AtlasImporter   ---   setDatabaseFile
+**
+******************************************************/
+void AtlasImporter::setDatabaseFile( const wxString &s )
+{
+	std::lock_guard guard( mutex );
+	dbfile = s;
+}
+
+/*****************************************************
+**
+**   AtlasImporter   ---   getErrorStatusDescrption
+**
+******************************************************/
+wxString AtlasImporter::getErrorStatusDescrption() const
 {
 	wxString s;
-	if ( sharedSection->errorCount > 0 )
+	if ( a_workerStatus == ThreadStatus::Error )
 	{
-			s << "Database filename: " << sharedSection->dbfile << "\n"
-			<< "SQL filename: " << sharedSection->sqlfile << "\n"
-			<< "Error message: " << sharedSection->errorMessage;
+			s << "Database filename: " << dbfile << "\n"
+			<< "SQL filename: " << sqlfile << "\n"
+			<< "Error message: " << errorMessage;
 	}
 	else
 	{
 		s = _( "No error" );
 	}
 
-	debuglog << "AtlasImporter::writeErrorStatus: " << s;
+#ifdef DEBUG_ATLAS_IMPORTER
+	debuglog << "AtlasImporter::getErrorStatusDescrption: " << s;
+#endif
 	return s;
 }
 
 /*****************************************************
 **
-**   AtlasImporter   ---   writeRunStatus
+**   AtlasImporter   ---   getRunStatusDescription
 **
 ******************************************************/
-wxString AtlasImporter::writeRunStatus()
+wxString AtlasImporter::getRunStatusDescription() const
 {
 	wxString label;
-	if ( sharedSection->threadStatus == ThreadStatus::Working )
+	if ( a_workerStatus == ThreadStatus::Working )
 	{
-		if ( sharedSection->progress == 0 )
+		if ( a_importProgress == 0 )
 		{
 			label << tr( "Reading file" ) << THREE_DOTS;
 		}
-		else if ( sharedSection->progress < 99 )
+		else if ( a_importProgress < 99 )
 		{
-			label = std::format( "{}: {}%", tr( "Insert" ), sharedSection->progress );
+			const int p = a_importProgress;
+			label = std::format( "{}: {}%", tr( "Insert" ), p );
 		}
 		else
 		{
@@ -494,4 +304,5 @@ wxString AtlasImporter::writeRunStatus()
 	}
 	return label;
 }
+
 

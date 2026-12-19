@@ -217,7 +217,7 @@ protected:
 	virtual void guiHasChanged() override
 	{
 		const EphemWidgetPage activePage = (EphemWidgetPage)notebook->GetSelection();
-		assert_valid_enum<EphemWidgetPage>( activePage );
+		assert_valid_enum( activePage );
 
 		const bool hasCoordinates = activePage == EphemWidgetPage::Coordinates || activePage == EphemWidgetPage::Graphical;
 		choiceCoordinateType->Enable( hasCoordinates );
@@ -236,7 +236,7 @@ protected:
 	void OnNotebookEvent( wxNotebookEvent& )
 	{
 		const EphemWidgetPage activePage = (EphemWidgetPage)notebook->GetSelection();
-		assert_valid_enum<EphemWidgetPage>( activePage );
+		assert_valid_enum( activePage );
 		debuglog << "OnNotebook " << (int)activePage;
 		guiHasChanged();
 		if ( dirty[activePage] ) updatePage( activePage );
@@ -329,7 +329,7 @@ protected:
 	void OnIdle( wxIdleEvent& )
 	{
 		const EphemWidgetPage activePage = (EphemWidgetPage)notebook->GetSelection();
-		assert_valid_enum<EphemWidgetPage>( activePage );
+		assert_valid_enum( activePage );
 		if ( dirty[activePage] ) updatePage( activePage );
 	}
 

@@ -34,6 +34,11 @@
 #ifndef ATLASEDITDIALOG_H
 #define ATLASEDITDIALOG_H
 
+#include "AtlasDao.h"
+
+#include <wx/dialog.h>
+#include <list>
+
 // begin wxGlade: ::dependencies
 #include <wx/spinctrl.h>
 // end wxGlade
@@ -41,10 +46,6 @@
 // begin wxGlade: ::extracode
 // end wxGlade
 
-#include <wx/dialog.h>
-#include <list>
-
-#include <AtlasLogic.h>
 
 class wxButton;
 class wxChoice;
@@ -68,7 +69,7 @@ public:
     // begin wxGlade: AtlasEditDialog::ids
     // end wxGlade
 
-	AtlasEditDialog(wxWindow* parent, AtlasLogic *logic, const AtlasEntry entry );
+	AtlasEditDialog( wxWindow* parent, const AtlasEntry entry );
 
 	~AtlasEditDialog();
 
@@ -76,7 +77,6 @@ public:
 
 private:
 
-	AtlasLogic *logic;
 	AtlasEntry model;
 
 	std::list<TimezoneEntry> tzlist;

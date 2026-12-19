@@ -14,6 +14,8 @@ SRC_DIR = src
 GUI_DIR = src/gui
 RESOURCE_DIR = src/resources
 RESOURCE_TARGET_DIR = $(RELEASE_DIR)/resources
+BINDIR_VCPPD=x64/Debug
+BINDIR_VCPPR=x64/Release
 
 all:
 	cd src; make -f $(MAKEFILE); cd ..
@@ -23,11 +25,23 @@ clean:
 
 # temp wegen timestmap
 # release: all
-release:
-	$(MKDIR) $(RELEASE_DIR)
+release: release_mingwcpp
+
+release_mingwcpp: release_copyfiles
 	cd $(GUI_DIR) && strip $(MAIN_PROG) && cd ..
 	$(RM) $(RELEASE_DIR)/$(MAIN_PROG)
 	$(CP) $(GUI_DIR)/$(MAIN_PROG) $(RELEASE_DIR)
+
+release_vcppd: release_copyfiles
+	$(RM) $(RELEASE_DIR)/$(MAIN_PROG)
+	$(CP) $(BINDIR_VCPPD)/$(MAIN_PROG) $(RELEASE_DIR)
+
+release_vcpp: release_copyfiles
+	$(RM) $(RELEASE_DIR)/$(MAIN_PROG)
+	$(CP) $(BINDIR_VCPPR)/$(MAIN_PROG) $(RELEASE_DIR)
+
+release_copyfiles:
+	$(MKDIR) $(RELEASE_DIR)
 	#
 	# resource dir
 	$(RMR) $(RESOURCE_TARGET_DIR)	
@@ -69,5 +83,6 @@ release:
 		$(MKDIR) $(RESOURCE_TARGET_DIR)/po/$$LANG; \
 		$(CP) po/$$LANG.gmo $(RESOURCE_TARGET_DIR)/po/$$LANG/saravali9.mo; \
 	done
+
 
 

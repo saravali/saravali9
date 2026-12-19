@@ -66,7 +66,7 @@ char SymbolProvider::getSignCode( const Sign &id, const int &capricornSymbol ) c
 char SymbolProvider::getPlanetCode( const PlanetId &id, const int &uranusSymbol, const int &plutoSymbol ) const
 {
 	if ( id == PlanetId::None || id == PlanetId::Error ) return SYMBOL_CODE_ERROR;
-	assert_valid_enum<PlanetId>( id );
+	assert_valid_enum( id );
 
 #ifdef DEBUG_SYMBOLPROVIDER
 	debuglog << " SymbolProvider::getPlanetCode " << id;

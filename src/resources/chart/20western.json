@@ -4,86 +4,86 @@
             "name": "Default chart with rotated sign symbols",
             "extends": "Default Western Chart",
             "Signs": {
-							"rotateLabels": true
-						}
-				},
+                "rotateLabels": true
+            }
+        },
         {
             "name": "Default chart with sign names in short text",
             "extends": "Default Western Chart",
             "Signs": {
-							"useSymbols": false,
-							"textLength": "Short"
-						}
-				},
+                "useSymbols": false,
+                "textLength": "Short"
+            }
+        },
         {
             "name": "Default chart with sign names in long text",
             "extends": "Default Western Chart",
             "Signs": {
-							"useSymbols": false,
-							"textLength": "Long",
-							"rotateLabels": true
-						}
-				},
+                "useSymbols": false,
+                "textLength": "Long",
+                "rotateLabels": true
+            }
+        },
         {
             "name": "All planets outside",
             "extends": "Default Western Chart",
             "WesternPlanetRing": {
-							"radius": 92,
-							"innerRadius": 50,
-							"rLabels": 100
-						}
-				},
+                "radius": 92,
+                "innerRadius": 50,
+                "rLabels": 100
+            }
+        },
         {
             "name": "New default/ alternative degree scale",
             "extends": "Default Western Chart",
             "Signs": {
-							"degreeMarker": {
-								"radius" : 92,
-								"wDegree1" : -1,
-								"wDegree5" : -2,
-								"wDegree10" : -3,
-								"show10DegreeFrame" : true
-							}
-						}
-				},
+                "degreeMarker": {
+                    "radius": 92,
+                    "wDegree1": -1,
+                    "wDegree5": -2,
+                    "wDegree10": -3,
+                    "show10DegreeFrame": true
+                }
+            }
+        },
         {
             "name": "Big Signs",
             "WesternPlanetRing": {
-							"radius": 92,
-							"innerRadius": 69,
-							"rLabels": 60
-						},
+                "radius": 92,
+                "innerRadius": 69,
+                "rLabels": 60
+            },
             "Signs": {
-							"radius": 92,
-							"innerRadius": 69,
-							"rLabels": 82,
-							"degreeMarkerCfg": {
-									"radius": 69
-							},
-							"rotateLabels": true,
-							"useSymbols": true,
-							"labelSize": 200
-						},
+                "radius": 92,
+                "innerRadius": 69,
+                "rLabels": 82,
+                "degreeMarkerCfg": {
+                    "radius": 69
+                },
+                "rotateLabels": true,
+                "useSymbols": true,
+                "labelSize": 200
+            },
             "Aspects": {
-							"radius": 40
+                "radius": 40
             },
             "Angles": {
-							"radius": 100,
-							"innerRadius": 40,
-							"rLabels": 95
+                "radius": 100,
+                "innerRadius": 40,
+                "rLabels": 95
             },
-						"Houses": {
-							"radius": 69,
-							"innerRadius": 40,
-							"rLabels": 45
-						}
-				},
+            "Houses": {
+                "radius": 69,
+                "innerRadius": 40,
+                "rLabels": 45
+            }
+        },
         {
             "name": "Large Aspects",
             "extends": "Default Western Chart",
             "WesternPlanetRing": {
-							"rLabels": 65
-						},
+                "rLabels": 65
+            },
             "Aspects": {
                 "radius": 79
             }

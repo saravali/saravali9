@@ -38,241 +38,13 @@
 #include "logger.h"
 #include "mathbase.h"
 
-#include <wx/timer.h>
-#include <wx/thread.h>
-
 extern Gdiconfig *gdiconfig;
 
 #define COUNT_THREAD_SLEEP_MILLISEC 50
 #define FETCH_THREAD_SLEEP_MILLISEC 50
 #define LIFECYCLE_THREAD_SLEEP_MILLISEC 5
 
-//#define DEB_ATLAS_LOGIC
-
-static wxMutex theMutex;
-
-/*************************************************//**
-*
-*
-*
-******************************************************/
-class AtlasLogicSharedSection
-{
-public:
-	AtlasLogicSharedSection()
-	{
-		init();
-	}
-
-	void init()
-	{
-		countHasNews = countHasOrder = false;
-		fetchHasNews = fetchHasOrder = false;
-		count = 0;
-		fetchOffset = 0;
-		fetchIsWorking = false;
-		doExit = false;
-	}
-
-	bool countHasNews;
-	bool countHasOrder;
-	int count;
-
-	bool fetchHasNews;
-	bool fetchHasOrder;
-	bool fetchIsWorking;
-	int fetchOffset;
-
-	bool doExit;
-};
-
-/*************************************************//**
-*
-*
-*
-******************************************************/
-class AtlasLogicWorker : public wxThread
-{
-public:
-
-	AtlasLogicWorker( AtlasLogic *logic )
-		: wxThread( wxTHREAD_JOINABLE  ),
-			logic( logic )
-	{
-		this->sharedSection = logic->sharedSection;
-		assert( sharedSection );
-		this->dao = new AtlasDao();
-		//SetPriority( WXTHREAD_DEFAULT_PRIORITY );
-	}
-
-	~AtlasLogicWorker() {
-		delete this->dao;
-	}
-
-protected:
-	AtlasLogic *logic;
-
-	AtlasLogicSharedSection *sharedSection;
-	AtlasDao *dao;
-};
-
-/*************************************************//**
-*
-*   Worker for grid table entry calculation
-*
-******************************************************/
-class AtlasLogicFetchWorker : public AtlasLogicWorker
-{
-public:
-	AtlasLogicFetchWorker( AtlasLogic *logic ) : AtlasLogicWorker( logic ) {}
-
-	/*****************************************************
-	**
-	**   AtlasLogicFetchWorker   ---   Entry
-	**
-	******************************************************/
-	ExitCode Entry()
-	{
-		while ( sharedSection->doExit == false )
-		{
-			Sleep( FETCH_THREAD_SLEEP_MILLISEC );
-			if ( sharedSection->fetchHasOrder )
-			{
-				sharedSection->fetchIsWorking = true;
-#ifdef DEB_ATLAS_LOGIC
-				debuglog << "AtlasLogicFetchWorker: location fetch started, filter " << logic->filter
-					<< " country " << logic->country << " mode " << logic->mode << " offset " <<  sharedSection->fetchOffset;
-				wxLongLong starttime = wxGetLocalTimeMillis();
-#endif
-
-				sharedSection->fetchHasOrder = false;
-				logic->resetEntries();
-
-				std::vector<AtlasEntry> l = dao->getEntries( logic->filter, logic->country, logic->mode,
-					ATLAS_MAX_GRID_ELEMENTS, sharedSection->fetchOffset );
-
-				if ( l.size() > 0 )
-				{
-					theMutex.Lock();
-					for ( uint i = 0; i < l.size(); i++ )
-					{
-						l[i].country = logic->getCountryName( l[i].country_code );
-						l[i].admin = logic->getAdminName( l[i].country_code, l[i].admin1_code );
-
-						logic->entries[i] = new AtlasEntry( l[i] );
-					}
-#ifdef DEB_ATLAS_LOGIC
-					wxLongLong duration = wxGetLocalTimeMillis() - starttime;
-					debuglog << "AtlasLogicFetchWorker: location fetch finished, " << l.size() << " results in "
-						<< duration.ToLong() << " millisec";
-#endif
-
-					if ( sharedSection->fetchHasOrder )
-					{
-						// filter conditions have changed meanwhile: do not write results
-						warnlog << "AtlasLogicFetchWorker has new order before finishing request";
-					}
-					else
-					{
-						sharedSection->fetchHasNews = true;
-						sharedSection->fetchIsWorking = false;
-					}
-					theMutex.Unlock();
-				}
-			}
-		}
-		return 0;
-	}
-};
-
-/*************************************************//**
-*
-*   Worker for calculation of the number of matching records
-*
-******************************************************/
-class AtlasLogicCountWorker : public AtlasLogicWorker
-{
-public:
-	AtlasLogicCountWorker( AtlasLogic *logic ) : AtlasLogicWorker( logic ) {}
-
-	/*****************************************************
-	**
-	**   AtlasLogicCountWorker   ---   Entry
-	**
-	******************************************************/
-	ExitCode Entry()
-	{
-		while ( sharedSection->doExit == false )
-		{
-			Sleep( COUNT_THREAD_SLEEP_MILLISEC );
-			if ( sharedSection->countHasOrder )
-			{
-#ifdef DEB_ATLAS_LOGIC
-				debuglog << "AtlasLogicCountWorker: location count started, filter " << logic->filter
-					<< " country " << logic->country << " mode " << logic->mode;
-				wxLongLong starttime = wxGetLocalTimeMillis();
-#endif
-				sharedSection->countHasOrder = false;
-				int c = dao->getMatchCount( logic->filter, logic->country, logic->mode );
-
-				if ( sharedSection->countHasOrder )
-				{
-					// new order arrived, filter conditions have changed meanwhile: do not write results
-					warnlog << "AtlasLogicCountWorker has new order before finishing request";
-				}
-				else
-				{
-					theMutex.Lock();
-					sharedSection->countHasNews = true;
-					sharedSection->count = c;
-					theMutex.Unlock();
-#ifdef DEB_ATLAS_LOGIC
-					wxLongLong duration = wxGetLocalTimeMillis() - starttime;
-					debuglog << "AtlasLogicCountWorker: Location count finished, " << c << " results in "
-						<< duration.ToLong() << " millisec";
-#endif
-				}
-			}
-		}
-		return 0;
-	}
-};
-
-/*************************************************//**
-*
-* 
-*
-******************************************************/
-class AtlasLogicLifeCycleWorker : public AtlasLogicWorker
-{
-public:
-	AtlasLogicLifeCycleWorker( AtlasLogic *logic ) : AtlasLogicWorker( logic ) {}
-
-	/*****************************************************
-	**
-	**   AtlasLogicLifeCycleWorker   ---   Entry
-	**
-	******************************************************/
-	ExitCode Entry()
-	{
-		while ( true )
-		{
-			Sleep( LIFECYCLE_THREAD_SLEEP_MILLISEC );
-			if ( sharedSection->doExit )
-			{
-#ifdef DEB_ATLAS_LOGIC
-				debuglog << "AtlasLogicLifeCycleWorker received interrupt order";
-#endif
-				dao->interruptAllQueries();
-#ifdef DEB_ATLAS_LOGIC
-				infolog << "AtlasLogicLifeCycleWorker: DB operations canceled";
-#endif
-				break;
-			}
-		}
-		return 0;
-	}
-};
+//#define DEBUG_ATLAS_LOGIC
 
 /*****************************************************
 **
@@ -282,61 +54,12 @@ public:
 AtlasLogic::AtlasLogic( const bool runWorkerThreads )
 {
 	dao = new AtlasDao();
-	for ( int i = 0; i < ATLAS_MAX_GRID_ELEMENTS; i++ ) entries[i] = 0;
-
-	sharedSection = 0;
-	fetchWorker = 0;
-	countWorker = 0;
-	lifeCycleWorker = 0;
 
 	if ( runWorkerThreads )
 	{
-		sharedSection = new AtlasLogicSharedSection;
-
-		lifeCycleWorker = new AtlasLogicLifeCycleWorker( this );
-		wxThreadError te1 = lifeCycleWorker->Create();
-		if ( te1 != wxTHREAD_NO_ERROR )
-		{
-			errorlog << "AtlasLogic ERROR: cannot create lifeCycleWorker thread, error code " << te1;
-		}
-		wxThreadError te2 = lifeCycleWorker->Run();
-		if ( te2 != wxTHREAD_NO_ERROR )
-		{
-			errorlog << "AtlasLogic ERROR: cannot start lifeCycleWorker thread, error code " << te2;
-		}
-#ifdef DEB_ATLAS_LOGIC
-		debuglog << "AtlasLogicLifeCycleWorker started";
-#endif
-
-		countWorker = new AtlasLogicCountWorker( this );
-		wxThreadError te3 = countWorker->Create();
-		if ( te3 != wxTHREAD_NO_ERROR )
-		{
-			errorlog << "AtlasLogic: cannot create countWorker thread, error code " << te1;
-		}
-		wxThreadError te4 = countWorker->Run();
-		if ( te4 != wxTHREAD_NO_ERROR )
-		{
-			errorlog << "AtlasLogic: cannot start countWorker thread, error code " << te2;
-		}
-#ifdef DEB_ATLAS_LOGIC
-		debuglog << "AtlasLogicCountWorker started";
-#endif
-
-		fetchWorker = new AtlasLogicFetchWorker( this );
-		wxThreadError te5 = fetchWorker->Create();
-		if ( te5 != wxTHREAD_NO_ERROR )
-		{
-			errorlog << "AtlasLogic: cannot create fetchWorker thread, error code " << te3;
-		}
-		wxThreadError te6 = fetchWorker->Run();
-		if ( te6 != wxTHREAD_NO_ERROR )
-		{
-			errorlog << "AtlasLogic: cannot start fetchWorker thread, error code " << te4;
-		}
-#ifdef DEB_ATLAS_LOGIC
-		infolog << "AtlasLogicFetchWorker started";
-#endif
+		for ( int i = 0; i < ATLAS_MAX_GRID_ELEMENTS; i++ ) entries[i] = nullptr;
+	  countWorker = std::thread( &AtlasLogic::execCountWorker, this );
+	  fetchWorker = std::thread( &AtlasLogic::execFetchWorker, this );
 	}
 }
 
@@ -347,72 +70,14 @@ AtlasLogic::AtlasLogic( const bool runWorkerThreads )
 ******************************************************/
 AtlasLogic::~AtlasLogic()
 {
-	if (  sharedSection )  sharedSection->doExit = true;
+	a_doExit.store( true );
+	//dao->interruptAllQueries();
 
-	if ( lifeCycleWorker )
-	{
-		if ( lifeCycleWorker->IsRunning())
-		{
-#ifdef DEB_ATLAS_LOGIC
-			debuglog << "AtlasLogic destructor waiting for life cycle worker to join ...";
-			wxLongLong starttime = wxGetLocalTimeMillis();
-#endif
-			lifeCycleWorker->Wait();
-#ifdef DEB_ATLAS_LOGIC
-			wxLongLong duration = wxGetLocalTimeMillis() - starttime;
-			infolog << "Life cycle worker stopped in " << duration.ToLong() << " millisec";
-#endif
-		}
-#ifdef DEB_ATLAS_LOGIC
-		else debuglog << "AtlasLogic destructor: life cycle worker not running";
-#endif
-		delete lifeCycleWorker;
-	}
-
-	if ( countWorker )
-	{
-		if ( countWorker->IsRunning())
-		{
-#ifdef DEB_ATLAS_LOGIC
-			debuglog << "AtlasLogic destructor waiting for count worker to join ...";
-			wxLongLong starttime = wxGetLocalTimeMillis();
-#endif
-			countWorker->Wait();
-#ifdef DEB_ATLAS_LOGIC
-			wxLongLong duration = wxGetLocalTimeMillis() - starttime;
-			infolog << "Count worker stopped in " << duration.ToLong() << " millisec";
-#endif
-		}
-#ifdef DEB_ATLAS_LOGIC
-		else debuglog << "AtlasLogic destructor: count worker not running";
-#endif
-		delete countWorker;
-	}
-
-	if ( fetchWorker )
-	{
-		if ( fetchWorker->IsRunning())
-		{
-#ifdef DEB_ATLAS_LOGIC
-			debuglog << "AtlasLogic destructor waiting for fetch worker to join ...";
-			wxLongLong starttime = wxGetLocalTimeMillis();
-#endif
-			fetchWorker->Wait();
-#ifdef DEB_ATLAS_LOGIC
-			wxLongLong duration = wxGetLocalTimeMillis() - starttime;
-			infolog << "Fetch worker stopped in " << duration.ToLong() << " millisec";
-#endif
-		}
-#ifdef DEB_ATLAS_LOGIC
-		else debuglog << "AtlasLogic destructor: fetch worker not running";
-#endif
-		delete fetchWorker;
-	}
+	countWorker.join();
+	fetchWorker.join();
 
 	// free memory of list elements
 	resetEntries();
-
-	if ( sharedSection ) delete sharedSection;
 	delete dao;
 }
 
@@ -428,7 +93,7 @@ std::list<AtlasCountry> AtlasLogic::getFavouriteCountries( std::vector<wxString>
 
 	if ( countries.size() == 0 )
 	{
-		for( const auto &c : gdiconfig->atlas.favouriteCountries )
+		for( const auto &c : gdiconfig->prefs.atlasDialogFavouriteCountries )
 		{
 			countries.push_back( c );
 		}
@@ -444,26 +109,6 @@ std::list<AtlasCountry> AtlasLogic::getFavouriteCountries( std::vector<wxString>
 	}
 	l.sort( []( const AtlasCountry &c1, const AtlasCountry &c2 ) -> bool { return ( c1.name < c2.name ); } );
 	return l;
-}
-
-/*****************************************************
-**
-**   AtlasLogic   ---   getAllCountries
-**
-******************************************************/
-std::list<AtlasCountry> AtlasLogic::getAllCountries()
-{
-	return dao->getAllCountries();
-}
-
-/*****************************************************
-**
-**   AtlasLogic   ---   getAllTimezones
-**
-******************************************************/
-std::list<TimezoneEntry> AtlasLogic::getAllTimezones()
-{
-	return dao->getAllTimezones();
 }
 
 /*****************************************************
@@ -515,28 +160,6 @@ wxString AtlasLogic::getCountryName( wxString iso )
 
 /*****************************************************
 **
-**   AtlasLogic   ---   getCountryCodeForName
-**
-******************************************************/
-wxString AtlasLogic::getCountryCodeForName( wxString name )
-{
-	if ( name.IsEmpty()) return wxEmptyString;
-	return dao->getCountryCodeForName( name );
-}
-
-/*****************************************************
-**
-**   AtlasLogic   ---   getAdminCodeForCountryAndName
-**
-******************************************************/
-wxString AtlasLogic::getAdminCodeForCountryAndName( wxString country_code, wxString name )
-{
-	if ( name.IsEmpty()) return wxEmptyString;
-	return dao->getAdminCodeForCountryAndName( country_code, name );
-}
-
-/*****************************************************
-**
 **   AtlasLogic   ---   getAdminName
 **
 ******************************************************/
@@ -562,16 +185,6 @@ wxString AtlasLogic::getAdminName( wxString country_code, wxString admin1_code )
 
 /*****************************************************
 **
-**   AtlasLogic   ---   getAllAdminNamesForCountry
-**
-******************************************************/
-std::list<wxString> AtlasLogic::getAllAdminNamesForCountry( const wxString &country_code )
-{
-	return dao->getAllAdminNamesForCountry( country_code );
-}
-
-/*****************************************************
-**
 **   AtlasLogic   ---   resetEntries
 **
 ******************************************************/
@@ -580,7 +193,97 @@ void AtlasLogic::resetEntries()
 	for ( int i = 0; i < ATLAS_MAX_GRID_ELEMENTS; i++ )
 	{
 		if ( entries[i] ) delete entries[i];
-		entries[i] = 0;
+		entries[i] = nullptr;
+	}
+}
+
+/*****************************************************
+**
+**   AtlasLogic   ---   execCountWorker
+**
+******************************************************/
+void AtlasLogic::execCountWorker()
+{
+	//while ( a_doExit.load() == false )
+	while ( a_doExit == false )
+	{
+		std::this_thread::sleep_for( std::chrono::milliseconds( COUNT_THREAD_SLEEP_MILLISEC ));
+		if ( a_countHasOrder )
+		{
+#ifdef DEBUG_ATLAS_LOGIC
+			debuglog << "AtlasLogic::execCountWorker: location count started, filter " << filter
+				<< " country " << country << " mode " << mode;
+			StopWatch sw;
+#endif
+			const int c = dao->getMatchCount( filter, country, mode );
+			a_count = c;
+			a_countHasOrder = false;
+			a_countHasNews = true;
+
+#ifdef DEBUG_ATLAS_LOGIC
+			debuglog << "AtlasLogic::execCountWorker: location count finished, " << c << " results in "
+				<< sw.getElapsedMillisec() << " millisec";
+#endif
+		}
+	}
+}
+
+/*****************************************************
+**
+**   AtlasLogic   ---   execFetchWorker
+**
+******************************************************/
+void AtlasLogic::execFetchWorker()
+{
+	while ( a_doExit.load() == false )
+	{
+		std::this_thread::sleep_for( std::chrono::milliseconds( FETCH_THREAD_SLEEP_MILLISEC ));
+		if ( a_fetchHasOrder )
+		{
+			a_fetchIsWorking = true;
+#ifdef DEBUG_ATLAS_LOGIC
+			debuglog << "AtlasLogicFetchWorker: location fetch started, filter " << filter
+				<< " country " << country << " mode " << mode << " offset " <<  a_fetchOffset;
+			StopWatch sw;
+#endif
+
+
+			std::vector<AtlasEntry> l = dao->getEntries( filter, country, mode,
+				ATLAS_MAX_GRID_ELEMENTS, a_fetchOffset.load() );
+
+			if ( l.size() > 0 )
+			{
+				for ( uint i = 0; i < l.size(); i++ )
+				{
+					l[i].country = getCountryName( l[i].country_code );
+					l[i].admin = getAdminName( l[i].country_code, l[i].admin1_code );
+				}
+
+				// update entries
+				std::lock_guard guard( mutex );
+				resetEntries();
+				for ( uint i = 0; i < l.size(); i++ )
+				{
+					entries[i] = new AtlasEntry( l[i] );
+				}
+#ifdef DEBUG_ATLAS_LOGIC
+				debuglog << "AtlasLogicFetchWorker: location fetch finished, " << l.size() << " results in "
+					<< sw.getElapsedMillisec() << " millisec";
+#endif
+
+			}
+			else
+			{
+#ifdef DEBUG_ATLAS_LOGIC
+				debuglog << "AtlasLogicFetchWorker: location fetch finished, no results";
+#endif
+				std::lock_guard guard( mutex );
+				resetEntries();
+			}
+			a_fetchIsWorking = false;
+			a_fetchHasOrder = false;
+			a_fetchHasNews = true;
+		}
 	}
 }
 
@@ -591,13 +294,10 @@ void AtlasLogic::resetEntries()
 ******************************************************/
 void AtlasLogic::updateFilter()
 {
-	theMutex.Lock();
 	resetEntries();
 
-	assert( sharedSection );
-	sharedSection->countHasOrder = true;
-	sharedSection->fetchHasOrder = true;
-	theMutex.Unlock();
+	a_countHasOrder = true;
+	a_fetchHasOrder = true;
 }
 
 /*****************************************************
@@ -607,14 +307,16 @@ void AtlasLogic::updateFilter()
 ******************************************************/
 void AtlasLogic::setFilterConditions( wxString f, wxString c, const int& m )
 {
+#ifdef DEBUG_ATLAS_LOGIC
+	debuglog << "AtlasLogic::setFilterConditions filter " << f << " country " << c << " mode " << m;
+#endif
 	filter = f.Trim( true ).Trim( false );
 	filter.Replace( "*", "%" );
 	filter.Replace( "?", "_" );
 	country = c;
 	mode = m;
 
-	assert( sharedSection );
-	sharedSection->fetchOffset = 0;
+	a_fetchOffset = 0;
 	updateFilter();
 }
 
@@ -625,28 +327,29 @@ void AtlasLogic::setFilterConditions( wxString f, wxString c, const int& m )
 ******************************************************/
 AtlasEntry *AtlasLogic::getEntryByRowId( const int &rowid )
 {
-	assert( sharedSection );
-
-	theMutex.Lock();
+#ifdef DEBUG_ATLAS_LOGIC
+			debuglog << "AtlasLogic::getEntryByRowId rowid " << rowid << " ATLAS_MAX_GRID_ELEMENTS " << ATLAS_MAX_GRID_ELEMENTS
+				<< " a_fetchHasOrder " << std::boolalpha << a_fetchHasOrder << " a_fetchIsWorking " << a_fetchIsWorking;
+#endif
 	for ( int i = 0; i < ATLAS_MAX_GRID_ELEMENTS; i++ )
 	{
-		if ( entries[i] != 0 && entries[i]->rowid == rowid )
+		if ( entries[i] != nullptr && entries[i]->rowid == rowid )
 		{
-			theMutex.Unlock();
 			return entries[i];
 		}
 	}
-	theMutex.Unlock();
-
-	if ( rowid > 0 && ! sharedSection->fetchHasOrder && ! sharedSection->fetchIsWorking )
+/*
+	// TODO was macht der? kann a_fetchIsWorking raus?
+	// TODO resetEntries is falsch hier, das wird doch pro row ausgeführt.
+	if ( rowid > 0 && ! a_fetchHasOrder && ! a_fetchIsWorking )
 	{
-		theMutex.Lock();
+		std::lock_guard guard( mutex );
 		resetEntries();
-		sharedSection->fetchOffset = std::max( 0, rowid - 15 );
-		sharedSection->fetchHasOrder = true;
-		theMutex.Unlock();
+		a_fetchOffset = std::max( 0, rowid - 15 );
+		a_fetchHasOrder = true;
 	}
-	return 0;
+	*/
+	return nullptr;
 }
 
 /*****************************************************
@@ -660,33 +363,6 @@ AtlasEntry AtlasLogic::getFullEntry( const int &featureid )
 	entry.country = getCountryName( entry.country_code );
 	entry.admin = getAdminName( entry.country_code, entry.admin1_code );
 	return entry;
-}
-
-bool AtlasLogic::countHasNews()
-{
-	assert( sharedSection );
-	return sharedSection->countHasNews;
-}
-int AtlasLogic::getCount()
-{
-	assert( sharedSection );
-	return sharedSection->count;
-}
-void AtlasLogic::aknowledgeCountHasNews()
-{
-	assert( sharedSection );
-	sharedSection->countHasNews = false;
-}
-
-bool AtlasLogic::fetchHasNews()
-{
-	assert( sharedSection );
-	return sharedSection->fetchHasNews;
-}
-void AtlasLogic::aknowledgeFetchHasNews()
-{
-	assert( sharedSection );
-	sharedSection->fetchHasNews = false;
 }
 
 /*****************************************************
@@ -708,4 +384,5 @@ void AtlasLogic::deleteEntry( const int& id )
 {
 	dao->deleteEntry( id );
 }
+
 

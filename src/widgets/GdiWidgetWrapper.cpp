@@ -33,7 +33,6 @@
 
 #include "GdiWidgetWrapper.h"
 
-#include "CategoryHelper.h"
 #include "ConfigLoaderImpls.h"
 #include "ContextProperties.h"
 #include "enumserializer.h"
@@ -236,7 +235,7 @@ void GdiWidgetWrapper::doPaint( Painter *painter, const MRect &refreshRect )
 	assert( widget );
 	StopWatch sw;
 	const WidgetCategory cat = getWidgetCategory();
-	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( cat );
+	const ChartConfigId chartConfigId = ::getChartConfigId( cat );
 
 	if ( ! layoutValid )
 	{

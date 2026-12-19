@@ -172,7 +172,7 @@ void showMissingEphemDataMessage( wxWindow *parent )
 ******************************************************/
 void doNotShowAgainMessage( wxWindow *parent, const DoNotShowAgainTopic &topic, const wxString &message, const bool repeatPerSession )
 {
-	assert_valid_enum<DoNotShowAgainTopic>( topic );
+	assert_valid_enum( topic );
 
 	// topics are switched off permanently if the user checks the message dialog
 	const bool cfgfound = gdiconfig->prefs.doNotShowAgainTopics.find( topic )

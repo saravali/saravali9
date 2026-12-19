@@ -336,19 +336,19 @@ void SheetSpecLoader::read_single_node( SheetSpec &cfg, const Json::Value &v, Js
 						worker.jsonToObject( *static_cast<SheetItemVargaChartGrid*>( item ), child );
 					break;
 					case SheetItemType::VargaChart:
-						item = new SheetItemChart( WidgetCategory::VargaChart, Viewpoint::Vedic );
+						item = new SheetItemChart(ChartConfigId::Varga, Viewpoint::Vedic );
 						worker.jsonToObject( *static_cast<SheetItemChart*>( item ), child );
 					break;
 					case SheetItemType::SarvatobhadraChart:
-						item = new SheetItemChart( WidgetCategory::SarvatobhadraChart, Viewpoint::Vedic );
+						item = new SheetItemChart(ChartConfigId::Sbc, Viewpoint::Vedic );
 						worker.jsonToObject( *static_cast<SheetItemChart*>( item ), child );
 					break;
 					case SheetItemType::WesternChart:
-						item = new SheetItemChart( WidgetCategory::WesternChart, Viewpoint::Western );
+						item = new SheetItemChart(ChartConfigId::Western, Viewpoint::Western );
 						worker.jsonToObject( *static_cast<SheetItemChart*>( item ), child );
 					break;
 					case SheetItemType::UranianChart:
-						item = new SheetItemChart( WidgetCategory::UranianChart, Viewpoint::Uranian );
+						item = new SheetItemChart(ChartConfigId::Uranian, Viewpoint::Uranian );
 						worker.jsonToObject( *static_cast<SheetItemChart*>( item ), child );
 					break;
 					case SheetItemType::Aspectarium:

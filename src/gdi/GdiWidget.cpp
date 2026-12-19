@@ -34,7 +34,6 @@
 #include "GdiWidget.h"
 
 #include "astroconfig.h"
-#include "CategoryHelper.h"
 #include "ConfigLoaderImpls.h"
 #include "ContextProperties.h"
 #include "enumserializer.h"
@@ -72,7 +71,7 @@ MComplex GdiWidget::doLayout( Painter *painter, const MRect &rect )
 ******************************************************/
 const WidgetSkin &GdiWidget::getSkin() const
 {
-	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( category );
+	const ChartConfigId chartConfigId = ::getChartConfigId( category );
 	const unsigned skin = props->getSkin( chartConfigId );
 	WidgetSkinLoader *loader = WidgetSkinLoader::get();
 
@@ -94,7 +93,7 @@ wxPen GdiWidget::getSkinnedPen() const
 	const WidgetSkin &skin = getSkin();
 
 #ifdef DEBUG_GDIWIDGET 
-	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( category );
+	const ChartConfigId chartConfigId = ::getChartConfigId( category );
 	debuglog << "GdiWidget::getSkinnedPen skin " << props->getSkin( chartConfigId )
 		<< " ok " << skin.pen.IsOk();
 	if ( skin.pen.IsOk() )

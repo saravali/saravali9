@@ -72,7 +72,7 @@ VargaData::VargaData( const Varga &d )
 ******************************************************/
 int VargaExpert::getVargaDivision( const Varga &i )
 {
-  assert_valid_enum<Varga>( i );
+  assert_valid_enum( i );
   return vargaDivisions[(int)i];
 }
 
@@ -191,8 +191,7 @@ std::list<Varga> VargaExpert::getVargaIdList( const VargaGroup &g )
 ******************************************************/
 Sign VargaExpert::calcVarga( const double& l, const Varga &division )
 {
-	//debuglog << "calcVarga division " << (int)division;
-	assert_valid_enum<Varga>( division );
+	assert_valid_enum( division );
 	double len = l;
 	double ret = 0;
 	double basepos, rs;
@@ -383,7 +382,7 @@ Sign VargaExpert::calcVarga( const double& l, const Varga &division )
 	// ret has degree value, so get rasi
 	rasi = getRasi( red_deg( ret ));
 	//debuglog << "rasi " << (int)rasi << " ret " << ret << " varga " << (int)division << " len " << len;
-	assert_valid_enum<Sign>( rasi );
+	assert_valid_enum( rasi );
 	return rasi;
 }
 

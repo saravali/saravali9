@@ -112,8 +112,10 @@ struct TableStyle : public Jsonable
 ******************************************************/
 struct WidgetSkin : public Jsonable
 {
-	// impl in CategoryHelper.cpp
-	WidgetSkin();
+	WidgetSkin()
+	{
+		brush = MBrush( wxColour(), wxBRUSHSTYLE_TRANSPARENT );
+	}
 
 	// json:start
 	wxString name;

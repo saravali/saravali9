@@ -209,18 +209,33 @@ void PlanetConflet::updateUi()
 	check_vedic_names->Enable( ! isSymbol );
 
 	// Step 3: label for Arabic Parts
-  if ( cfg.arabicParts.size() == 0 )
-  {
-    label_arabic_selection->SetLabel( tr( "No part selected" ));
-  }
-  else if ( cfg.arabicParts.size() == 1 )
-  {
-    label_arabic_selection->SetLabel( ArabicPartsConfig::getPlanetName(
-      (PlanetId)(*cfg.arabicParts.begin() + (int)PlanetId::FirstArabic), TextFormat::Long ));
-  }
-  else
-  {
-    label_arabic_selection->SetLabel( std::format( "{} {}", cfg.arabicParts.size(), tr( "parts selected" )));
+	{
+		bool removeArabic = false;
+		for ( const auto &item : cfg.items )
+		{
+			if ( item.first == PlanetId::ArabicParts && ! item.second )
+			{
+				removeArabic = true;
+				break;
+			}
+		}
+		if ( cfg.arabicParts.size() == 0 )
+		{
+			label_arabic_selection->SetLabel( tr( "No part selected" ));
+		}
+		else if ( removeArabic )
+		{
+			label_arabic_selection->SetLabel( tr( "Arabic parts deselected" ));
+		}
+		else if ( cfg.arabicParts.size() == 1 )
+		{
+			label_arabic_selection->SetLabel( ArabicPartsConfig::getPlanetName(
+				(PlanetId)(*cfg.arabicParts.begin() + (int)PlanetId::FirstArabic), TextFormat::Long ));
+		}
+		else
+		{
+			label_arabic_selection->SetLabel( std::format( "{} {}", cfg.arabicParts.size(), tr( "parts selected" )));
+		}
   }
 
 	// Step 4: write preview document
@@ -270,7 +285,7 @@ void PlanetConflet::updateUi()
 ******************************************************/
 void PlanetConflet::OnCheckBox( wxCommandEvent& )
 {
-	//debuglog << "PlanetConflet::OnCheckBox object group size " << cfg.objectGroups.size();;
+	//debuglog << "PlanetConflet::OnCheckBox object group size " << cfg.objectGroups.size();
 	TransferDataFromWindow();
 	guiHasChanged();
 }

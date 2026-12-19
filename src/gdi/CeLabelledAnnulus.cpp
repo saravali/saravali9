@@ -159,6 +159,7 @@ void CeLabelledAnnulus::paint( Painter *painter, const MRect& /*refreshRect*/ )
 	if ( annulus->showOuterFrame ) paintDisk( painter, *annulus );
 	if ( annulus->showInnerFrame ) paintDisk( painter, annulus->innerDisc() );
 
+	debuglog << "CeLabelledAnnulus::drawAnnulusSegment " << annulus->degreeMarkerCfg.show;
 	if ( annulus->degreeMarkerCfg.show )
 	{
 		// TODO raus mit radius

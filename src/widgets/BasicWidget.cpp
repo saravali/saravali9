@@ -33,7 +33,6 @@
 
 #include "BasicWidget.h"
 
-#include "CategoryHelper.h"
 #include "ChartGeometry.h"
 #include "ConfigLoaderImpls.h"
 #include "ContextProperties.h"
@@ -44,6 +43,7 @@
 #include "gdiconfig.h"
 #include "guibase.h"
 #include "Lang.h"
+#include "mathbase.h"
 #include "MenuProvider.h"
 #include "Painter.h"
 #include "ToolPanel.h"
@@ -68,7 +68,7 @@ enum { TOOLTIP_TIMER = wxID_HIGHEST + 1 };
 #define PAINT_EVENT_MEMBUFFER
 #endif
 
-//#define DEBUG_BASICWIDGET
+#define DEBUG_BASICWIDGET
 
 /*****************************************************
 **
@@ -405,7 +405,7 @@ void BasicWidget::dispatchResponsiveEvent()
 	if ( wr.coordinatesChanged )
 	{
 		SendSizeEvent();
-		//Refresh();
+		Refresh();
 	}
 	else if ( wr.doRefresh )
 	{
@@ -449,7 +449,7 @@ void BasicWidget::OnMouseLeftDown( wxMouseEvent& )
 	if ( wr.coordinatesChanged )
 	{
 		SendSizeEvent();
-		Refresh();
+		//Refresh();
 	}
 	else if ( wr.doRefresh )
 	{
@@ -508,10 +508,13 @@ void BasicWidget::OnMouseDoubleClick( wxMouseEvent& )
 **   BasicWidget   ---   OnMouseLeave
 ***
 ***************************************************************/
+#ifdef DEBUG_BASICWIDGET
 void BasicWidget::OnMouseLeave( wxMouseEvent &event )
 {
-#ifdef DEBUG_BASICWIDGET
 	debuglog << "BasicWidget::OnMouseLeave x " << event.GetX() << " y " << event.GetY();
+#else
+void BasicWidget::OnMouseLeave( wxMouseEvent& )
+{
 #endif
 	dragMode = false;
 	mouseInside = false;
@@ -606,7 +609,7 @@ void BasicWidget::doAction( const WidgetAction &action, const int &offset )
 			warnlog << "BasicWidget::doAction no action assigned to id " << (int)action;
 		break;
 	}
-	Refresh();
+	//Refresh();
 }
 
 /**************************************************************
@@ -667,7 +670,7 @@ void BasicWidget::changeZoom()
 void BasicWidget::changeGeometry( const int &offset )
 {
 	ChartGeometryLoader *loader = ChartGeometryLoader::get();
-	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( getWidgetCategory() );
+	const ChartConfigId chartConfigId = ::getChartConfigId( getWidgetCategory() );
 	if ( chartConfigId != ChartConfigId::None )
 	{
 		uint geomid = props->getGeometry( chartConfigId );
@@ -698,7 +701,7 @@ void BasicWidget::changeSkin( const int &offset )
 {
 	const WidgetCategory cat = getWidgetCategory();
 	const uint num_skins = WidgetSkinLoader::get()->getSize();
-	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( cat );
+	const ChartConfigId chartConfigId = ::getChartConfigId( cat );
 	uint skin = props->getSkin( chartConfigId );
 
 #ifdef DEBUG_BASICWIDGET
@@ -785,7 +788,7 @@ void BasicWidget::OnPaint( wxPaintEvent& )
 	GetViewStart( &vx, &vy );
 	const MRect r = MRect( refreshRect ).translate( vx, vy );
 #ifdef DEBUG_BASICWIDGET
-	debuglog << "BasicWidget::createPainter -- REFRESHRECT: " << r << " vx " << vx << " vy " << vy;
+	debuglog << "BasicWidget::OnPaint -- REFRESHRECT: " << r << " vx " << vx << " vy " << vy;
 #endif
 
 #ifdef PAINT_EVENT_MEMBUFFER
@@ -814,7 +817,7 @@ void BasicWidget::OnCommand( wxCommandEvent &event )
 {
 	bool datachanged = false;
 	bool finished = false;
-	const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( getWidgetCategory() );
+	const ChartConfigId chartConfigId = ::getChartConfigId( getWidgetCategory() );
 
 	const CommandId command = (CommandId)event.GetId();
 #ifdef DEBUG_BASICWIDGET
@@ -912,7 +915,7 @@ void BasicWidget::OnCommand( wxCommandEvent &event )
 			// chart geometry
 			if ( command >= CommandId::ChartGeom && command <= CommandId::ChartGeomLast )
 			{
-				const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( getWidgetCategory() );
+				const ChartConfigId chartConfigId = ::getChartConfigId( getWidgetCategory() );
 				const std::vector<std::pair<uint,wxString>> ids
 					= ChartGeometryLoader::get()->getAllIdsAndNames( chartConfigId );
 

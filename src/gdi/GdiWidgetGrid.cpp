@@ -34,7 +34,6 @@
 #include "GdiWidgetGrid.h"
 
 #include "astroconfig.h"
-#include "CategoryHelper.h"
 #include "ConfigLoaderImpls.h"
 #include "ContextProperties.h"
 #include "logger.h"
@@ -660,7 +659,7 @@ const WidgetSkin &GdiWidgetGrid::getSkin() const
 	WidgetSkinLoader *loader = WidgetSkinLoader::get();
 	if ( widgets.size() > 0 )
 	{
-		const ChartConfigId chartConfigId = CategoryHelper::getChartConfigId( widgets.front()->getWidgetCategory() );
+		const ChartConfigId chartConfigId = ::getChartConfigId( widgets.front()->getWidgetCategory() );
 		return loader->getConfig( props->getSkin( chartConfigId ));
 		//return loader->getConfig( props->getSkin( widgets.front()->getWidgetCategory() ));
 	}

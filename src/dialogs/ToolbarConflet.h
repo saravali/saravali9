@@ -102,6 +102,8 @@ protected:
 	wxListCtrl* list2;
 	wxStaticText* label_toolstyle;
 	wxChoice* choice_toolstyle;
+	wxStaticText* label_buttonsize;
+	wxChoice* choice_buttonsize;
 	// end wxGlade
 }; // wxGlade: end class
 

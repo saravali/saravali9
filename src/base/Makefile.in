@@ -121,18 +121,17 @@ am_libsaravali_base_a_OBJECTS = ArabicPartBase.$(OBJEXT) \
 	AspectConfig.$(OBJEXT) astroconfig.$(OBJEXT) \
 	AtlasDao.$(OBJEXT) AtlasImporter.$(OBJEXT) \
 	AtlasLogic.$(OBJEXT) BaseDao.$(OBJEXT) Calculator.$(OBJEXT) \
-	CategoryHelper.$(OBJEXT) ChartGeometry.$(OBJEXT) \
-	Commands.$(OBJEXT) ColorConfig.$(OBJEXT) \
-	ConfigListLoader.$(OBJEXT) DateFormatter.$(OBJEXT) \
-	datelocation.$(OBJEXT) enumserializer.$(OBJEXT) \
-	Exporter.$(OBJEXT) FileConfig.$(OBJEXT) Formatter.$(OBJEXT) \
-	FontTool.$(OBJEXT) gdibase.$(OBJEXT) gdiconfig.$(OBJEXT) \
-	HtmlExporter.$(OBJEXT) JsonConverter.$(OBJEXT) \
-	JsonHandler.$(OBJEXT) JsonWorker.$(OBJEXT) jsonstubs.$(OBJEXT) \
-	Lang.$(OBJEXT) LanguageConfig.$(OBJEXT) logger.$(OBJEXT) \
-	mathbase.$(OBJEXT) MDocument.$(OBJEXT) mstring.$(OBJEXT) \
-	MultipleView.$(OBJEXT) Planet.$(OBJEXT) \
-	PrintoutConfig.$(OBJEXT) Sheet.$(OBJEXT) \
+	ChartGeometry.$(OBJEXT) Commands.$(OBJEXT) \
+	ColorConfig.$(OBJEXT) ConfigListLoader.$(OBJEXT) \
+	DateFormatter.$(OBJEXT) datelocation.$(OBJEXT) \
+	enumserializer.$(OBJEXT) Exporter.$(OBJEXT) \
+	FileConfig.$(OBJEXT) Formatter.$(OBJEXT) FontTool.$(OBJEXT) \
+	gdibase.$(OBJEXT) gdiconfig.$(OBJEXT) HtmlExporter.$(OBJEXT) \
+	JsonConverter.$(OBJEXT) JsonHandler.$(OBJEXT) \
+	JsonWorker.$(OBJEXT) jsonstubs.$(OBJEXT) Lang.$(OBJEXT) \
+	LanguageConfig.$(OBJEXT) logger.$(OBJEXT) mathbase.$(OBJEXT) \
+	MDocument.$(OBJEXT) mstring.$(OBJEXT) MultipleView.$(OBJEXT) \
+	Planet.$(OBJEXT) PrintoutConfig.$(OBJEXT) Sheet.$(OBJEXT) \
 	SymbolProvider.$(OBJEXT) Table.$(OBJEXT) TableStyle.$(OBJEXT) \
 	Viewpoint.$(OBJEXT) YdlExpression.$(OBJEXT) YdlLexer.$(OBJEXT) \
 	YdlLexer.$(OBJEXT) YdlParser.$(OBJEXT) YdlParser.$(OBJEXT) \
@@ -157,25 +156,25 @@ am__depfiles_remade = ./$(DEPDIR)/ArabicPartBase.Po \
 	./$(DEPDIR)/AspectConfig.Po ./$(DEPDIR)/AtlasDao.Po \
 	./$(DEPDIR)/AtlasImporter.Po ./$(DEPDIR)/AtlasLogic.Po \
 	./$(DEPDIR)/BaseDao.Po ./$(DEPDIR)/Calculator.Po \
-	./$(DEPDIR)/CategoryHelper.Po ./$(DEPDIR)/ChartGeometry.Po \
-	./$(DEPDIR)/ColorConfig.Po ./$(DEPDIR)/Commands.Po \
-	./$(DEPDIR)/ConfigListLoader.Po ./$(DEPDIR)/DateFormatter.Po \
-	./$(DEPDIR)/Exporter.Po ./$(DEPDIR)/FileConfig.Po \
-	./$(DEPDIR)/FontTool.Po ./$(DEPDIR)/Formatter.Po \
-	./$(DEPDIR)/HtmlExporter.Po ./$(DEPDIR)/JsonConverter.Po \
-	./$(DEPDIR)/JsonHandler.Po ./$(DEPDIR)/JsonWorker.Po \
-	./$(DEPDIR)/Lang.Po ./$(DEPDIR)/LanguageConfig.Po \
-	./$(DEPDIR)/MDocument.Po ./$(DEPDIR)/MultipleView.Po \
-	./$(DEPDIR)/Planet.Po ./$(DEPDIR)/PrintoutConfig.Po \
-	./$(DEPDIR)/Sheet.Po ./$(DEPDIR)/SymbolProvider.Po \
-	./$(DEPDIR)/Table.Po ./$(DEPDIR)/TableStyle.Po \
-	./$(DEPDIR)/Viewpoint.Po ./$(DEPDIR)/YdlExpression.Po \
-	./$(DEPDIR)/YdlLexer.Po ./$(DEPDIR)/YdlParser.Po \
-	./$(DEPDIR)/YogaConfig.Po ./$(DEPDIR)/astroconfig.Po \
-	./$(DEPDIR)/datelocation.Po ./$(DEPDIR)/enumserializer.Po \
-	./$(DEPDIR)/gdibase.Po ./$(DEPDIR)/gdiconfig.Po \
-	./$(DEPDIR)/jsonstubs.Po ./$(DEPDIR)/logger.Po \
-	./$(DEPDIR)/mathbase.Po ./$(DEPDIR)/mstring.Po
+	./$(DEPDIR)/ChartGeometry.Po ./$(DEPDIR)/ColorConfig.Po \
+	./$(DEPDIR)/Commands.Po ./$(DEPDIR)/ConfigListLoader.Po \
+	./$(DEPDIR)/DateFormatter.Po ./$(DEPDIR)/Exporter.Po \
+	./$(DEPDIR)/FileConfig.Po ./$(DEPDIR)/FontTool.Po \
+	./$(DEPDIR)/Formatter.Po ./$(DEPDIR)/HtmlExporter.Po \
+	./$(DEPDIR)/JsonConverter.Po ./$(DEPDIR)/JsonHandler.Po \
+	./$(DEPDIR)/JsonWorker.Po ./$(DEPDIR)/Lang.Po \
+	./$(DEPDIR)/LanguageConfig.Po ./$(DEPDIR)/MDocument.Po \
+	./$(DEPDIR)/MultipleView.Po ./$(DEPDIR)/Planet.Po \
+	./$(DEPDIR)/PrintoutConfig.Po ./$(DEPDIR)/Sheet.Po \
+	./$(DEPDIR)/SymbolProvider.Po ./$(DEPDIR)/Table.Po \
+	./$(DEPDIR)/TableStyle.Po ./$(DEPDIR)/Viewpoint.Po \
+	./$(DEPDIR)/YdlExpression.Po ./$(DEPDIR)/YdlLexer.Po \
+	./$(DEPDIR)/YdlParser.Po ./$(DEPDIR)/YogaConfig.Po \
+	./$(DEPDIR)/astroconfig.Po ./$(DEPDIR)/datelocation.Po \
+	./$(DEPDIR)/enumserializer.Po ./$(DEPDIR)/gdibase.Po \
+	./$(DEPDIR)/gdiconfig.Po ./$(DEPDIR)/jsonstubs.Po \
+	./$(DEPDIR)/logger.Po ./$(DEPDIR)/mathbase.Po \
+	./$(DEPDIR)/mstring.Po
 am__mv = mv -f
 CXXCOMPILE = $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) \
 	$(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS)
@@ -414,8 +413,6 @@ libsaravali_base_a_SOURCES = \
 	bootstrap.h \
 	Calculator.cpp \
 	Calculator.h \
-	CategoryHelper.cpp \
-	CategoryHelper.h \
 	ChartConfig.h \
 	ChartGeometry.cpp \
 	ChartGeometry.h \
@@ -548,7 +545,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/AtlasLogic.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/BaseDao.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/Calculator.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/CategoryHelper.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/ChartGeometry.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/ColorConfig.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/Commands.Po@am__quote@ # am--include-marker
@@ -761,7 +757,6 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/AtlasLogic.Po
 	-rm -f ./$(DEPDIR)/BaseDao.Po
 	-rm -f ./$(DEPDIR)/Calculator.Po
-	-rm -f ./$(DEPDIR)/CategoryHelper.Po
 	-rm -f ./$(DEPDIR)/ChartGeometry.Po
 	-rm -f ./$(DEPDIR)/ColorConfig.Po
 	-rm -f ./$(DEPDIR)/Commands.Po
@@ -851,7 +846,6 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/AtlasLogic.Po
 	-rm -f ./$(DEPDIR)/BaseDao.Po
 	-rm -f ./$(DEPDIR)/Calculator.Po
-	-rm -f ./$(DEPDIR)/CategoryHelper.Po
 	-rm -f ./$(DEPDIR)/ChartGeometry.Po
 	-rm -f ./$(DEPDIR)/ColorConfig.Po
 	-rm -f ./$(DEPDIR)/Commands.Po

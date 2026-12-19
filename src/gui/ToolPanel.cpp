@@ -54,6 +54,8 @@
 
 extern Gdiconfig *gdiconfig;
 
+#define DEBUG_TOOLPANEL
+
 /*****************************************************
 **
 **   ToolbarFactory   ---    Constructor
@@ -188,18 +190,16 @@ wxToolBar *ToolbarFactory::createToolbar( wxWindow *parent, const ToolbarWidgetI
 		},
 	};
 	wxToolBar *toolbar = new wxToolBar( parent, TOOLBAR_ID );
-	//toolbar->SetToolBitmapSize( wxSize( 24, 24 ));
-
-	//toolbar->SetAcceleratorTable( wxNullAcceleratorTable );
-	toolbar->SetAcceleratorTable( CommandHandler::get()->getAcceleratorTable( AcceleratorTableId::Minimal ));
-
+	setBitmapSize( toolbar );
 
 	const auto &cfg = tbconfig.find( tbId );
 	assert( cfg != tbconfig.end());
 
 	for( const auto &item : cfg->second )
 	{
+#ifdef DEBUG_TOOLPANEL
 		debuglog << "ToolbarFactory::createToolbar item " << (int)item;
+#endif
 		switch( item )
 		{
 			using enum ToolbarCmd;
@@ -432,6 +432,31 @@ wxToolBar *ToolbarFactory::createToolbar( wxWindow *parent, const ToolbarWidgetI
 
 /*****************************************************
 **
+**   ToolbarFactory   ---    setBitmapSize
+**
+******************************************************/
+void ToolbarFactory::setBitmapSize( wxToolBar *toolbar )
+{
+#ifdef DEBUG_TOOLPANEL
+	debuglog << "ToolbarFactory::setBitmapSize icon size " << gdiconfig->toolbar.iconSize;
+#endif
+	switch( gdiconfig->toolbar.iconSize )
+	{
+		case IconSize::Small:
+			toolbar->SetToolBitmapSize( wxSize( 16, 16 ));
+		break;
+		case IconSize::Large:
+			toolbar->SetToolBitmapSize( wxSize( 32, 32 ));
+		break;
+
+		default:
+			toolbar->SetToolBitmapSize( wxSize( 24, 24 ));
+		break;
+	}
+}
+
+/*****************************************************
+**
 **   ToolbarFactory   ---    addButton
 **
 ******************************************************/
@@ -498,21 +523,10 @@ void ToolbarFactory::addButton( wxToolBar *toolbar, const ToolbarCmd &tbcmd )
 	}
 	else
 	{
-		struct MyBmpButton : public wxControl
-		{
-			MyBmpButton( wxWindow *parent, const int &cmdId, MCommand *command ) : wxControl( parent, cmdId )
-			{
-				wxBitmapButton *button = new wxBitmapButton( this, cmdId, ImageProvider::get()->getBitmapBundle( command->bmpId ));
-				button->SetToolTip( command->text );
-
-				wxSizer *sizer = new wxBoxSizer( wxHORIZONTAL );
-				sizer->Add( button, 0, wxEXPAND|wxALL, 3 );
-
-				SetSizer( sizer );
-				Layout();
-			}
-		};
-		toolbar->AddControl( new MyBmpButton( toolbar, (int)commandId, command ), command->text );
+		wxBitmapButton *button = new wxBitmapButton( toolbar, (int)commandId,
+			ImageProvider::get()->getBitmap( command->bmpId, IconSize::Small ));
+		button->SetToolTip( command->text );
+		toolbar->AddControl( button );
 	}
 }
 
@@ -651,7 +665,7 @@ void ToolbarFactory::populateMainToolbar( wxToolBar *tb )
 {
 	assert( tb );
 	tb->ClearTools();
-	//tb->SetToolBitmapSize( wxSize( 24, 24 ));
+	setBitmapSize( tb );
 
 	for( uint i = 0; i < gdiconfig->toolbar.mainToolbarItems.size(); i++ )
 	{

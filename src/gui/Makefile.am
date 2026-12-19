@@ -54,7 +54,7 @@ removeintllinks:
 	if [ -d "$l" ]; then rm -fr "$l"; fi \
 	done
 
-EXTRA_DIST = Makefile.mingw saravali9.rc gui.vcxproj
+EXTRA_DIST = Makefile.mingw saravali9.rc gui.vcxproj gui.rc resource.h
 
 clean: removeintllinks
 	rm -f *.o *~ *.bak *core $(bin_PROGRAMS)

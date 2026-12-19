@@ -128,7 +128,7 @@ bool AtlasImportDialog::run()
 ******************************************************/
 wxString AtlasImportDialog::getErrorMessage()
 {
-	return importer->writeErrorStatus();
+	return importer->getErrorStatusDescrption();
 }
 
 /*****************************************************
@@ -173,25 +173,28 @@ bool AtlasImportDialog::setData( wxString sqlfile, wxString dbfile )
 void AtlasImportDialog::OnTimer( wxTimerEvent& )
 {
 	gauge->Pulse();
+	assert( importer );
 
-	if ( importer->hasErrors())
+	switch( importer->getThreadStatus())
 	{
-		if ( ! close_called ) EndModal( wxID_ABORT );
-		close_called = true;
-	}
-	else if ( importer->isCanceled())
-	{
-		if ( ! close_called ) EndModal( wxID_CANCEL );
-		close_called = true;
-	}
-	else if ( importer->isFinished())
-	{
-		if ( ! close_called ) EndModal( wxID_OK );
-		close_called = true;
-	}
-	else
-	{
-		text_status->SetLabel( importer->writeRunStatus());
+		case ThreadStatus::Error:
+			if ( ! close_called ) EndModal( wxID_ABORT );
+			close_called = true;
+		break;
+
+		case ThreadStatus::Canceled:
+			if ( ! close_called ) EndModal( wxID_CANCEL );
+			close_called = true;
+		break;
+
+		case ThreadStatus::Finished:
+			if ( ! close_called ) EndModal( wxID_OK );
+			close_called = true;
+		break;
+
+		default:
+			text_status->SetLabel( importer->getRunStatusDescription());
+		break;
 	}
 }
 
@@ -212,7 +215,7 @@ void AtlasImportDialog::OnRun( wxCommandEvent& )
 ******************************************************/
 void AtlasImportDialog::OnCancel( wxCommandEvent& )
 {
-	importer->abort();
+	importer->doCancel();
 	if ( ! close_called ) EndModal( wxID_CANCEL );
 	close_called = true;
 }

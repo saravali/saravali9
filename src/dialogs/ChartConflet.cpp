@@ -33,7 +33,6 @@
 
 #include "ChartConflet.h"
 
-#include "CategoryHelper.h"
 #include "ChartGeometry.h"
 #include "ChartOptionsSbc.h"
 #include "ChartOptionsUranian.h"
@@ -259,9 +258,11 @@ void ChartConflet::selectGeomsAndSkins()
 	}
 	choice_geometry->SetSelection( sel );
 
-	choice_skin->SetSelection( cfg->skin );
+	const uint selskin = cfg->skin == UINT_FOR_LAZY_WAITING ? 0 : cfg->skin;
+	choice_skin->SetSelection( selskin );
 #ifdef DEBUG_CHARTCONFLET
-	debuglog << "ChartConflet::selectGeomsAndSkins chartConfigId " << chartConfigId << " geom " << sel << " geom name " << cfg->geomName;
+	debuglog << "ChartConflet::selectGeomsAndSkins chartConfigId " << chartConfigId << " geom " << sel << " geom name " << cfg->geomName
+		<< " skin " << selskin;
 #endif
 }
 

@@ -67,7 +67,7 @@ double getMidpoint( const double &len1, const double &len2 );
 
 /**************************************************************
 ***
-**  Variuos mathematical funtions
+**  Various mathematical funtions
 ***
 ***************************************************************/
 #define ASSERT_VALID_DEGREE( l ) assert( l >= 0 && l < 360 );
@@ -105,6 +105,15 @@ int getNumberDaysInYear( const int &year );
 int getWeekDay( const double &jd );
 
 void trimTextFormat( TextFormat&, const TextFormat &maxTextFormat );
+
+/**************************************************************
+***
+**     convert WidgetCategory to ChartConfigId and vice versa
+***
+***************************************************************/
+ChartConfigId getChartConfigId( const WidgetCategory& );
+
+WidgetCategory getWidgetCategory( const ChartConfigId& );
 
 /**************************************************************
 ***

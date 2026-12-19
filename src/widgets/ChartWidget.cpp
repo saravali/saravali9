@@ -31,12 +31,12 @@
 
 ************************************************************************/
 
-#include "CategoryHelper.h"
 #include "Commands.h"
 #include "enumserializer.h"
 #include "GdiWidgetWrapper.h"
 #include "Horoscope.h"
 #include "HybridChart.h"
+#include "mathbase.h"
 #include "Varga.h"
 #include "WidgetFactory.h"
 
@@ -52,7 +52,7 @@ class SingleChartWidget : public GdiWidgetWrapper
 public:
 
 	SingleChartWidget( wxWindow *parent, ContextProps_ptr props, const ChartConfigId &id, Varga varga = Varga::Rasi )
-		: GdiWidgetWrapper( parent, props, CategoryHelper::getWidgetCategory( id )),
+		: GdiWidgetWrapper( parent, props, ::getWidgetCategory( id )),
 		varga( varga )
 	{
 		debuglog << "Constructor SingleChartWidget ChartConfigId " << id << " varga " << varga;

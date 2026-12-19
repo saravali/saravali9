@@ -48,7 +48,7 @@
 
 #include "ImageProvider_generated.cpp"
 
-//#define DEBUG_IMAGEPROVIDER
+#define DEBUG_IMAGEPROVIDER
 
 /*****************************************************
 **

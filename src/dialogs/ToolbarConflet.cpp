@@ -35,6 +35,7 @@
 
 #include "Commands.h"
 #include "CommonControls.h"
+#include "enumserializer.h"
 #include "guibase.h"
 #include "ImageProvider.h"
 #include "logger.h"
@@ -106,8 +107,10 @@ ToolbarConflet::ToolbarConflet( wxWindow *parent  )
 	sizer_selected2->Add(list2, 1, wxALL|wxEXPAND, 3);
 	wxStaticBoxSizer* sizer_options = new wxStaticBoxSizer(new wxStaticBox(this, wxID_ANY, _("Toolbar Options")), wxHORIZONTAL);
 	sizer_main->Add(sizer_options, 1, wxEXPAND, 0);
+	wxFlexGridSizer* grid_options = new wxFlexGridSizer(2, 2, 0, 0);
+	sizer_options->Add(grid_options, 1, wxEXPAND, 0);
 	label_toolstyle = new wxStaticText(sizer_options->GetStaticBox(), wxID_ANY, _("Show Tools as"));
-	sizer_options->Add(label_toolstyle, 0, wxALIGN_CENTER_VERTICAL|wxALL, 3);
+	grid_options->Add(label_toolstyle, 0, wxALIGN_CENTER_VERTICAL|wxALL, 3);
 	const wxString choice_toolstyle_choices[] = {
 		_("Text"),
 		_("Icon"),
@@ -115,7 +118,12 @@ ToolbarConflet::ToolbarConflet( wxWindow *parent  )
 	};
 	choice_toolstyle = new wxChoice(sizer_options->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize, 3, choice_toolstyle_choices);
 	choice_toolstyle->SetSelection(0);
-	sizer_options->Add(choice_toolstyle, 0, wxALL, 3);
+	grid_options->Add(choice_toolstyle, 0, wxALL, 3);
+	label_buttonsize = new wxStaticText(sizer_options->GetStaticBox(), wxID_ANY, _("Button Size"));
+	grid_options->Add(label_buttonsize, 0, wxALIGN_CENTER_VERTICAL|wxALL, 3);
+	const wxString *choice_buttonsize_choices = NULL;
+	choice_buttonsize = new wxChoice(sizer_options->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize, 0, choice_buttonsize_choices);
+	grid_options->Add(choice_buttonsize, 0, wxALL, 3);
 	
 	sizer_selected2->AddGrowableRow(0);
 	sizer_selected2->AddGrowableCol(0);
@@ -148,6 +156,22 @@ ToolbarConflet::ToolbarConflet( wxWindow *parent  )
 	button_down->SetBitmapLabel( ip->getBitmapBundle( BitmapId::ArrowDown ));
 
 	choice_toolstyle->SetValidator( wxGenericValidator( &cfg.toolbarStyle ));
+
+	choice_buttonsize->Clear();
+
+// toolbar can only be resized unter windows
+#ifdef __WXMSW__
+	for ( auto a : Enum<IconSize>() )	
+	{
+		choice_buttonsize->Append( enum_to_string( a ));
+	}
+	choice_buttonsize->SetValidator( wxGenericValidator( (int*)&cfg.iconSize ));
+#else
+	//choice_buttonsize->Show( false );
+	//label_buttonsize->Show( false );
+	choice_buttonsize->Enable( false );
+	label_buttonsize->Enable( false );
+#endif
 
 	initToolItems();
 	initRightControl();

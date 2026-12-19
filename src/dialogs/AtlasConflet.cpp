@@ -35,7 +35,6 @@
 
 #include "AtlasDao.h"
 #include "AtlasImportDialog.h"
-#include "AtlasLogic.h"
 #include "guibase.h"
 #include "logger.h"
 #include "TextValidator.h"
@@ -55,7 +54,7 @@ extern Gdiconfig *gdiconfig;
 // begin wxGlade: ::extracode
 // end wxGlade
 
-enum { AD_TEXTDBFILE = wxID_HIGHEST + 1, AD_COUNTRIES, AD_CHOOSEDBFILE, AD_TEXTSQLFILE, AD_CHOOSESQLFILE, AD_RUNIMPORT };
+enum { AD_TEXTDBFILE = wxID_HIGHEST + 1, AD_CHOOSEDBFILE, AD_TEXTSQLFILE, AD_CHOOSESQLFILE, AD_RUNIMPORT };
 
 /*****************************************************
 **
@@ -66,7 +65,7 @@ AtlasConflet::AtlasConflet( wxWindow *parent  )
 	: ConfletIncarnation( parent, gdiconfig->atlas )
 {
 	// begin wxGlade: AtlasConflet::AtlasConflet
-	wxFlexGridSizer* sizer_main = new wxFlexGridSizer(1, 2, 0, 0);
+	wxFlexGridSizer* sizer_main = new wxFlexGridSizer(1, 1, 0, 0);
 	wxFlexGridSizer* sizer_left = new wxFlexGridSizer(2, 1, 0, 0);
 	sizer_main->Add(sizer_left, 1, wxALL|wxEXPAND, 3);
 	wxStaticBoxSizer* sizer_db = new wxStaticBoxSizer(new wxStaticBox(this, wxID_ANY, _("Database File")), wxVERTICAL);
@@ -89,21 +88,7 @@ AtlasConflet::AtlasConflet( wxWindow *parent  )
 	sizer_import->Add(text_sqlfilestatus, 1, wxALL, 3);
 	button_startimport = new wxButton(sizer_import->GetStaticBox(), AD_RUNIMPORT, _("Start Import"));
 	sizer_import->Add(button_startimport, 0, wxALL, 3);
-	wxFlexGridSizer* sizer_right = new wxFlexGridSizer(1, 1, 0, 0);
-	sizer_main->Add(sizer_right, 1, wxALL|wxEXPAND, 3);
-	wxStaticBoxSizer* sizer_favcountries = new wxStaticBoxSizer(new wxStaticBox(this, wxID_ANY, _("Manage Favourite Countries")), wxVERTICAL);
-	sizer_right->Add(sizer_favcountries, 1, wxEXPAND, 0);
-	const wxString list_countries_choices[] = {
-		_("dummy"),
-	};
-	list_countries = new wxListBox(sizer_favcountries->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize, 1, list_countries_choices, 0);
-	list_countries->SetMinSize(wxSize(-1, 200));
-	sizer_favcountries->Add(list_countries, 1, wxALL|wxEXPAND, 3);
-	button_countries = new wxButton(sizer_favcountries->GetStaticBox(), AD_COUNTRIES, _("Change Countries ..."));
-	sizer_favcountries->Add(button_countries, 0, wxALIGN_CENTER_HORIZONTAL|wxALL, 3);
 	
-	sizer_right->AddGrowableRow(0);
-	sizer_right->AddGrowableCol(0);
 	sizer_left->AddGrowableCol(0);
 	sizer_main->AddGrowableRow(0);
 	sizer_main->AddGrowableCol(0);
@@ -119,10 +104,6 @@ AtlasConflet::AtlasConflet( wxWindow *parent  )
 
 	Connect( AD_CHOOSESQLFILE, wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AtlasConflet::OnChooseSqlFile ));
 	Connect( AD_RUNIMPORT, wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AtlasConflet::OnStartImport ));
-
-	Connect( AD_COUNTRIES, wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AtlasConflet::OnCountries ));
-
-	updateCountryList();
 }
 
 /*****************************************************
@@ -182,7 +163,6 @@ void AtlasConflet::OnChooseDbFile( wxCommandEvent& )
 void AtlasConflet::restoreDefaults()
 {
 	cfg = AtlasConfig();
-	updateCountryList();
 	guiHasChanged();
 }
 
@@ -268,7 +248,6 @@ void AtlasConflet::OnStartImport( wxCommandEvent& )
 	{
 		errorlog << "file status not okay";
 	}
-	updateCountryList();
 }
 
 /*****************************************************
@@ -283,88 +262,6 @@ void AtlasConflet::updateSqlFileStatus()
 	bool okstatus = getFileStatus( sqlfile, message );
 	text_sqlfilestatus->SetLabel( message );
 	button_startimport->Enable( okstatus );
-}
-
-/*****************************************************
-**
-**   AtlasConflet   ---   updateCountryList
-**
-******************************************************/
-void AtlasConflet::updateCountryList()
-{
-	list_countries->Clear();
-
-	AtlasLogic logic;
-	std::vector<wxString> vv;
-	for( auto country : cfg.favouriteCountries )
-	{
-		vv.push_back( country );
-	}
-	const auto l = logic.getFavouriteCountries( vv );
-	for( const auto &a :l )
-	{
-		list_countries->Append( a.name );
-	}
-	list_countries->Refresh();
-	button_countries->Enable( l.size() > 0 );
-}
-
-/*****************************************************
-**
-**   AtlasConflet   ---   OnCountries
-**
-******************************************************/
-void AtlasConflet::OnCountries( wxCommandEvent& )
-{
-	AtlasLogic logic;
-	wxArrayInt fav;
-	const auto l = logic.getAllCountries();
-
-	wxArrayString countrylabels;
-	countrylabels.Add( wxEmptyString, l.size());
-
-	int i = 0;
-	for( const auto &a : l )
-	{
-		countrylabels[i++] = a.name;
-	}
-	wxMultiChoiceDialog dialog( this,	_( "Choose Favourite Countries" ), GUI_APP_NAME, countrylabels );
-
-	for( uint i = 0; i < cfg.favouriteCountries.size(); i++ )
-	{
-		wxString iso = cfg.favouriteCountries[i];
-		int count = 0;
-		for( const auto &a : l )
-		{
-			if ( a.iso == iso )
-			{
-				fav.Add( count );
-				break;
-			}
-			count++;
-		}
-
-	}
-	dialog.SetSelections( fav );
-
-	if ( dialog.ShowModal() == wxID_OK )
-	{
-		wxArrayInt a = dialog.GetSelections();
-		cfg.favouriteCountries.clear();
-		for ( uint i = 0; i < a.Count(); i++ )
-		{
-			int count = 0;
-			for( const auto &l1 : l )
-			{
-				if ( count++ == a[i] )
-				{
-					cfg.favouriteCountries.push_back( l1.iso );
-				}
-			}
-		}
-		guiHasChanged();
-	}
-	updateCountryList();
 }
 
 

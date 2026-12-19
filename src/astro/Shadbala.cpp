@@ -106,7 +106,7 @@ void ShadbalaExpert::clear()
 ******************************************************/
 double ShadbalaExpert::getBala( const BalaId &type, const PlanetId &p )
 {
-	assert_valid_enum<BalaId>( type );
+	assert_valid_enum( type );
 	assert( p >= PlanetId::Sun && p <= PlanetId::Saturn );
 	return bala[(int)type][(int)p];
 }

@@ -377,7 +377,7 @@ saravali9_SOURCES = \
 	WindowListCtrl.h \
 	YogaEditorWindow.cpp
 
-EXTRA_DIST = Makefile.mingw saravali9.rc gui.vcxproj
+EXTRA_DIST = Makefile.mingw saravali9.rc gui.vcxproj gui.rc resource.h
 all: all-am
 
 .SUFFIXES:

@@ -60,6 +60,8 @@ ViewPreferencesConfig::ViewPreferencesConfig()
 		DasaId::Yogini,
 		DasaId::Kalachakra
 	};
+
+	atlasDialogFavouriteCountries = { "IN", "US", "DE", "RU", "FR", "IT", "GB", "CA" };
 }
 
 /*****************************************************
@@ -151,12 +153,6 @@ void ViewPreferencesConfig::setWidgetSize( const ViewId &viewId, const wxSize &s
 ******************************************************/
 AtlasConfig::AtlasConfig()
 {
-	favouriteCountries = { "IN", "US", "DE", "RU", "FR", "IT", "GB", "CA" };
-
-	filterMode = 0;
-	filterCaseSensitive = false;
-	cacheSize = 2000;
-
 	FileConfig *fc = FileConfig::get();
 	sqlFile = fc->getDefaultAtlasSqlFile();
 	databaseFile = fc->getDefaultAtlasDbFile();

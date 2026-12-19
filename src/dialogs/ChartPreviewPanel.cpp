@@ -33,7 +33,6 @@
 
 #include "ChartPreviewPanel.h"
 
-#include "CategoryHelper.h"
 #include "ChartGeometry.h"
 #include "ConfigListItems.h"
 #include "ContextProperties.h"

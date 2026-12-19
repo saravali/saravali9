@@ -294,6 +294,49 @@ void string_to_enum( const wxString &s, Viewpoint &x )
 
 /***********************************
 *
+* enum ThreadStatus
+*
+************************************/
+const static std::list<std::pair<ThreadStatus, wxString>> mapping_list_ThreadStatus =
+{
+	{ ThreadStatus::None, "None" },
+	{ ThreadStatus::Waiting, "Waiting" },
+	{ ThreadStatus::Working, "Working" },
+	{ ThreadStatus::Canceled, "Canceled" },
+	{ ThreadStatus::Finished, "Finished" },
+	{ ThreadStatus::Error, "Error" },
+};
+
+wxString enum_to_string( const ThreadStatus &a )
+{
+	for( const auto &p : mapping_list_ThreadStatus ) 
+	{
+		if ( p.first == a )
+		{
+		 return p.second;
+		}
+	}
+	mstringstream m;
+	m << "None (" << (int)a << ")";
+	return m.str();
+}
+
+void string_to_enum( const wxString &s, ThreadStatus &x )
+{
+	for( const auto &p : mapping_list_ThreadStatus ) 
+	{
+		if ( p.second == s )
+		{
+		 x = p.first;
+		 return;
+		}
+	}
+	errorlog << "Cannot convert string \"" << s << "\" to scoped enum of type ThreadStatus";
+	x = ThreadStatus::None;
+}
+
+/***********************************
+*
 * enum ViewpointChangePolicy
 *
 ************************************/

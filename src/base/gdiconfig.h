@@ -62,6 +62,8 @@ struct ToolbarConfig : public Jsonable
 	// 1 = text and Icons
 	int toolbarStyle = 1;
 
+	IconSize iconSize = IconSize::Medium;
+
 	// impls in jsonstubs.cpp
 	virtual void fromJsonValue( const Json::Value&, JsonHandler& ) override;
 	virtual Json::Value toJsonValue( JsonHandler& ) const override;
@@ -138,6 +140,12 @@ struct ViewPreferencesConfig : public Jsonable
 	bool chartPreviewShowTransits = false;
 	int chartPreviewDivision = 1;
 
+	// AtlasDialog
+	int atlasDialogFilterMode = 0;
+	wxString atlasDialogLastSelectedCountry;
+	std::vector<int> atlasDialogGridColumnSizes;
+	std::vector<wxString> atlasDialogFavouriteCountries;
+
 	// remember paths
 	std::vector<wxString> recentFiles;
 	wxString defOpenPath;
@@ -157,8 +165,6 @@ struct ViewPreferencesConfig : public Jsonable
 /*************************************************//**
 *
 *   Contains the view params that can be configured in the Miscellaneous panel.
-*
-*  TODO skin, geom
 *
 ******************************************************/
 struct ViewConfig : public Jsonable
@@ -247,12 +253,6 @@ struct AtlasConfig  : public Jsonable
 	// json:start
 	wxString databaseFile;
 	wxString sqlFile;
-	std::vector<wxString> favouriteCountries;
-	int filterMode;
-	wxString lastSelectedCountry;
-	std::vector<int> gridColumnSizes;
-	bool filterCaseSensitive;
-	int cacheSize;
 
 	// impls in jsonstubs.cpp
 	virtual void fromJsonValue( const Json::Value&, JsonHandler& ) override;

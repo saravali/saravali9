@@ -123,8 +123,8 @@ int JaiminiExpert::calcPada( const int &bhava )
 ******************************************************/
 Sign JaiminiExpert::getStrongerRasi( const Sign &r1, const Sign &r2 )
 {
-	assert_valid_enum<Sign>( r1 );
-	assert_valid_enum<Sign>( r2 );
+	assert_valid_enum( r1 );
+	assert_valid_enum( r2 );
 
 	const int rasi1 = (int)r1;
 	const int rasi2 = (int)r2;
@@ -504,7 +504,7 @@ void JaiminiExpert::calcYears()
 ******************************************************/
 int JaiminiExpert::getRasiYears( const Sign &rasi )
 {
-	assert_valid_enum<Sign>( rasi );
+	assert_valid_enum( rasi );
 	return rasiYears[(int)rasi];
 }
 
@@ -515,7 +515,7 @@ int JaiminiExpert::getRasiYears( const Sign &rasi )
 ******************************************************/
 PlanetId JaiminiExpert::getCharaKaraka( const CharaKaraka &ck )
 {
-	assert_valid_enum<CharaKaraka>( ck );
+	assert_valid_enum( ck );
 	return chara_karaka[(int)ck];
 }
 

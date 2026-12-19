@@ -214,7 +214,7 @@ int AshtakavargaExpert::getItem( const AvType &type, const PlanetId &p, const Si
 ******************************************************/
 int AshtakavargaExpert::getSignSarva( const AvType &type, const Sign &rasi ) const
 {
-	assert_valid_enum<Sign>( rasi );
+	assert_valid_enum( rasi );
 	switch ( type )
 	{
 		case AvType::Rekha:

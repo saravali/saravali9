@@ -178,8 +178,8 @@ void AshtakootaExpert::update()
 	 */
 	vashya1 = getVashya( len1 );
 	vashya2 = getVashya( len2 );
-	assert_valid_enum<Vashya>( vashya1 );
-	assert_valid_enum<Vashya>( vashya2 );
+	assert_valid_enum( vashya1 );
+	assert_valid_enum( vashya2 );
 
 	const double vashya_map[5][5] =
 	{
@@ -252,9 +252,9 @@ void AshtakootaExpert::update()
 	};
 
 	gana1 = NakshatraExpert::getGana( PlanetId::Moon, HoroscopeRole::Partner1 );
-	assert_valid_enum<Gana>( gana1 );
+	assert_valid_enum( gana1 );
 	gana2 = NakshatraExpert::getGana( PlanetId::Moon, HoroscopeRole::Partner2 );
-	assert_valid_enum<Gana>( gana1 );
+	assert_valid_enum( gana1 );
 	pgana = gana_map[(int)gana1][(int)gana2];
 
 	/*

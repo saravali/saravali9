@@ -107,7 +107,7 @@ ChildWindow *WindowFactory::createWindow( wxWindow *parent, Horoscope_ptr horosc
 		varga = (Varga)( (int)commandId - (int)CommandId::FirstNewVargaChart );
 		m = { ViewId::VedicChart, WidgetCategory::VargaChartWidget };
 	}
-	assert_valid_enum<Varga>( varga );
+	assert_valid_enum( varga );
 
 	// find out Bitmap ID
 	BitmapId bmpId = BitmapId::None;

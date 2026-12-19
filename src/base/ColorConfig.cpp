@@ -403,7 +403,7 @@ int BarDiagramConfig::getConfigId( const std::variant<PlanetId,Sign> &id )
 	else
 	{
 		const Sign rasi =  std::get<Sign>( id );
-		assert_valid_enum<Sign>( rasi );
+		assert_valid_enum( rasi );
 		return (int)rasi;
 	}
 }
@@ -517,7 +517,7 @@ wxColour &ChartColorConfig::getSignFgColor( const Sign &sign )
 ******************************************************/
 wxColour &ChartColorConfig::getHouseFgColor( const House &h )
 {
-	assert_valid_enum<House>( h );
+	assert_valid_enum( h );
 	return houseFgColors[ ((int)h) % 4];
 }
 

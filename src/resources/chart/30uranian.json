@@ -1,49 +1,49 @@
 {
     "configs": [
-				{
+        {
             "name": "Uranian default/yellow disk",
             "extends": "Default Uranian Chart",
-						"UranianDisk": {
-							"brush" : {
-								"color" : "#fff8e0"
-							}
-						}
-				},
-				{
+            "UranianDisk": {
+                "brush": {
+                    "color": "#fff8e0"
+                }
+            }
+        },
+        {
             "name": "Uranian default/transparent disk",
             "extends": "Default Uranian Chart",
-						"UranianDisk": {
-							"brush" : {
-								"color" : "#00000000",
-								"style" : "wxBRUSHSTYLE_TRANSPARENT"
-							}
-						}
-				},
-				{
+            "UranianDisk": {
+                "brush": {
+                    "color": "#00000000",
+                    "style": "wxBRUSHSTYLE_TRANSPARENT"
+                }
+            }
+        },
+        {
             "name": "Uranian default/wooden disk",
             "extends": "Default Uranian Chart",
-						"UranianDisk": {
-							"brush" : {
-								"filename" : "madera.jpg"
-							}
-						}
-				},
-				{
+            "UranianDisk": {
+                "brush": {
+                    "filename": "madera.jpg"
+                }
+            }
+        },
+        {
             "name": "Uranian Minimalistic",
             "extends": "Default Uranian Chart",
-						"UranianDisk": {
-							"brush" : {
-								"color" : "#fff8e0"
-							},
-							"showSigns" : false,
-							"showHouses" : false,
-							"paintDegreeNumbers" : false
-						}
-				},
-				{
+            "UranianDisk": {
+                "brush": {
+                    "color": "#fff8e0"
+                },
+                "showSigns": false,
+                "showHouses": false,
+                "paintDegreeNumbers": false
+            }
+        },
+        {
             "name": "Uranian elliptic disk",
             "extends": "Default Uranian Chart",
-						"geom": "Ellipse"
-				}
+            "geom": "Ellipse"
+        }
     ]
 }

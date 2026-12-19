@@ -497,8 +497,8 @@ std::array<double, 12> UranianHelper::calculateHouses( Horoscope_ptr horoscope, 
 	const PlanetId planetId )
 {
 	assert( horoscope );
-	assert_valid_enum<Viewpoint>( viewpoint );
-	assert_valid_enum<PlanetId>( planetId );
+	assert_valid_enum( viewpoint );
+	assert_valid_enum( planetId );
 
 	std::array<double, 12 > houses( { 0.0 } );
 

@@ -63,34 +63,12 @@ struct ChartGeometry : public Jsonable
 
 	bool containsElementType( const CgElementType& ) const;
 
-	/**
-	* Calls findWidgetCategory and updates the matchingCategories set.
-	*/
-	void updateMatchingChartConfigIds();
-
 	bool matchesChartConfigId( const ChartConfigId& ) const;
-
-	/**
-	* Interates through the elements and finds out if any of them matches the given category.
-	* Only called once on creation, information is stored in attribute matchingCategories.
-	* Return value is true if found.
-	*/
-	bool findWidgetCategory( const WidgetCategory& ) const;
 
 #ifdef CPP26
 	[[=skip_json]]
-	std::set<WidgetCategory> matchingCategories;
-
-	[[=skip_json]]
-	std::set<ChartConfigId> matchingChartConfigIds;
-
-	[[=skip_json]]
 	std::map<CgElementType, CgElement*> elements;
 #else
-	std::set<WidgetCategory> matchingCategories;
-
-	std::set<ChartConfigId> matchingChartConfigIds;
-
 	std::map<CgElementType, CgElement*> elements;
 #endif
 

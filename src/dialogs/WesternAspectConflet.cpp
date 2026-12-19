@@ -221,7 +221,7 @@ private:
 		const int id = event.GetId() - CD_CONFIG_ENABLED;
 		const WesternAspectId aid = (WesternAspectId)id;
 		debuglog << "OnCheckBox id " << id << " aid" << aid;
-		assert_valid_enum<WesternAspectId>( aid );
+		assert_valid_enum( aid );
 		SingleWesternAspectConfig &acfg = cfg.getConfig( aid );
 		acfg.active = event.IsChecked();
 
@@ -246,7 +246,7 @@ private:
 	{
 		const int id = event.GetId() - CD_CONFIG_PEN;
 		const WesternAspectId aid = (WesternAspectId)id;
-		assert_valid_enum<WesternAspectId>( aid );
+		assert_valid_enum( aid );
 		debuglog << "OnPen id " << id << " aid " << aid;
 		SingleWesternAspectConfig &acfg = cfg.typeConfigs[ aid ];
 

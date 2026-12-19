@@ -587,7 +587,7 @@ void ChildWindow::dispatchViewpointCommand( const CommandId &command )
 	debuglog << "ChildWindow::dispatchViewpointCommand: old viewpoint " << props->getEffectiveViewpoint( Viewpoint::None )
 		<< " new " << (int)newviewpoint;
 #endif
-	assert_valid_enum<Viewpoint>( newviewpoint );
+	assert_valid_enum( newviewpoint );
 
 	switch( astroconfig->general.viewpointChangePolicy )
 	{

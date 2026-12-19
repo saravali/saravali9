@@ -438,7 +438,7 @@ double YdlInterpreter::evaluateUnaryExpression( UnaryExpression *ue )
 		case CountPlanetsInSign:
 		{
 			Sign sign = (Sign) val;
-			assert_valid_enum<Sign>( sign );
+			assert_valid_enum( sign );
 			return nb_planets_in_sign[ (int)sign ];
 		}
 		break;
@@ -446,7 +446,7 @@ double YdlInterpreter::evaluateUnaryExpression( UnaryExpression *ue )
 		case CountPlanetsInHouse:
 		{
 			const House house = (House)val;
-			assert_valid_enum<House>( house );
+			assert_valid_enum( house );
 			int count = 0;
 			for ( const PlanetId p : Enum<PlanetId>( PlanetId::Sun, PlanetId::Saturn ))
 			{
@@ -915,7 +915,7 @@ double YdlInterpreter::evaluateRule( Rule *r )
 ******************************************************/
 Sign YdlInterpreter::getRasi( const PlanetId &factorId, const Varga &varga )
 {
-	assert_valid_enum_or_none<PlanetId>( factorId );
+	assert_valid_enum_or_none( factorId );
 	if ( expert )
 	{
 		return expert->getVargaData( factorId, varga ).getRasi();
@@ -938,7 +938,7 @@ Sign YdlInterpreter::getRasi( const PlanetId &factorId, const Varga &varga )
 ******************************************************/
 Nakshatra27 YdlInterpreter::getNakshatra( const PlanetId &ob ) const
 {
-	assert_valid_enum_or_none<PlanetId>( ob );
+	assert_valid_enum_or_none( ob );
 	if ( expert )
 	{
 		return ::getNakshatra27( expert->getLongitude( ob ));
@@ -953,7 +953,7 @@ Nakshatra27 YdlInterpreter::getNakshatra( const PlanetId &ob ) const
 ******************************************************/
 House YdlInterpreter::getBhava( const PlanetId &ob )
 {
-	assert_valid_enum_or_none<PlanetId>( ob );
+	assert_valid_enum_or_none( ob );
 #ifdef DEBUG_YDLINTERPRETER
 	debuglog << "YdlInterpreter::getBhava ob " << ob << " artificialLagna " << artificialLagna;
 #endif

@@ -489,7 +489,7 @@ void BirthDataDialog::OnSearchLocation( wxCommandEvent& )
 	debuglog << "BirthDataDialog::OnSearchLocation";
 #endif
 	TransferDataFromWindow();
-	AtlasDialogWrapper dialog( this, ATLASDIALOG_CALLER_DEFAULTLOCATIONPANEL, text_locname->GetValue() );
+	AtlasDialogWrapper dialog( this, AtlasDialogCallerId::DataDialog, text_locname->GetValue() );
 	if ( dialog.run() == wxID_OK )
 	{
 		AtlasEntry *e = dialog.getSelectedEntry();

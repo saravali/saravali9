@@ -107,7 +107,7 @@ int BaseDao::executeQueryBundle( std::list<wxString> &qb, const bool &dbMustExis
 	}
 	catch( wxSQLite3::Exception &e )
 	{
-		handleException( e );
+		handleException( e, queryString );
 	}
 	return count;
 }
@@ -169,7 +169,7 @@ wxSQLite3::Database *BaseDao::getDbHandle( const bool dbFileMustExist )
 		}
 		catch( wxSQLite3::Exception &e )
 		{
-			handleException( e );
+			handleException( e, "no query" );
 		}
 	}
 	return dbhandle;
@@ -213,7 +213,7 @@ void BaseDao::interruptAllQueries()
 		}
 		catch( wxSQLite3::Exception &e )
 		{
-			handleException( e );
+			handleException( e, "no query" );
 		}
 	}
 }
@@ -260,10 +260,10 @@ wxString BaseDao::getLastErrorMessage() const
 **   BaseDao   ---   handleException
 **
 ******************************************************/
-void BaseDao::handleException( wxSQLite3::Exception &e )
+void BaseDao::handleException( wxSQLite3::Exception &e, const wxString &queryString )
 {
+	std::lock_guard guard( mutex );
 	errorStack.push_back( DbErrorEntry( e.GetErrorCode(), e.GetMessage() ));
-	closeDbHandle();
 
 	errorlog << "Query " << queryString << ", Exception code " << e.GetErrorCode() 
 		<< ", message: " << e.GetMessage();

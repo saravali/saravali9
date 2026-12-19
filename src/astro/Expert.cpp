@@ -47,9 +47,6 @@ Expert::Expert( ContextProps_ptr props, const Viewpoint &stickyVp )
 	stickyVp( stickyVp )
 {
 	assert( props );
-
-	// TextHelper needs neutral Viewpoint
-	//assert_valid_enum<Viewpoint>( stickyVp );
 }
 
 /*****************************************************
@@ -144,7 +141,7 @@ VargaData VedicExpert::getVargaData( const PlanetId &planetId, const Varga &v, c
 	assert( props );
 	Horoscope_ptr horoscope = props->getHoroscope( role );
 	assert( horoscope );
-	assert_valid_enum<Varga>( v );
+	assert_valid_enum( v );
 	return horoscope->getVargaData( planetId, v, getViewpoint() );
 }
 

@@ -14,6 +14,7 @@ enum class DataContext;
 enum class HoroscopeRole;
 enum class WidgetCategory;
 enum class Viewpoint;
+enum class ThreadStatus;
 enum class ViewpointChangePolicy;
 enum class UranianContext;
 enum class UranianMatchFormat;
@@ -125,259 +126,263 @@ void string_to_enum( const wxString&, WidgetCategory& );
 wxString enum_to_string( const Viewpoint& );
 void string_to_enum( const wxString&, Viewpoint& );
 
-// ViewpointChangePolicy (src/base/constants.h line 292)
+// ThreadStatus (src/base/constants.h line 288)
+wxString enum_to_string( const ThreadStatus& );
+void string_to_enum( const wxString&, ThreadStatus& );
+
+// ViewpointChangePolicy (src/base/constants.h line 305)
 wxString enum_to_string( const ViewpointChangePolicy& );
 void string_to_enum( const wxString&, ViewpointChangePolicy& );
 
-// UranianContext (src/base/constants.h line 304)
+// UranianContext (src/base/constants.h line 317)
 wxString enum_to_string( const UranianContext& );
 void string_to_enum( const wxString&, UranianContext& );
 
-// UranianMatchFormat (src/base/constants.h line 334)
+// UranianMatchFormat (src/base/constants.h line 347)
 wxString enum_to_string( const UranianMatchFormat& );
 void string_to_enum( const wxString&, UranianMatchFormat& );
 
-// ChartConfigId (src/base/constants.h line 345)
+// ChartConfigId (src/base/constants.h line 358)
 wxString enum_to_string( const ChartConfigId& );
 void string_to_enum( const wxString&, ChartConfigId& );
 
-// TermId (src/base/constants.h line 357)
+// TermId (src/base/constants.h line 370)
 wxString enum_to_string( const TermId& );
 void string_to_enum( const wxString&, TermId& );
 
-// WesternAspectId (src/base/constants.h line 383)
+// WesternAspectId (src/base/constants.h line 396)
 wxString enum_to_string( const WesternAspectId& );
 void string_to_enum( const wxString&, WesternAspectId& );
 
-// EventSortOrder (src/base/constants.h line 410)
+// EventSortOrder (src/base/constants.h line 423)
 wxString enum_to_string( const EventSortOrder& );
 void string_to_enum( const wxString&, EventSortOrder& );
 
-// VedicAspectId (src/base/constants.h line 434)
+// VedicAspectId (src/base/constants.h line 447)
 wxString enum_to_string( const VedicAspectId& );
 void string_to_enum( const wxString&, VedicAspectId& );
 
-// DegPrecision (src/base/constants.h line 446)
+// DegPrecision (src/base/constants.h line 459)
 wxString enum_to_string( const DegPrecision& );
 void string_to_enum( const wxString&, DegPrecision& );
 
-// PositionStyle (src/base/constants.h line 470)
+// PositionStyle (src/base/constants.h line 483)
 wxString enum_to_string( const PositionStyle& );
 void string_to_enum( const wxString&, PositionStyle& );
 
-// DateFormat (src/base/constants.h line 482)
+// DateFormat (src/base/constants.h line 495)
 wxString enum_to_string( const DateFormat& );
 void string_to_enum( const wxString&, DateFormat& );
 
-// DegreeType (src/base/constants.h line 492)
+// DegreeType (src/base/constants.h line 505)
 wxString enum_to_string( const DegreeType& );
 void string_to_enum( const wxString&, DegreeType& );
 
-// EphemCoordinateMode (src/base/constants.h line 505)
+// EphemCoordinateMode (src/base/constants.h line 518)
 wxString enum_to_string( const EphemCoordinateMode& );
 void string_to_enum( const wxString&, EphemCoordinateMode& );
 
-// DaylightSavingMode (src/base/constants.h line 518)
+// DaylightSavingMode (src/base/constants.h line 531)
 wxString enum_to_string( const DaylightSavingMode& );
 void string_to_enum( const wxString&, DaylightSavingMode& );
 
-// SolarEventType (src/base/constants.h line 530)
+// SolarEventType (src/base/constants.h line 543)
 wxString enum_to_string( const SolarEventType& );
 void string_to_enum( const wxString&, SolarEventType& );
 
-// House (src/base/constants.h line 546)
+// House (src/base/constants.h line 559)
 wxString enum_to_string( const House& );
 void string_to_enum( const wxString&, House& );
 
-// HouseStartMode (src/base/constants.h line 581)
+// HouseStartMode (src/base/constants.h line 594)
 wxString enum_to_string( const HouseStartMode& );
 void string_to_enum( const wxString&, HouseStartMode& );
 
-// MovingDirection (src/base/constants.h line 590)
+// MovingDirection (src/base/constants.h line 603)
 wxString enum_to_string( const MovingDirection& );
 void string_to_enum( const wxString&, MovingDirection& );
 
-// Sign (src/base/constants.h line 602)
+// Sign (src/base/constants.h line 615)
 wxString enum_to_string( const Sign& );
 void string_to_enum( const wxString&, Sign& );
 
-// TextFormat (src/base/constants.h line 623)
+// TextFormat (src/base/constants.h line 636)
 wxString enum_to_string( const TextFormat& );
 void string_to_enum( const wxString&, TextFormat& );
 
-// RetroDisplayStyle (src/base/constants.h line 635)
+// RetroDisplayStyle (src/base/constants.h line 648)
 wxString enum_to_string( const RetroDisplayStyle& );
 void string_to_enum( const wxString&, RetroDisplayStyle& );
 
-// HouseNumberFormat (src/base/constants.h line 648)
+// HouseNumberFormat (src/base/constants.h line 661)
 wxString enum_to_string( const HouseNumberFormat& );
 void string_to_enum( const wxString&, HouseNumberFormat& );
 
-// FieldStatus (src/base/constants.h line 659)
+// FieldStatus (src/base/constants.h line 672)
 wxString enum_to_string( const FieldStatus& );
 void string_to_enum( const wxString&, FieldStatus& );
 
-// Align (src/base/constants.h line 679)
+// Align (src/base/constants.h line 692)
 wxString enum_to_string( const Align& );
 void string_to_enum( const wxString&, Align& );
 
-// PageOrientation (src/base/constants.h line 704)
+// PageOrientation (src/base/constants.h line 717)
 wxString enum_to_string( const PageOrientation& );
 void string_to_enum( const wxString&, PageOrientation& );
 
-// IconSize (src/base/constants.h line 717)
+// IconSize (src/base/constants.h line 730)
 wxString enum_to_string( const IconSize& );
 void string_to_enum( const wxString&, IconSize& );
 
-// WidgetExportType (src/base/constants.h line 731)
+// WidgetExportType (src/base/constants.h line 744)
 wxString enum_to_string( const WidgetExportType& );
 void string_to_enum( const wxString&, WidgetExportType& );
 
-// ChartShape (src/base/constants.h line 747)
+// ChartShape (src/base/constants.h line 760)
 wxString enum_to_string( const ChartShape& );
 void string_to_enum( const wxString&, ChartShape& );
 
-// WesternChartOrientation (src/base/constants.h line 762)
+// WesternChartOrientation (src/base/constants.h line 775)
 wxString enum_to_string( const WesternChartOrientation& );
 void string_to_enum( const wxString&, WesternChartOrientation& );
 
-// UranianChartOrigin (src/base/constants.h line 782)
+// UranianChartOrigin (src/base/constants.h line 795)
 wxString enum_to_string( const UranianChartOrigin& );
 void string_to_enum( const wxString&, UranianChartOrigin& );
 
-// Element (src/base/constants.h line 819)
+// Element (src/base/constants.h line 832)
 wxString enum_to_string( const Element& );
 void string_to_enum( const wxString&, Element& );
 
-// SignQuality (src/base/constants.h line 830)
+// SignQuality (src/base/constants.h line 843)
 wxString enum_to_string( const SignQuality& );
 void string_to_enum( const wxString&, SignQuality& );
 
-// ChartSide (src/base/constants.h line 840)
+// ChartSide (src/base/constants.h line 853)
 wxString enum_to_string( const ChartSide& );
 void string_to_enum( const wxString&, ChartSide& );
 
-// Varga (src/base/constants.h line 854)
+// Varga (src/base/constants.h line 867)
 wxString enum_to_string( const Varga& );
 void string_to_enum( const wxString&, Varga& );
 
-// VargaGroup (src/base/constants.h line 895)
+// VargaGroup (src/base/constants.h line 908)
 wxString enum_to_string( const VargaGroup& );
 void string_to_enum( const wxString&, VargaGroup& );
 
-// InfluenceType (src/base/constants.h line 905)
+// InfluenceType (src/base/constants.h line 918)
 wxString enum_to_string( const InfluenceType& );
 void string_to_enum( const wxString&, InfluenceType& );
 
-// PlanetaryFriendship (src/base/constants.h line 914)
+// PlanetaryFriendship (src/base/constants.h line 927)
 wxString enum_to_string( const PlanetaryFriendship& );
 void string_to_enum( const wxString&, PlanetaryFriendship& );
 
-// Dignity (src/base/constants.h line 926)
+// Dignity (src/base/constants.h line 939)
 wxString enum_to_string( const Dignity& );
 void string_to_enum( const wxString&, Dignity& );
 
-// CharaKaraka (src/base/constants.h line 941)
+// CharaKaraka (src/base/constants.h line 954)
 wxString enum_to_string( const CharaKaraka& );
 void string_to_enum( const wxString&, CharaKaraka& );
 
-// Varna (src/base/constants.h line 956)
+// Varna (src/base/constants.h line 969)
 wxString enum_to_string( const Varna& );
 void string_to_enum( const wxString&, Varna& );
 
-// Gana (src/base/constants.h line 967)
+// Gana (src/base/constants.h line 980)
 wxString enum_to_string( const Gana& );
 void string_to_enum( const wxString&, Gana& );
 
-// Nadi (src/base/constants.h line 977)
+// Nadi (src/base/constants.h line 990)
 wxString enum_to_string( const Nadi& );
 void string_to_enum( const wxString&, Nadi& );
 
-// Vashya (src/base/constants.h line 987)
+// Vashya (src/base/constants.h line 1000)
 wxString enum_to_string( const Vashya& );
 void string_to_enum( const wxString&, Vashya& );
 
-// AvType (src/base/constants.h line 999)
+// AvType (src/base/constants.h line 1012)
 wxString enum_to_string( const AvType& );
 void string_to_enum( const wxString&, AvType& );
 
-// VedicAspectStrength (src/base/constants.h line 1011)
+// VedicAspectStrength (src/base/constants.h line 1024)
 wxString enum_to_string( const VedicAspectStrength& );
 void string_to_enum( const wxString&, VedicAspectStrength& );
 
-// DasaLevel (src/base/constants.h line 1024)
+// DasaLevel (src/base/constants.h line 1037)
 wxString enum_to_string( const DasaLevel& );
 void string_to_enum( const wxString&, DasaLevel& );
 
-// NakshatraPortionMode (src/base/constants.h line 1039)
+// NakshatraPortionMode (src/base/constants.h line 1052)
 wxString enum_to_string( const NakshatraPortionMode& );
 void string_to_enum( const wxString&, NakshatraPortionMode& );
 
-// KalachakraMode (src/base/constants.h line 1050)
+// KalachakraMode (src/base/constants.h line 1063)
 wxString enum_to_string( const KalachakraMode& );
 void string_to_enum( const wxString&, KalachakraMode& );
 
-// DasaShowDateMode (src/base/constants.h line 1063)
+// DasaShowDateMode (src/base/constants.h line 1076)
 wxString enum_to_string( const DasaShowDateMode& );
 void string_to_enum( const wxString&, DasaShowDateMode& );
 
-// VedicChartType (src/base/constants.h line 1075)
+// VedicChartType (src/base/constants.h line 1088)
 wxString enum_to_string( const VedicChartType& );
 void string_to_enum( const wxString&, VedicChartType& );
 
-// NorthIndianChartType (src/base/constants.h line 1085)
+// NorthIndianChartType (src/base/constants.h line 1098)
 wxString enum_to_string( const NorthIndianChartType& );
 void string_to_enum( const wxString&, NorthIndianChartType& );
 
-// VedicChartCenterType (src/base/constants.h line 1097)
+// VedicChartCenterType (src/base/constants.h line 1110)
 wxString enum_to_string( const VedicChartCenterType& );
 void string_to_enum( const wxString&, VedicChartCenterType& );
 
-// Nakshatra28 (src/base/constants.h line 1111)
+// Nakshatra28 (src/base/constants.h line 1124)
 wxString enum_to_string( const Nakshatra28& );
 void string_to_enum( const wxString&, Nakshatra28& );
 
-// Nakshatra27 (src/base/constants.h line 1124)
+// Nakshatra27 (src/base/constants.h line 1137)
 wxString enum_to_string( const Nakshatra27& );
 void string_to_enum( const wxString&, Nakshatra27& );
 
-// DasaId (src/base/constants.h line 1155)
+// DasaId (src/base/constants.h line 1168)
 wxString enum_to_string( const DasaId& );
 void string_to_enum( const wxString&, DasaId& );
 
-// KalachakraGroup (src/base/constants.h line 1175)
+// KalachakraGroup (src/base/constants.h line 1188)
 wxString enum_to_string( const KalachakraGroup& );
 void string_to_enum( const wxString&, KalachakraGroup& );
 
-// KalachakraSubgroup (src/base/constants.h line 1185)
+// KalachakraSubgroup (src/base/constants.h line 1198)
 wxString enum_to_string( const KalachakraSubgroup& );
 void string_to_enum( const wxString&, KalachakraSubgroup& );
 
-// KalachakraGati (src/base/constants.h line 1197)
+// KalachakraGati (src/base/constants.h line 1210)
 wxString enum_to_string( const KalachakraGati& );
 void string_to_enum( const wxString&, KalachakraGati& );
 
-// DasaReportType (src/base/constants.h line 1209)
+// DasaReportType (src/base/constants.h line 1222)
 wxString enum_to_string( const DasaReportType& );
 void string_to_enum( const wxString&, DasaReportType& );
 
-// KalavelaLord (src/base/constants.h line 1221)
+// KalavelaLord (src/base/constants.h line 1234)
 wxString enum_to_string( const KalavelaLord& );
 void string_to_enum( const wxString&, KalavelaLord& );
 
-// KalavelaPortion (src/base/constants.h line 1236)
+// KalavelaPortion (src/base/constants.h line 1249)
 wxString enum_to_string( const KalavelaPortion& );
 void string_to_enum( const wxString&, KalavelaPortion& );
 
-// ViewId (src/base/constants.h line 1250)
+// ViewId (src/base/constants.h line 1263)
 wxString enum_to_string( const ViewId& );
 void string_to_enum( const wxString&, ViewId& );
 
-// ConfigResource (src/base/constants.h line 1295)
+// ConfigResource (src/base/constants.h line 1308)
 wxString enum_to_string( const ConfigResource& );
 void string_to_enum( const wxString&, ConfigResource& );
 
-// ConfigResourceStoreType (src/base/constants.h line 1314)
+// ConfigResourceStoreType (src/base/constants.h line 1327)
 wxString enum_to_string( const ConfigResourceStoreType& );
 void string_to_enum( const wxString&, ConfigResourceStoreType& );
 

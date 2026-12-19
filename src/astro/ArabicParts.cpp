@@ -113,19 +113,19 @@ double ArabicPartsExpert::getPartStep( const ArabicPartSummand &sm, const Viewpo
 
 		// longitude of house cusp (0..11) = h
 		case Arabic::LHousecusp:
-			assert_valid_enum<House>( sm.getHouse() );
+			assert_valid_enum( sm.getHouse() );
 			len = horoscope->getHouseCusp( sm.getHouse(), viewpoint );
 		break;
 
 		// like above plus 10 deg (0..11) = j
 		case Arabic::LHousecusp10:
-			assert_valid_enum<House>( sm.getHouse() );
+			assert_valid_enum( sm.getHouse() );
 			len = horoscope->getHouseCusp( sm.getHouse(), viewpoint ) + 10;
 		break;
 
 		// longitude of lord of house cusp (0..11) = r
 		case Arabic::LLord:
-			assert_valid_enum<House>( sm.getHouse() );
+			assert_valid_enum( sm.getHouse() );
 			len = horoscope->getLongitude( getLord( getRasi( horoscope->getHouseCusp( sm.getHouse(), viewpoint ))), viewpoint );
 		break;
 
@@ -155,7 +155,7 @@ double ArabicPartsExpert::getPartStep( const ArabicPartSummand &sm, const Viewpo
 		// longitude of lord of a planet's house cusp (0..MAX_EPHEM_OBJECTS) = R
 		case Arabic::LPlanetHousecuspLord:
 
-			assert_valid_enum<PlanetId>( sm.getPlanetId() );
+			assert_valid_enum( sm.getPlanetId() );
 			len = horoscope->getLongitude(
 				getLord(
 					getRasi(

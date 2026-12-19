@@ -271,8 +271,7 @@ void SensitivePointWriter::writeMatrix( MDocument_ptr doc, const TermId &termId,
 {
 	assert( horoscope );
 	assert( doc );
-	//assert_valid_enum<TermId>( termId );
-	if ( ! is_valid_enum<TermId>( termId ))
+	if ( ! is_valid_enum( termId ))
 	{
 		doc->addParagraph( std::format( "Error: ivalid term id {}", enum_to_string( termId )));
 		return;

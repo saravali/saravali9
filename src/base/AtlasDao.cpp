@@ -56,7 +56,7 @@ static const std::vector<wxString> atlas_viewname = { "atlas", "atlas_ascii", "a
 wxString AtlasDao::getCountryName( wxString iso )
 {
 	wxString s;
-	queryString = "SELECT name FROM countries where iso = ?";
+	const wxString queryString = "SELECT name FROM countries where iso = ?";
 	try
 	{
 		wxSQLite3::Database *db = getDbHandle();
@@ -71,7 +71,7 @@ wxString AtlasDao::getCountryName( wxString iso )
 	}
 	catch( wxSQLite3::Exception &e )
 	{
-		handleException( e );
+		handleException( e, queryString );
 	}
 	return s;
 }
@@ -84,6 +84,7 @@ wxString AtlasDao::getCountryName( wxString iso )
 std::list<wxString> AtlasDao::getAllAdminNamesForCountry( const wxString &country_name )
 {
 	std::list<wxString> l;
+	wxString queryString;
 	try
 	{
 		wxSQLite3::Database *db = getDbHandle();
@@ -111,7 +112,7 @@ std::list<wxString> AtlasDao::getAllAdminNamesForCountry( const wxString &countr
 	}
 	catch( wxSQLite3::Exception &e )
 	{
-		handleException( e );
+		handleException( e, queryString );
 	}
 	return l;
 }
@@ -124,6 +125,7 @@ std::list<wxString> AtlasDao::getAllAdminNamesForCountry( const wxString &countr
 wxString AtlasDao::getFeatureName( wxString feature_class, wxString feature_code )
 {
 	wxString s = feature_code;
+	wxString queryString;
 	wxSQLite3::Database *db = getDbHandle();
 	if ( db )
 	{
@@ -141,7 +143,7 @@ wxString AtlasDao::getFeatureName( wxString feature_class, wxString feature_code
 		}
 		catch( wxSQLite3::Exception &e )
 		{
-			handleException( e );
+			handleException( e, queryString );
 		}
 	}
 	return s;
@@ -155,6 +157,7 @@ wxString AtlasDao::getFeatureName( wxString feature_class, wxString feature_code
 wxString AtlasDao::getAdminName( wxString country_code, wxString admin1_code )
 {
 	wxSQLite3::Database *db = getDbHandle();
+	wxString queryString;
 	if ( db )
 	{
 		try
@@ -169,7 +172,7 @@ wxString AtlasDao::getAdminName( wxString country_code, wxString admin1_code )
 		}
 		catch( wxSQLite3::Exception &e )
 		{
-			handleException( e );
+			handleException( e, queryString );
 		}
 	}
 	return wxEmptyString;
@@ -183,6 +186,7 @@ wxString AtlasDao::getAdminName( wxString country_code, wxString admin1_code )
 wxString AtlasDao::getCountryCodeForName( wxString name )
 {
 	wxSQLite3::Database *db = getDbHandle();
+	wxString queryString;
 	if ( db )
 	{
 		try
@@ -196,7 +200,7 @@ wxString AtlasDao::getCountryCodeForName( wxString name )
 		}
 		catch( wxSQLite3::Exception &e )
 		{
-			handleException( e );
+			handleException( e, queryString );
 		}
 	}
 	return wxEmptyString;
@@ -210,6 +214,7 @@ wxString AtlasDao::getCountryCodeForName( wxString name )
 wxString AtlasDao::getAdminCodeForCountryAndName( wxString country_code, wxString name )
 {
 	wxSQLite3::Database *db = getDbHandle();
+	wxString queryString;
 	if ( db )
 	{
 		try
@@ -224,7 +229,7 @@ wxString AtlasDao::getAdminCodeForCountryAndName( wxString country_code, wxStrin
 		}
 		catch( wxSQLite3::Exception &e )
 		{
-			handleException( e );
+			handleException( e, queryString );
 		}
 	}
 	return wxEmptyString;
@@ -238,6 +243,7 @@ wxString AtlasDao::getAdminCodeForCountryAndName( wxString country_code, wxStrin
 std::list<TimezoneEntry> AtlasDao::getAllTimezones()
 {
 	std::list<TimezoneEntry> list;
+	wxString queryString;
 	try
 	{
 		wxSQLite3::Database *db = getDbHandle();
@@ -256,7 +262,7 @@ std::list<TimezoneEntry> AtlasDao::getAllTimezones()
 	}
 	catch( wxSQLite3::Exception &e )
 	{
-		handleException( e );
+		handleException( e, queryString );
 	}
 	return list;
 }
@@ -268,6 +274,7 @@ std::list<TimezoneEntry> AtlasDao::getAllTimezones()
 ******************************************************/
 std::list<AtlasCountry> AtlasDao::getAllCountries()
 {
+	wxString queryString;
 	std::list<AtlasCountry> list;
 	try
 	{
@@ -287,7 +294,7 @@ std::list<AtlasCountry> AtlasDao::getAllCountries()
 	}
 	catch( wxSQLite3::Exception &e )
 	{
-		handleException( e );
+		handleException( e, queryString );
 	}
 	list.sort( []( const AtlasCountry &c1, const AtlasCountry &c2 ) -> bool { return ( c1.name < c2.name ); } );
 	return list;
@@ -305,7 +312,7 @@ std::vector<AtlasEntry> AtlasDao::getEntries( wxString filter, wxString country_
 	bool f = ! filter.IsEmpty();
 	bool c = ! country_code.IsEmpty();
 
-	queryString.Clear();
+	wxString queryString;
 	queryString << "SELECT id,name,country_code,admin1_code,latitude,longitude FROM " << atlas_viewname[mode];
 
 	if ( f && !c ) queryString << " WHERE name like ?";
@@ -355,7 +362,7 @@ std::vector<AtlasEntry> AtlasDao::getEntries( wxString filter, wxString country_
 		}
 		catch( wxSQLite3::Exception &e )
 		{
-			handleException( e );
+			handleException( e, queryString );
 		}
 	}
 	return list;
@@ -371,7 +378,7 @@ int AtlasDao::getMatchCount( wxString filter, wxString country_code, const int &
 	bool f = ! filter.IsEmpty();
 	bool c = ! country_code.IsEmpty();
 
-	queryString.Clear();
+	wxString queryString;
 	queryString << "SELECT COUNT(*) FROM " << atlas_viewname[mode];
 	if ( f && !c )
 	{
@@ -415,7 +422,7 @@ int AtlasDao::getMatchCount( wxString filter, wxString country_code, const int &
 		}
 		catch( wxSQLite3::Exception &e )
 		{
-			handleException( e );
+			handleException( e, queryString );
 		}
 	}
 	return count;
@@ -428,6 +435,7 @@ int AtlasDao::getMatchCount( wxString filter, wxString country_code, const int &
 ******************************************************/
 AtlasEntry AtlasDao::getFullEntry( int id )
 {
+	wxString queryString;
 	AtlasEntry entry;
 	queryString.Clear();
 	queryString << "SELECT g.featureid,g.name,g.asciiname,g.country_code,g.feature_class,g.feature_code,g.admin1_code,"
@@ -478,7 +486,7 @@ AtlasEntry AtlasDao::getFullEntry( int id )
 	}
 	catch( wxSQLite3::Exception &e )
 	{
-		handleException( e );
+		handleException( e, queryString );
 	}
 
 	return entry;
@@ -504,7 +512,7 @@ void AtlasDao::saveEntry( AtlasEntry &entry )
 ******************************************************/
 void AtlasDao::saveExistingEntry( const AtlasEntry &entry )
 {
-	queryString.Clear();
+	wxString queryString;
 	queryString << "UPDATE geonames SET name=?, asciiname=?, latitude=?, longitude=?, country_code=?, "
 		<< "admin1_code=?, population=?, elevation=?, timezone=?, usercode=? WHERE featureid=?";
 
@@ -531,7 +539,7 @@ void AtlasDao::saveExistingEntry( const AtlasEntry &entry )
 		}
 		catch( wxSQLite3::Exception &e )
 		{
-			handleException( e );
+			handleException( e, queryString );
 		}
 	}
 }
@@ -543,7 +551,7 @@ void AtlasDao::saveExistingEntry( const AtlasEntry &entry )
 ******************************************************/
 void AtlasDao::saveNewEntry(  AtlasEntry &entry )
 {
-
+	wxString queryString;
 	if( entry.id == 0 )
 	{
 		entry.id = getNewFeatureId();
@@ -577,7 +585,7 @@ void AtlasDao::saveNewEntry(  AtlasEntry &entry )
 	}
 	catch( wxSQLite3::Exception &e )
 	{
-		handleException( e );
+		handleException( e, queryString );
 	}
 }
 
@@ -591,6 +599,7 @@ void AtlasDao::saveAliasNames( const int &id, wxString /* country_code */, wxStr
 	wxString s;
 	uint i;
 	bool b;
+	wxString queryString;
 
 	wxSQLite3::Database *db = getDbHandle();
 	if ( db )
@@ -656,7 +665,7 @@ void AtlasDao::saveAliasNames( const int &id, wxString /* country_code */, wxStr
 		}
 		catch( wxSQLite3::Exception &e )
 		{
-			handleException( e );
+			handleException( e, queryString );
 		}
 	}
 }
@@ -669,12 +678,12 @@ void AtlasDao::saveAliasNames( const int &id, wxString /* country_code */, wxStr
 int AtlasDao::getNewFeatureId()
 {
 	int id = 0;
+	const wxString queryString = "SELECT MAX( featureid ) FROM geonames";
 	wxSQLite3::Database *db = getDbHandle();
 	if ( db )
 	{
 		try
 		{
-			queryString = "SELECT MAX( featureid ) FROM geonames";
 			wxSQLite3::Statement stmt = db->PrepareStatement( queryString );
 			wxSQLite3::ResultSet set = stmt.ExecuteQuery();
 			if (set.NextRow()) id = set.GetInt( 0 );
@@ -683,7 +692,7 @@ int AtlasDao::getNewFeatureId()
 		}
 		catch( wxSQLite3::Exception &e )
 		{
-			handleException( e );
+			handleException( e, queryString );
 		}
 	}
 	return id;
@@ -697,12 +706,13 @@ int AtlasDao::getNewFeatureId()
 bool AtlasDao::entryExists( const int &id )
 {
 	bool b = false;
+	const wxString queryString = "SELECT EXISTS( SELECT 1 FROM geonames WHERE featureid = ?)";
+
 	wxSQLite3::Database *db = getDbHandle();
 	if ( db )
 	{
 		try
 		{
-			queryString = "SELECT EXISTS( SELECT 1 FROM geonames WHERE featureid = ?)";
 			wxSQLite3::Statement stmt = db->PrepareStatement( queryString );
 			stmt.Bind( 1, id );
 			wxSQLite3::ResultSet set = stmt.ExecuteQuery();
@@ -711,7 +721,7 @@ bool AtlasDao::entryExists( const int &id )
 		}
 		catch( wxSQLite3::Exception &e )
 		{
-			handleException( e );
+			handleException( e, queryString );
 		}
 	}
 	return b;
@@ -724,6 +734,7 @@ bool AtlasDao::entryExists( const int &id )
 ******************************************************/
 void AtlasDao::deleteEntry( const int& id )
 {
+	wxString queryString;
 	try
 	{
 		wxSQLite3::Database *db = getDbHandle();
@@ -744,7 +755,7 @@ void AtlasDao::deleteEntry( const int& id )
 	}
 	catch( wxSQLite3::Exception &e )
 	{
-		handleException( e );
+		handleException( e, queryString );
 	}
 }
 

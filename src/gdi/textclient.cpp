@@ -32,7 +32,6 @@
 ************************************************************************/
 
 #include "astroconfig.h"
-#include "CategoryHelper.h"
 #include "ChartGeometry.h"
 #include "ChartGeometry.h"
 #include "constants.h"

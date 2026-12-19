@@ -293,7 +293,7 @@ void DragChart::drawChart( Painter *painter )
 ******************************************************/
 wxRect DragChart::getRasiCoord( const Sign &r )
 {
-	assert_valid_enum_or_none<Sign>( r );
+	assert_valid_enum_or_none( r );
 	if ( r == Sign::None ) return wxRect( lwidth + xtol, ytol, rwidth - 2 * xtol, height - 2 * ytol );
 	const int coords[12][2] = {
 		{ 1, 0 },
