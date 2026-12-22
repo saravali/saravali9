@@ -304,8 +304,8 @@ bool MBrush::isOk() const
 ******************************************************/
 bool softOverridePen( wxPen &pen, const wxPen &refPen )
 {
-	if ( ! pen.IsOk()) return false;
-	if ( ! refPen.IsOk()) return false;
+	//if ( ! pen.IsOk()) return false;
+	//if ( ! refPen.IsOk()) return false;
 
 	bool isChanged = false;
 	if ( refPen.GetColour().IsOk() )

@@ -42,7 +42,6 @@ class wxCheckBox;
 class wxStaticBoxSizer;
 
 template<class E> class RearrangableListCtrl;
-typedef RearrangableListCtrl<BasedataAttribute> RearrangableListCtrlBasedata;
 
 // begin wxGlade: ::dependencies
 // end wxGlade
@@ -83,7 +82,7 @@ private:
 protected:
 	// begin wxGlade: BasedataConflet::attributes
 	wxStaticBoxSizer* sizer_list;
-	RearrangableListCtrlBasedata* listctrl;
+	RearrangableListCtrl<BasedataAttribute>* listctrl;
 	wxCheckBox* check_factorlist;
 	wxPanel* panel_preview;
 	TextWidget* preview;

@@ -74,7 +74,15 @@ public:
 	UranianDisk( HybridChart *chart, CgUranianDisk *disk )
 		: ChartElement( chart, disk )
 	{
+		assert( chart );
 		assert( disk );
+		ChartElementFactory factory( chart );
+
+		cghouses = new CgLabelledAnnulus( CgElementType::Houses, disk->houseOuterRadius,
+			disk->houseInnerRadius, disk->houseRLabels );
+		cghouses->useSymbols = false;
+		cghouses->rotateLabels = true;
+		houses = factory.createChartElement( cghouses );
 	}
 	
 	/*****************************************************
@@ -84,8 +92,7 @@ public:
 	******************************************************/
 	~UranianDisk()
 	{
-		if ( cghouses )delete cghouses;
-		if ( cgsigns )delete cgsigns;
+		delete cghouses;
 	}
 
 	/*****************************************************
@@ -95,35 +102,11 @@ public:
 	******************************************************/
 	virtual void onCoordinatesChanged() override
 	{
-		UranianSection *usection = chart->getUranianSection();
-		const int division = usection ? usection->chartDivision : 1;
-		CgUranianDisk *disk = getGeom();
-		assert( disk );
-
 		chartOrigin = getChartOrigin();
 
-		if ( division == 1 )
-		{
-			ChartElementFactory factory( chart );
-			if ( ! cghouses )
-			{
-				cghouses = new CgLabelledAnnulus( CgElementType::Houses, disk->houseOuterRadius,
-					disk->houseInnerRadius, disk->houseRLabels );
-				cghouses->useSymbols = false;
-				cghouses->rotateLabels = true;
-				houses = factory.createChartElement( cghouses );
-			}
-			houses->onCoordinatesChanged();
+		assert( houses );
+		houses->onCoordinatesChanged();
 
-			if ( ! cgsigns )
-			{
-				cgsigns = new CgLabelledAnnulus( CgElementType::Signs, disk->signOuterRadius, disk->signInnerRadius, disk->signRLabels );
-				cgsigns->labelSize = 200;
-				cgsigns->rotateLabels = true;
-				cgsigns->degreeMarkerCfg.show  = false;
-				signs = factory.createChartElement( cgsigns );
-			}
-		}
 #ifdef USE_WXIMAGE
 		drawImage();
 #endif
@@ -220,7 +203,7 @@ protected:
 		paintDisk( painter, *disk );
 
 		chart->setGraphicFont( painter, disk->labelSize );
-		paintDegreeScale( painter, disk->radius, disk->degreeMarker, division, disk->paintDegreeNumbers );
+		//paintDegreeScale( painter, disk->degreeMarker, getPen(), division, disk->paintDegreeNumbers );
 
 		painter->setBrush( MBrush( painter->getPenColor()));
 
@@ -241,10 +224,10 @@ protected:
 					{ 270, IconSize::Medium },
 					{ 315, IconSize::Small },
 				};
-				if ( disk->showSigns )
+				if ( disk->showSigns ) paintSigns( painter, disk, division );
+				for( int i = 0; i < 12; i++ )
 				{
-					assert( signs );
-					signs->paint( painter, refreshRect );
+					spokesCfg.push_back( i * 30 );
 				}
 				if ( disk->showHouses )
 				{
@@ -266,7 +249,7 @@ protected:
 
 			case 3:
 				if ( disk->showSigns ) paintSigns( painter, disk, division );
-				spokesCfg = { 0, 120, 240 };
+				spokesCfg = { 0, 90, 180, 270 };
 			break;
 
 			case 4:
@@ -283,7 +266,7 @@ protected:
 
 			case 6:
 				if ( disk->showSigns ) paintSigns( painter, disk, division );
-				spokesCfg = { 0, 90, 180, 270 };
+				spokesCfg = { 0, 180 };
 			break;
 
 			case 8:
@@ -304,10 +287,13 @@ protected:
 				};
 			break;
 		}
+		chart->setGraphicFont( painter, disk->labelSize );
+		paintDegreeScale( painter, disk->degreeMarker, getPen(), division, disk->paintDegreeNumbers );
 		paintDiamonds( painter, disk, division, diamondCfg );
+
 		if ( spokesCfg.size() > 0 )
 		{
-			paintSpokes( painter, disk, spokesCfg );
+			paintSpokes( painter, disk, division, spokesCfg );
 		}
 		setInheritedStyle( painter );
 	}
@@ -317,15 +303,21 @@ protected:
 	**   UranianDisk   ---   paintSpokes
 	**
 	******************************************************/
-	void paintSpokes( Painter *painter, CgUranianDisk *udisk, const std::list<double> &spokesCfg )
+	void paintSpokes( Painter *painter, CgUranianDisk *udisk, const int &division, const std::list<double> &spokesCfg )
 	{
 		assert( udisk );
+		assert( division >= 1 );
 		const ChartShape shape = udisk->geometryType;
 
 		paintDisk( painter, udisk->innerRadius, shape );
+
+		const double radius = division > 1 ? udisk->radius : udisk->signOuterRadius;
+		const double innerRadius = division > 1 ? udisk->innerRadius : udisk->signInnerRadius;
+
 		for( const auto &a : spokesCfg )
 		{
-			paintAnnulusConnector( painter, a + chartOrigin, udisk->radius, udisk->innerRadius, shape );
+			// paintAnnulusConnector( painter, a + chartOrigin, udisk->radius, udisk->innerRadius, shape );
+			paintAnnulusConnector( painter, a + chartOrigin, radius, innerRadius, shape );
 		}
 	}
 
@@ -339,8 +331,8 @@ protected:
 #ifdef DEBUG_URANIANDISK
 		debuglog << "UranianDisk::paintSigns division " << division;
 #endif
-		// attention: signs for division 1 are painted by class WesternSigns
-		assert( division > 1 && division <= 12 );
+
+		assert( division >= 1 && division <= 12 );
 		assert( ! ( 12 % division ));
 		const ChartShape shape = disk->geometryType;
 
@@ -428,9 +420,9 @@ protected:
 		const ChartShape shape = disk->geometryType;
 		std::vector<MComplex> points;
 		points.push_back( diskPointToXy( l, disk->radius, shape ));
-		points.push_back( diskPointToXy( l + 1, disk->radius - disk->degreeMarker.wDegree5, shape ));
-		points.push_back( diskPointToXy( l, disk->radius - disk->degreeMarker.wDegree10, shape ));
-		points.push_back( diskPointToXy( l - 1, disk->radius - disk->degreeMarker.wDegree5, shape ));
+		points.push_back( diskPointToXy( l + 1, disk->radius + disk->degreeMarker.wDegree5, shape ));
+		points.push_back( diskPointToXy( l, disk->radius + disk->degreeMarker.wDegree10, shape ));
+		points.push_back( diskPointToXy( l - 1, disk->radius + disk->degreeMarker.wDegree5, shape ));
 		points.push_back( diskPointToXy( l, disk->radius, shape ));
 		painter->drawPolygon( points );
 	}
@@ -505,11 +497,7 @@ protected:
 
 	CgLabelledAnnulus *cghouses = nullptr;
 
-	CgLabelledAnnulus *cgsigns = nullptr;
-
 	ChartElementBase_ptr houses;
-
-	ChartElementBase_ptr signs;
 	
 	wxBitmap bitmap;
 };

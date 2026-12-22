@@ -124,7 +124,7 @@ public:
 	*/
 	void setChartConfig( const ChartConfigId &id, ChartConfig *cfg )
 	{
-		overiddenChartConfig = std::make_pair( id, cfg );
+		overiddenChartConfig[ id ] = cfg;
 	}
 
 	ChartConfigId getChartConfigId( const CgElementType& ) const;
@@ -207,7 +207,7 @@ protected:
 
 	const WidgetCategory parentCategory = WidgetCategory::None;
 
-	std::pair<ChartConfigId, ChartConfig*> overiddenChartConfig = std::make_pair( ChartConfigId::None, nullptr );;
+	std::map<ChartConfigId, ChartConfig*> overiddenChartConfig;
 
 	std::vector<HoroscopeRole> chartRoles;
 

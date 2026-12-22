@@ -162,8 +162,7 @@ void CeLabelledAnnulus::paint( Painter *painter, const MRect& /*refreshRect*/ )
 	debuglog << "CeLabelledAnnulus::drawAnnulusSegment " << annulus->degreeMarkerCfg.show;
 	if ( annulus->degreeMarkerCfg.show )
 	{
-		// TODO raus mit radius
-		paintDegreeScale( painter, annulus->degreeMarkerCfg.radius, annulus->degreeMarkerCfg );
+		paintDegreeScale( painter, annulus->degreeMarkerCfg, getPen() );
 	}
 }
 

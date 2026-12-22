@@ -1,69 +1,82 @@
 {
     "configs": [
         {
-            "name": "Generic East",
-            "geom": "Rectangle",
-            "EastGrid": {
-								"radius": 80
-            },
-            "Signs": {
-								"radius": 90,
-								"innerRadius": 80,
-								"rLabels": 85,
-                "degreeMarkerCfg": {
-                    "show": false
+            "name": "South Indian chart/no outer frame",
+            "SouthGrid": {
+                "showOuterFrame": false
+						}
+        },
+        {
+            "name": "South Indian chart/wide frame",
+            "SouthGrid": {
+                "outerFramePen": {
+                    "width": 3
                 }
-					}
+						}
         },
         {
-            "name": "Generic South",
-            "geom": "Rectangle",
-            "SouthGrid": {}
+            "name": "East Indian chart/no outer frame GEHT nicht",
+            "EastGrid": {
+                "showOuterFrame": false
+						}
         },
         {
-            "name": "Generic Diamond",
-            "geom": "Rectangle",
-            "DiamondGrid": {}
+            "name": "East Indian chart/wide frame",
+            "EastGrid": {
+                "outerFramePen": {
+                    "width": 3
+                }
+						}
         },
         {
-            "name": "Generic Sbc without frame",
-            "geom": "Rectangle",
+            "name": "North Indian chart/no outer frame",
+            "DiamondGrid": {
+                "showOuterFrame": false
+						}
+        },
+        {
+            "name": "North Indian chart/wide frame",
+            "DiamondGrid": {
+                "outerFramePen": {
+                    "width": 3
+                }
+						}
+        },
+        {
+            "name": "Sarvatobhadra chart without frame",
             "SbcGrid": {
                 "showOuterFrame": false
             }
         },
         {
-            "name": "Generic Sbc with wide frame",
-            "geom": "Rectangle",
+            "name": "Sarvatobhadra chart/wide frame",
             "SbcGrid": {
-                "showOuterFrame": true,
                 "outerFramePen": {
-                    "color": "grey",
-                    "width": 3,
-                    "style": "Solid"
+                    "width": 3
                 }
             }
         },
         {
             "name": "East Indian Ellipse",
-            "geom": "Ellipse",
-            "EastGrid": {}
+            "EastGrid": {
+							"geometryType": "Ellipse"
+						}
         },
         {
             "name": "East Indian Triangle",
-            "geom": "Triangle",
-            "EastGrid": {}
+            "EastGrid": {
+								"geometryType": "Triangle"
+						}
         },
         {
-            "name": "EAST Indian larger Radius",
-            "geom": "Rectangle",
+            "name": "EAST Indian larger Radius TODO",
             "EastGrid": {
-                "radius": 100
+                "radius": 101
             }
         },
         {
             "name": "EAST Test 2",
-            "geom": "Ellipse",
+            "geometryType": "Ellipse",
             "forcedZodiacStart": 75,
             "EastGrid": {
                 "radius": 100
@@ -75,20 +88,13 @@
             }
         },
         {
-            "name": "Diamond Test",
-            "geom": "Rectangle",
-            "DiamondGrid": {}
-        },
-        {
-            "name": "Diamond 2",
-            "geom": "Ellipse",
+            "name": "Diamond Ellipse",
             "DiamondGrid": {
                 "geometryType": "Ellipse"
             }
         },
         {
             "name": "SOUTH Indian Test",
-            "geom": "Rectangle",
             "SouthGrid": {},
             "Disc": {
                 "radius": 44,
@@ -99,7 +105,6 @@
         },
         {
             "name": "South Indian with logo",
-            "geom": "Rectangle",
             "Image": {
                 "geom": "Rectangle",
                 "show": true,
@@ -112,21 +117,6 @@
                 }
             },
             "SouthGrid": {}
-        },
-        {
-            "name": "South Indian Double frame",
-            "geom": "Rectangle",
-            "Southrid": {},
-            "disc": {
-                "radius": 91
-            }
-        },
-        {
-            "name": "South Indian Ellipse",
-            "geom": "Ellipse",
-            "SouthGrid": {
-                "geometryType": "Ellipse"
-            }
         }
     ]
 }

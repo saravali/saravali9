@@ -47,6 +47,8 @@
 
 #include <format>
 
+#define DEBUG_DIAMONDCHART
+
 /*************************************************//**
 *
 *   Chart implementation for North Indian (Diamond) charts.
@@ -93,7 +95,9 @@ protected:
 	virtual void setupFieldRectangles() override
 	{
 		Horoscope_ptr h = chart->getFirstHoroscope();
+#ifdef DEBUG_DIAMONDCHART
 		debuglog << "DiamondChart::setupFieldRectangles";
+#endif
 		CgVedicChartGrid *cg = getGeom();
 
 		if ( h )
@@ -104,7 +108,9 @@ protected:
 			positionOffset = (int)expert.calcVarga( h->getLongitude( PlanetId::Ascendant,
 				props->getEffectiveViewpoint( Viewpoint::Vedic )),
 				chart->getVarga() );
+#ifdef DEBUG_DIAMONDCHART
 			debuglog << "DiamondChart::setupFieldRectangles offset " << positionOffset;
+#endif
 		}
 		else
 		{
@@ -117,7 +123,9 @@ protected:
 		const double yr = center.imag() - nw_outer.imag();
 		const double xi = .5 * xr;
 		const double yi = .5 * yr;
+#ifdef DEBUG_DIAMONDCHART
 		debuglog << "DiamondChart::setupFieldRectangles offset " << positionOffset << " center " << center << " h " << h.get();
+#endif
 
 		const MRect rects[12] =
 		{
@@ -154,7 +162,9 @@ protected:
 		// the rectangle around center item will be left out
 		const MComplex center = chart->getCenter();
 		const double r = .5 * std::min( centerItem.rect.width, centerItem.rect.height );
-		debuglog << "DiamondChart::paintGrid rxymax " << chart->getXyMax() << " center rect" << r;
+#ifdef DEBUG_DIAMONDCHART
+		debuglog << "DiamondChart::paintGrid rxymax " << chart->getXyMax() << " center rect" << r << " centerItem rect " << centerItem.rect;
+#endif
 
 		const std::list<std::pair<MComplex,MComplex>> l = {
 			{ p_north, p_east },
@@ -168,7 +178,9 @@ protected:
 		};
 		for( const std::pair<MComplex,MComplex> &p : l )
 		{
-			debuglog << "paintGrid  " << p.first << " /" << p.second;
+#ifdef DEBUG_DIAMONDCHART
+			debuglog << "DiamondChart::paintGrid  " << p.first << " /" << p.second;
+#endif
 			painter->drawLine( p.first, p.second );
 		}
 
@@ -205,6 +217,33 @@ protected:
 		{
 			rect = fields[i].rect;
 			rect.grow( -rtol );
+
+			// move items if center of the chart is occupied
+			switch( i )
+			{
+				// first house
+				case 0:
+					rect.y -= .5 * centerItem.height;
+				break;
+
+				// 4th house
+				case 3:
+					rect.x -= .5 * centerItem.width;
+				break;
+
+				// 7th house
+				case 6:
+					rect.y += .5 * centerItem.height;
+				break;
+
+				// 10th house
+				case 9:
+					rect.x += .5 * centerItem.width;
+				break;
+
+				default:
+				break;
+			}
 
 			spt.formatAndDrawTextItem( getNorthIndianSignLabel( (Sign)red12( positionOffset + i )), rect, fields[i].gravitation );
 		}

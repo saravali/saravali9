@@ -35,6 +35,7 @@
 
 #include "ChartConfig.h"
 #include "ContextProperties.h"
+#include "enumserializer.h"
 #include "HybridChart.h"
 #include "Horoscope.h"
 #include "Lang.h"
@@ -145,6 +146,7 @@ protected:
 	virtual void paintGrid( Painter *painter, const MRect& /*refreshRect*/ ) override
 	{
 		CgVedicChartGrid *cg = getGeom();
+		//debuglog << "OTTO " << cg->geometryType;
 
 		std::list<std::pair<MComplex,MComplex>> l;
 		l = {
@@ -181,6 +183,7 @@ ChartElementBase *ChartElementFactory::createEastIndianChartGrid( CgElement *cge
 {
 	CgVedicChartGrid *grid = dynamic_cast<CgVedicChartGrid*>( cge );
 	assert( grid );
+	debuglog << "ChartElementFactory::createEastIndianChartGrid geom " << enum_to_string( grid->geometryType );
 	return new EastIndianChart( chart, grid );
 }
 

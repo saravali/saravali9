@@ -70,9 +70,9 @@ protected:
 	wxChoice* choice_leftside;
 	wxStaticText* label_house_number_style;
 	wxChoice* choice_house_number_style;
-	wxCheckBox* check_coloredplanets;
-	wxCheckBox* check_use_sign_colors;
-	wxCheckBox* check_use_house_colors;
+	wxCheckBox* check_use_planetcolors;
+	wxCheckBox* check_use_signcolors;
+	wxCheckBox* check_use_housecolors;
 	// end wxGlade
 }; // wxGlade: end class
 

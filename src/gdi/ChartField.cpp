@@ -49,6 +49,8 @@
 
 extern Gdiconfig *gdiconfig;
 
+#define DEBUG_CHARTFIELD
+
 /*****************************************************
 **
 **   ChartField   ---   Constructor
@@ -247,7 +249,9 @@ void ChartField::drawText( Painter *painter, const FieldPart part, const MComple
 	const MString &tf = getContents( part == FieldPart::Outer ? chart->getSecondRole() : chart->getFirstRole() );
 	if (! tf.isEmpty())
 	{
+#ifdef DEBUG_CHARTFIELD
 		debuglog << "ChartField::drawText " << tf;
+#endif
 		MRect r = calculateModifiedRect( part, baseOuterMargin );
 
 // DEBUG: draw border of the field rect
@@ -264,7 +268,8 @@ void ChartField::drawText( Painter *painter, const FieldPart part, const MComple
 			// TODO das geht gar nicht, weil die Planeten separate Farben brauchen.
 			//painter->setTextColor( gdiconfig->chartColors.getPlanetColor( term.getFirstObject() )); }
 		}
-		constexpr MComplex marginExtent( 1, 1 );
+		//constexpr MComplex marginExtent( 1, 1 );
+		constexpr MComplex marginExtent( 10, 10 );
 		DocHelper( painter, marginExtent ).formatAndDrawTextItem( tf, r, align );
 	}
 }
@@ -276,7 +281,9 @@ void ChartField::drawText( Painter *painter, const FieldPart part, const MComple
 ******************************************************/
 void ChartField::drawLabel( Painter *painter )
 {
+#ifdef DEBUG_CHARTFIELD
 	debuglog << "ChartField::drawLabel " << label;
+#endif
 	if ( ! label.isEmpty() )
 	{
 		DocHelper( painter ).formatAndDrawTextItem( label, rect, Align::South );
@@ -600,8 +607,10 @@ MRect ChartField::calculateModifiedRect( const FieldPart &mode, const MComplex d
 		break;
 	}
 
+#ifdef DEBUG_CHARTFIELD
 	debuglog << "ChartField::calculateModifiedRect rect " << rect << " r " << r
 		<< " gravitation " << (int)gravitation << " part " << (int)mode << " margin " << dmargin;
+#endif
 	return r;
 }
 

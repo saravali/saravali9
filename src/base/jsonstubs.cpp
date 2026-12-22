@@ -288,7 +288,7 @@ mostream& operator <<( mostream &o, const MRect &a )
 }
 
 
-// IN class CgElement defined in src/base/geometry.h line 77
+// IN class CgElement defined in src/base/geometry.h line 78
 void CgElement::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "radius" ] )
@@ -314,7 +314,7 @@ void CgElement::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgElement defined in src/base/geometry.h line 77
+// OUT class CgElement defined in src/base/geometry.h line 78
 Json::Value CgElement::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -327,7 +327,7 @@ Json::Value CgElement::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgDisk defined in src/base/geometry.h line 120
+// IN class CgDisk defined in src/base/geometry.h line 121
 void CgDisk::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "markerLength" ] )
@@ -365,7 +365,7 @@ void CgDisk::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgDisk defined in src/base/geometry.h line 120
+// OUT class CgDisk defined in src/base/geometry.h line 121
 Json::Value CgDisk::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -381,7 +381,7 @@ Json::Value CgDisk::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgError defined in src/base/geometry.h line 157
+// IN class CgError defined in src/base/geometry.h line 158
 void CgError::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "message" ] )
@@ -423,7 +423,7 @@ void CgError::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgError defined in src/base/geometry.h line 157
+// OUT class CgError defined in src/base/geometry.h line 158
 Json::Value CgError::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -440,7 +440,7 @@ Json::Value CgError::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgInlayImage defined in src/base/geometry.h line 182
+// IN class CgInlayImage defined in src/base/geometry.h line 183
 void CgInlayImage::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "align" ] )
@@ -486,7 +486,7 @@ void CgInlayImage::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgInlayImage defined in src/base/geometry.h line 182
+// OUT class CgInlayImage defined in src/base/geometry.h line 183
 Json::Value CgInlayImage::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -504,7 +504,7 @@ Json::Value CgInlayImage::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgVedicChartGrid defined in src/base/geometry.h line 207
+// IN class CgVedicChartGrid defined in src/base/geometry.h line 208
 void CgVedicChartGrid::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "showOuterFrame" ] )
@@ -550,7 +550,7 @@ void CgVedicChartGrid::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgVedicChartGrid defined in src/base/geometry.h line 207
+// OUT class CgVedicChartGrid defined in src/base/geometry.h line 208
 Json::Value CgVedicChartGrid::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -568,7 +568,7 @@ Json::Value CgVedicChartGrid::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgAnnulus defined in src/base/geometry.h line 236
+// IN class CgAnnulus defined in src/base/geometry.h line 237
 void CgAnnulus::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "innerRadius" ] )
@@ -618,7 +618,7 @@ void CgAnnulus::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgAnnulus defined in src/base/geometry.h line 236
+// OUT class CgAnnulus defined in src/base/geometry.h line 237
 Json::Value CgAnnulus::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -637,7 +637,7 @@ Json::Value CgAnnulus::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class DegreeMarkerConfig defined in src/base/geometry.h line 270
+// IN class DegreeMarkerConfig defined in src/base/geometry.h line 271
 void DegreeMarkerConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "show" ] )
@@ -687,7 +687,7 @@ void DegreeMarkerConfig::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class DegreeMarkerConfig defined in src/base/geometry.h line 270
+// OUT class DegreeMarkerConfig defined in src/base/geometry.h line 271
 Json::Value DegreeMarkerConfig::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -706,7 +706,7 @@ Json::Value DegreeMarkerConfig::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgLabelledAnnulus defined in src/base/geometry.h line 299
+// IN class CgLabelledAnnulus defined in src/base/geometry.h line 300
 void CgLabelledAnnulus::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "rLabels" ] )
@@ -788,7 +788,7 @@ void CgLabelledAnnulus::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgLabelledAnnulus defined in src/base/geometry.h line 299
+// OUT class CgLabelledAnnulus defined in src/base/geometry.h line 300
 Json::Value CgLabelledAnnulus::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
@@ -815,12 +815,16 @@ Json::Value CgLabelledAnnulus::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgPlanetRing defined in src/base/geometry.h line 347
+// IN class CgPlanetRing defined in src/base/geometry.h line 348
 void CgPlanetRing::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "nextOuterRadiusDelta" ] )
 	{
 		extractFromJson( v[ "nextOuterRadiusDelta" ], nextOuterRadiusDelta, jh ); 
+	}
+	if ( v[ "delimiterCirclePen" ] )
+	{
+		extractFromJson( v[ "delimiterCirclePen" ], delimiterCirclePen, jh ); 
 	}
 	if ( v[ "rLabels" ] )
 	{
@@ -901,11 +905,12 @@ void CgPlanetRing::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgPlanetRing defined in src/base/geometry.h line 347
+// OUT class CgPlanetRing defined in src/base/geometry.h line 348
 Json::Value CgPlanetRing::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;
 	v[ "nextOuterRadiusDelta" ] = writeToJson( nextOuterRadiusDelta, jh );
+	v[ "delimiterCirclePen" ] = writeToJson( delimiterCirclePen, jh );
 	v[ "rLabels" ] = writeToJson( rLabels, jh );
 	v[ "labelSize" ] = writeToJson( labelSize, jh );
 	v[ "useSymbols" ] = writeToJson( useSymbols, jh );
@@ -929,7 +934,7 @@ Json::Value CgPlanetRing::toJsonValue( JsonHandler &jh ) const
 }
 
 
-// IN class CgUranianDisk defined in src/base/geometry.h line 379
+// IN class CgUranianDisk defined in src/base/geometry.h line 383
 void CgUranianDisk::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 {
 	if ( v[ "degreeMarker" ] )
@@ -1055,7 +1060,7 @@ void CgUranianDisk::fromJsonValue( const Json::Value &v, JsonHandler &jh )
 }
 
 
-// OUT class CgUranianDisk defined in src/base/geometry.h line 379
+// OUT class CgUranianDisk defined in src/base/geometry.h line 383
 Json::Value CgUranianDisk::toJsonValue( JsonHandler &jh ) const
 {
 	Json::Value v;

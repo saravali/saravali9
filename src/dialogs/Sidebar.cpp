@@ -135,7 +135,9 @@ SidebarPanel *SidebarPanelFactory::createSidebarPanel( wxWindow *parent, Context
 	wxBoxSizer* sizer_main = new wxBoxSizer( wxVERTICAL );
 	panel->SetSizer( sizer_main );
 
+#ifdef DEBUG_SIDEBAR
 	debuglog << "SidebarPanelFactory::createSidebarPanel uranian context " << ucontext;
+#endif
 
 	switch( ucontext )
 	{
@@ -614,7 +616,9 @@ wxSizer *SidebarPanelFactory::createItemGridSizer( SidebarPanel *panel, const st
 
 	for( const SidebarItem &item : items )
 	{
+#ifdef DEBUG_SIDEBAR
 		debuglog << "SidebarPanelFactory::createItemGridSizer itemn " << (int)item;
+#endif
 		switch( item )
 		{
 			case SidebarItem::ChartDivision:
@@ -733,9 +737,14 @@ SidebarPanel::SidebarPanel( wxWindow* parent, int id, ContextProps_ptr props, co
 **   SidebarPanel   ---   OnCommand
 **
 ******************************************************/
+#ifdef DEBUG_SIDEBAR
 void SidebarPanel::OnCommand( wxCommandEvent &event )
 {
 	debuglog << "SidebarPanel::OnCommand " << event.GetId();
+#else
+void SidebarPanel::OnCommand( wxCommandEvent& )
+{
+#endif
 	updateUi();
 	emitChangeEvent();
 }
@@ -745,9 +754,14 @@ void SidebarPanel::OnCommand( wxCommandEvent &event )
 **   SidebarPanel   ---   OnRefreshCommand
 **
 ******************************************************/
+#ifdef DEBUG_SIDEBAR
 void SidebarPanel::OnRefreshCommand( wxCommandEvent &event )
 {
 	debuglog << "SidebarPanel::OnRefreshCommand " << event.GetId();
+#else
+void SidebarPanel::OnRefreshCommand( wxCommandEvent& )
+{
+#endif
 	updateUi();
 
 	wxCommandEvent e( COMMAND_SIDEPANEL_REFRESH, GetId());
@@ -759,9 +773,14 @@ void SidebarPanel::OnRefreshCommand( wxCommandEvent &event )
 **   SidebarPanel   ---   OnSortCommand
 **
 ******************************************************/
+#ifdef DEBUG_SIDEBAR
 void SidebarPanel::OnSortCommand( wxCommandEvent &event )
 {
 	debuglog << "SidebarPanel::OnSortCommand " << event.GetId();
+#else
+void SidebarPanel::OnSortCommand( wxCommandEvent& )
+{
+#endif
 	updateUi();
 
 	wxCommandEvent e( COMMAND_SIDEPANEL_SORT, GetId());
@@ -786,7 +805,9 @@ void SidebarPanel::setDegreeSpinValue( const double& )
 void SidebarPanel::OnCheckOffsetToggle( wxCommandEvent &event )
 {
 	const bool isChecked = event.IsChecked();
+#ifdef DEBUG_SIDEBAR
 	debuglog << "SidebarPanel::OnCheckOffsetToggle checked " << isChecked;
+#endif
 	if ( spinOffset )
 	{
 		spinOffset->Enable( isChecked );
@@ -806,7 +827,9 @@ void SidebarPanel::OnCheckOffsetToggle( wxCommandEvent &event )
 ******************************************************/
 void SidebarPanel::OnChoice( wxCommandEvent &event )
 {
+#ifdef DEBUG_SIDEBAR
 	debuglog << "SidebarPanel::OnChoice id " << event.GetId();
+#endif
 	switch( event.GetId())
 	{
 		case SBE_CHART_DIVISION:
@@ -836,7 +859,9 @@ void SidebarPanel::OnChoice( wxCommandEvent &event )
 ******************************************************/
 void SidebarPanel::OnOffsetSpin( wxSpinEvent& )
 {
+#ifdef DEBUG_SIDEBAR
 	debuglog << "SidebarPanel::OnOffsetSpin";
+#endif
 }
 
 /*****************************************************
@@ -846,7 +871,9 @@ void SidebarPanel::OnOffsetSpin( wxSpinEvent& )
 ******************************************************/
 void SidebarPanel::OnSpin( wxSpinEvent& )
 {
+#ifdef DEBUG_SIDEBAR
 	debuglog << "SPIN";
+#endif
 	assert( spinOrbis );
 	usection->orbis = spinOrbis->GetValue() / 60.0;
 	emitChangeEvent();
@@ -859,7 +886,9 @@ void SidebarPanel::OnSpin( wxSpinEvent& )
 ******************************************************/
 void SidebarPanel::OnMatchFormulas( wxCommandEvent& )
 {
+#ifdef DEBUG_SIDEBAR
 	debuglog << "SidebarPanel::OnMatchFormulas";
+#endif
 	usection->matchCount = 0;
 	updateUi();
 	emitChangeEvent();
@@ -872,7 +901,9 @@ void SidebarPanel::OnMatchFormulas( wxCommandEvent& )
 ******************************************************/
 void SidebarPanel::OnToggleOffset( wxCommandEvent &event )
 {
+#ifdef DEBUG_SIDEBAR
 	debuglog << "SidePanel OnToggleOffset " << event.IsChecked();
+#endif
 	usection->offsetToggle = event.IsChecked();
 	wxCommandEvent e( COMMAND_SIDEPANEL_OFFSET, GetId());
 	e.SetInt( (int)event.IsChecked());
@@ -887,8 +918,10 @@ void SidebarPanel::OnToggleOffset( wxCommandEvent &event )
 void SidebarPanel::OnIdle( wxIdleEvent& )
 {
 	extern Astroconfig *astroconfig;
+#ifdef DEBUG_SIDEBAR
 	static int count = 0;
 	debuglog << "SidebarPanel::OnIdle";
+#endif
 
 	if ( matchCountField && myMatchCount != usection->matchCount )
 	{
@@ -904,7 +937,9 @@ void SidebarPanel::OnIdle( wxIdleEvent& )
 		matchCountField->setLabel( s );
 		matchCountField->Refresh();
 		myMatchCount = usection->matchCount;
+#ifdef DEBUG_SIDEBAR
 		debuglog << " SidebarPanel::OnIdle " << ++count << " match count " << usection->matchCount;
+#endif
 	}
 }
 
@@ -916,7 +951,9 @@ void SidebarPanel::OnIdle( wxIdleEvent& )
 void SidebarPanel::updateUi()
 {
 	TransferDataFromWindow();
+#ifdef DEBUG_SIDEBAR
 	debuglog << "SidebarPanel::updateUi context " << ucontext;
+#endif
 
 	if ( choiceHouse ) choiceHouse->Enable( usection->chartDivision == 1 );
 	if ( labelHouseType ) labelHouseType->Enable( usection->chartDivision == 1 );
@@ -942,7 +979,9 @@ void SidebarPanel::updateUi()
 		checkDueDateTime->Enable( usection->matchesShowDuedate );
 	}
 
+#ifdef DEBUG_SIDEBAR
 	debuglog << "SidebarPanel::updateUi hasActiveRole( HoroscopeRole::Progressive ): " << std::boolalpha << b;
+#endif
 }
 
 /*****************************************************

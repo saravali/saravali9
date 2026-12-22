@@ -10,6 +10,20 @@
             }
         },
         {
+            "name": "Uranian default/yellow disk, solid outer delimiter circles",
+            "extends": "Default Uranian Chart",
+            "UranianDisk": {
+                "brush": {
+                    "color": "#fff8e0"
+                }
+            },
+						"UranianPlanetRing" : {
+							"delimiterCirclePen" : {
+								"style" : "Solid"
+							}
+						}
+        },
+        {
             "name": "Uranian default/transparent disk",
             "extends": "Default Uranian Chart",
             "UranianDisk": {
@@ -27,6 +41,26 @@
                     "filename": "madera.jpg"
                 }
             }
+        },
+        {
+            "name": "Uranian default/ TEST degree scale",
+            "extends": "Default Uranian Chart",
+            "UranianDisk": {
+									"degreeMarker" : {
+											"show5DegreeFrame" : false,
+											"show10DegreeFrame" : true,
+											"pen1" : {
+												"style" : "Dot"
+											},
+											"pen5" : {
+												"width" : 2
+											},
+											"pen10" : {
+												"color" : "red",
+												"width" : 3
+											}
+									}
+						}
         },
         {
             "name": "Uranian Minimalistic",

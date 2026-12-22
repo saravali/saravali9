@@ -47,7 +47,6 @@ class wxPanel;
 class wxStaticText;
 
 template<class E> class RearrangableListCtrl;
-typedef RearrangableListCtrl<PlanetId> RearrangableListCtrlPlanetId;
 
 // begin wxGlade: ::dependencies
 // end wxGlade
@@ -88,7 +87,7 @@ private:
 
 protected:
 	// begin wxGlade: PlanetConflet::attributes
-	RearrangableListCtrlPlanetId* listctrl;
+	RearrangableListCtrl<PlanetId>* listctrl;
 	wxStaticText* label_planet_textformat;
 	wxChoice* choice_factor_textformat;
 	wxStaticText* label_node_names;

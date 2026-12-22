@@ -152,7 +152,7 @@ protected:
 
 	void paintAnnulusConnector( Painter*, const double &angle, const CgDisk &disc, const double &r );
 
-	void paintDegreeScale( Painter*, const double &radius, const DegreeMarkerConfig&, const int division = 1,
+	void paintDegreeScale( Painter*, const DegreeMarkerConfig&, const wxPen &defaultPen, const int division = 1,
 		const bool paintDegreeNumbers = false );
 
 	double getChartOrigin() const;

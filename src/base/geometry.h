@@ -40,6 +40,7 @@
 
 enum class CgElementType
 {
+	// json:enum
 	None = -1,
 	Disk = 0,
 	Annulus,
@@ -67,7 +68,6 @@ enum class CgElementType
 	First = Disk,
 	Last = Error
 };
-mostream& operator <<( mostream&, const CgElementType& );
 
 /*************************************************//**
 *
@@ -210,7 +210,7 @@ public:
 	CgVedicChartGrid(
 		const CgElementType &type,
 		const double radius = 90.0,
-		const ChartShape geom = ChartShape::Inherited )
+		const ChartShape geom = ChartShape::Rectangle )
 	 : CgDisk( type, radius, geom )
 	 {
 	 }
@@ -273,9 +273,9 @@ struct DegreeMarkerConfig : public Jsonable
 	bool show = true;
 	double radius = 100;
 
-	double wDegree1 = 3;
-	double wDegree5 = 4;
-	double wDegree10 = 5;
+	double wDegree1 = -2;
+	double wDegree5 = -3;
+	double wDegree10 = -4;
 
 	bool show1DegreeFrame = false;
 	bool show5DegreeFrame = false;
@@ -364,7 +364,10 @@ public:
 	virtual CgElement* clone() override { return new CgPlanetRing( *this ); }
 
 	// json:start
-	double nextOuterRadiusDelta;
+	 double nextOuterRadiusDelta;
+
+	 // delimiter circle for separation of roles in multitransit etc.
+	 wxPen delimiterCirclePen;
 
 	// impls in jsonstubs.cpp
 	virtual void fromJsonValue( const Json::Value&, JsonHandler& ) override;
@@ -393,6 +396,8 @@ public:
 		houseOuterRadius = .6 * radius;
 		houseInnerRadius = .4 * radius;
 		houseRLabels = .5 * radius;
+
+		degreeMarker.radius = radius;
 	}
 
 	virtual CgElement* clone() override { return new CgUranianDisk( *this ); }

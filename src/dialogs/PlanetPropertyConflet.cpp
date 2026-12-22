@@ -79,7 +79,7 @@ PlanetPropertyConflet::PlanetPropertyConflet( wxWindow *parent, const Viewpoint 
 	wxBoxSizer* sizer_main = new wxBoxSizer(wxHORIZONTAL);
 	wxStaticBoxSizer* sizer_columns = new wxStaticBoxSizer(new wxStaticBox(this, wxID_ANY, _("Columns")), wxHORIZONTAL);
 	sizer_main->Add(sizer_columns, 1, wxEXPAND, 0);
-	listctrl = new RearrangableListCtrlColumnGroup(sizer_columns->GetStaticBox(), CD_LIST, cfg.columnGroups);
+	listctrl = new RearrangableListCtrl<ColumnGroup>(sizer_columns->GetStaticBox(), CD_LIST, cfg.columnGroups);
 	sizer_columns->Add(listctrl, 1, wxEXPAND, 0);
 	wxBoxSizer* sizer_format = new wxBoxSizer(wxVERTICAL);
 	sizer_columns->Add(sizer_format, 1, wxEXPAND, 0);
@@ -164,7 +164,7 @@ PlanetPropertyConflet::PlanetPropertyConflet( wxWindow *parent, const Viewpoint 
 	sizer_nakshatra->Add(choice_nakshatra_textformat, 0, wxALL, 3);
 	wxStaticBoxSizer* sizer_preview = new wxStaticBoxSizer(new wxStaticBox(this, wxID_ANY, _("Preview")), wxVERTICAL);
 	sizer_main->Add(sizer_preview, 1, wxALL|wxEXPAND, 3);
-	panel_preview = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SUNKEN|wxTAB_TRAVERSAL);
+	panel_preview = new wxPanel(sizer_preview->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SUNKEN|wxTAB_TRAVERSAL);
 	sizer_preview->Add(panel_preview, 1, wxALL|wxEXPAND, 3);
 	wxFlexGridSizer* grid_previewpanel = new wxFlexGridSizer(1, 1, 3, 3);
 	preview = new TextWidget(panel_preview, props, WidgetCategory::TextGeneric);

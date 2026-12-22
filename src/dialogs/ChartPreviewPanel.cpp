@@ -133,6 +133,12 @@ ChartPreviewPanel::~ChartPreviewPanel()
 void ChartPreviewPanel::setChartConfig( ChartConfig *cfg )
 {
 	chart->setChartConfig( chartConfigId, cfg );
+
+	// UranianDisk uses signs and houses from western chart, so override this ChartConfigId as well
+	if ( chartConfigId == ChartConfigId::Uranian )
+	{
+		chart->setChartConfig( ChartConfigId::Western, cfg );
+	}
 }
 
 /*****************************************************

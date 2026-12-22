@@ -63,12 +63,13 @@ private:
 
 protected:
 	// begin wxGlade: ChartOptionsUranian::attributes
-	wxCheckBox* check_coloredplanets;
-	wxCheckBox* check_use_sign_colors;
 	wxStaticText* label_chartorigin;
 	wxChoice* choice_chart_origin;
 	wxStaticText* label_chartcenter;
 	wxChoice* choice_chart_center;
+	wxCheckBox* check_use_planetcolors;
+	wxCheckBox* check_use_signcolors;
+	wxCheckBox* check_use_housecolors;
 	wxCheckBox* check_showmatches;
 	// end wxGlade
 }; // wxGlade: end class

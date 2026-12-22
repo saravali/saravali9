@@ -73,7 +73,6 @@ protected:
 	{
 		CgLabelledAnnulus *annulus = getGeom();
 		assert( annulus );
-		debuglog << "WesternSigns::paint useSymbols " << annulus->useSymbols;
 		const Viewpoint viewpoint = chart->getViewpoint();
 
 		ChartConfig *cfg = getChartConfig();
@@ -81,6 +80,7 @@ protected:
 		const wxColour color = cfg->showSignColors ?
 			gdiconfig->chartColors.getSignFgColor( (Sign)f )
 			: wxColour();
+		debuglog << "WesternSigns::paint useSymbols " << annulus->useSymbols << " cfg->showSignColors " << cfg->showSignColors;
 
 		if ( annulus->useSymbols )
 		{

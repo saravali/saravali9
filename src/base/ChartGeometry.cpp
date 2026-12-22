@@ -279,6 +279,7 @@ CgElement *ChartGeometryLoader::createDefaultElement( const CgElementType &type 
 		case CgElementType::Signs:
 		{
 			CgLabelledAnnulus *annulus = new CgLabelledAnnulus( CgElementType::Signs, 92, 79, 86 );
+			annulus->labelSize = 150;
 			annulus->degreeMarkerCfg.show = true;
 			return annulus;
 		}

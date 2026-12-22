@@ -458,21 +458,26 @@ void PlanetRing::paint( Painter *painter, const MRect& /*refreshRect*/ )
 
 	setInheritedStyle( painter );
 	const wxPen defaultPen = getPen();
-	const wxPen dotPen( painter->getPenColor(), 1,  wxPENSTYLE_DOT );
 	painter->setPen( defaultPen );
 	double p1radius = 0;
 	double p2radius = 0;
 
-	// step 1: print circles for each role > 0
-	//for( uint i = 0; i < chartRoles.size(); i++ )
-	for( uint i = 0; i < chartRoles.size() - 1; i++ )
+	// step 1: print delimiter circles for each role > 0
+	const bool paintDelimiterCircles = chartRoles.size() > 1;
+	if ( paintDelimiterCircles )
 	{
-		if ( i > 0 || ! reverseFirstRole )
+		wxPen delimiterCirclePen( painter->getPenColor(), 1,  wxPENSTYLE_DOT );
+		softOverridePen( delimiterCirclePen, geom->delimiterCirclePen );
+
+		for( uint i = 0; i < chartRoles.size() - 1; i++ )
 		{
-			painter->setPen( dotPen );
-			paintDisk( painter, getOuterRadiusForRoleIndex( i ));
-			painter->setPen( defaultPen );
+			if ( i > 0 || ! reverseFirstRole )
+			{
+				painter->setPen( delimiterCirclePen );
+				paintDisk( painter, getOuterRadiusForRoleIndex( i ));
+			}
 		}
+		painter->setPen( defaultPen );
 	}
 
 	// step 2: print connector lines from circle to planet, including buckle if correctedLongitude is relevant
@@ -481,25 +486,29 @@ void PlanetRing::paint( Painter *painter, const MRect& /*refreshRect*/ )
 		const HoroscopeRole role = chartRoles[i];
 		const double radius = getLabelRadiusForRoleIndex( i );
 
+		p1radius = geom->radius;
+		p2radius = geom->radius + geom->markerLength;
+		if ( i > 1 )
+		{
+			// buckle of connector begins on outer circle of last role
+			p2radius = getOuterRadiusForRoleIndex( i - 1 );
+		}
+		// planets inside for first role (radix)
+		if ( reverseFirstRole && role == chart->getFirstRole() )
+		{
+			p1radius = geom->innerRadius;
+			p2radius = geom->innerRadius - geom->markerLength;
+		}
+
+		// for the inner circle in western we cannot override the marker line because of backgound patterns.
+		// in this case the marker is shorter (i.e. it does not clash with the planet symbol)
+		const double markerEndpointShortener = reverseFirstRole && role == chart->getFirstRole() ? 3 : 0;
+
 		for( PlanetRingItem *item : items[ role ] )
 		{
-			p1radius = geom->radius;
-			p2radius = geom->radius + geom->markerLength;
-			if ( i > 1 )
-			{
-				// buckle of connector begins on outer circle of last role
-				p2radius = getOuterRadiusForRoleIndex( i - 1 );
-			}
-			// planets inside for first role (radix)
-			if ( reverseFirstRole && role == chart->getFirstRole() )
-			{
-				p1radius = geom->innerRadius;
-				p2radius = geom->innerRadius - geom->markerLength;
-			}
-
 			const MComplex p0 = diskPointToXy( item->longitude, p1radius, shape );
 			const MComplex p1 = diskPointToXy( item->longitude, p2radius, shape );
-			const MComplex p2 = diskPointToXy( item->correctedLongitude, radius, shape );
+			const MComplex p2 = diskPointToXy( item->correctedLongitude, radius + markerEndpointShortener, shape );
 #ifdef DEBUG_PLANETRING
 	debuglog << "PlanetRing::paint (1) role " << role << " p1radius " << p1radius << " p2radius " << p2radius;
 #endif
@@ -655,7 +664,8 @@ double PlanetRing::getOuterRadius() const
 	{
 		return getOuterRadiusForRoleIndex( chartRoles.size() - 1 );
 	}
-	return 100.0;
+	// else
+	return reverseFirstRole ? 100.0 : getOuterRadiusForRoleIndex( 0 );
 }
 
 /*****************************************************

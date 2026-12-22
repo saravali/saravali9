@@ -42,7 +42,6 @@ enum class DataContext;
 enum class WidgetCategory;
 
 template<class E> class RearrangableListCtrl;
-typedef RearrangableListCtrl<WidgetCategory> RearrangableListCtrlWidgetCategory;
 
 // begin wxGlade: ::dependencies
 // end wxGlade
@@ -74,7 +73,7 @@ private:
 protected:
 	// begin wxGlade: TabbedViewConflet::attributes
 	wxStaticBoxSizer* sizer_tabs;
-	RearrangableListCtrlWidgetCategory* listctrl;
+	RearrangableListCtrl<WidgetCategory>* listctrl;
 	// end wxGlade
 }; // wxGlade: end class
 

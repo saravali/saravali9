@@ -113,7 +113,7 @@ StandardLocationConflet::StandardLocationConflet( wxWindow *parent  )
 	radio_tzmode->SetSelection(0);
 	sizer_tz->Add(radio_tzmode, 0, wxALL, 4);
 	
-	panel_currenttime = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SUNKEN);
+	panel_currenttime = new wxPanel(sizer_standard_location->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SUNKEN);
 	sizer_bottom->Add(panel_currenttime, 1, wxALL|wxEXPAND, 3);
 	wxBoxSizer* sizer_currenttime2 = new wxBoxSizer(wxVERTICAL);
 	wxStaticBoxSizer* sizer_tzsettings = new wxStaticBoxSizer(new wxStaticBox(panel_currenttime, wxID_ANY, _("Current Time and Offsets")), wxVERTICAL);

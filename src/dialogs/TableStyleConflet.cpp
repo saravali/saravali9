@@ -163,7 +163,7 @@ TableStyleConflet::TableStyleConflet( wxWindow *parent )
 	sizer_table_border->Add(check_show_grid, 0, wxALL, 3);
 	wxStaticBoxSizer* sizer_preview = new wxStaticBoxSizer(new wxStaticBox(this, wxID_ANY, _("Preview")), wxVERTICAL);
 	sizer_tablestyles->Add(sizer_preview, 1, wxALL|wxEXPAND, 3);
-	panel_preview = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SUNKEN|wxTAB_TRAVERSAL);
+	panel_preview = new wxPanel(sizer_preview->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SUNKEN|wxTAB_TRAVERSAL);
 	sizer_preview->Add(panel_preview, 1, wxALL|wxEXPAND, 3);
 	wxFlexGridSizer* grid_previewpanel = new wxFlexGridSizer(1, 1, 3, 3);
 	preview = new TextWidget(panel_preview, props, WidgetCategory::TextGeneric);

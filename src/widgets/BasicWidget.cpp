@@ -68,7 +68,7 @@ enum { TOOLTIP_TIMER = wxID_HIGHEST + 1 };
 #define PAINT_EVENT_MEMBUFFER
 #endif
 
-#define DEBUG_BASICWIDGET
+//#define DEBUG_BASICWIDGET
 
 /*****************************************************
 **
@@ -107,21 +107,7 @@ BasicWidget::BasicWidget( wxWindow *parent, ContextProps_ptr props, const Widget
 		debuglog << "BasicWidget " << category << " add toolbar toolbarLabelCtrl " << toolbarLabelCtrl << " this " << this;
 #endif
 	}
-		SetAcceleratorTable( CommandHandler::get()->getAcceleratorTable() );
-
-//TODO siehe 12673
-#if 0
-#if defined( __WXGTK__ )
-	if ( toolbarId == ToolbarWidgetId::None )
-	{
-		SetAcceleratorTable( CommandHandler::get()->getAcceleratorTable() );
-	}
-#else
-  SetAcceleratorTable( CommandHandler::get()->getAcceleratorTable() );
-#endif
-#else
-  //SetAcceleratorTable( CommandHandler::get()->getAcceleratorTable() );
-#endif
+	SetAcceleratorTable( CommandHandler::get()->getAcceleratorTable() );
 
 	setWidgetActions( WidgetActionBundle::Default );
 
@@ -449,7 +435,7 @@ void BasicWidget::OnMouseLeftDown( wxMouseEvent& )
 	if ( wr.coordinatesChanged )
 	{
 		SendSizeEvent();
-		//Refresh();
+		Refresh();
 	}
 	else if ( wr.doRefresh )
 	{
@@ -609,7 +595,7 @@ void BasicWidget::doAction( const WidgetAction &action, const int &offset )
 			warnlog << "BasicWidget::doAction no action assigned to id " << (int)action;
 		break;
 	}
-	//Refresh();
+	Refresh();
 }
 
 /**************************************************************

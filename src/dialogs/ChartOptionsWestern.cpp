@@ -100,12 +100,12 @@ ChartOptionsWestern::ChartOptionsWestern(  wxWindow *parent, ContextProps_ptr pr
 	grid_options->Add(choice_house_number_style, 1, wxALL|wxEXPAND, 3);
 	wxStaticBoxSizer* sizer_colors = new wxStaticBoxSizer(new wxStaticBox(this, wxID_ANY, _("Use Colors for")), wxVERTICAL);
 	sizer_main->Add(sizer_colors, 0, wxALL|wxEXPAND, 3);
-	check_coloredplanets = new wxCheckBox(sizer_colors->GetStaticBox(), wxID_ANY, _("Planets"));
-	sizer_colors->Add(check_coloredplanets, 0, wxALL, 3);
-	check_use_sign_colors = new wxCheckBox(sizer_colors->GetStaticBox(), wxID_ANY, _("Signs"));
-	sizer_colors->Add(check_use_sign_colors, 0, wxALL|wxEXPAND, 3);
-	check_use_house_colors = new wxCheckBox(sizer_colors->GetStaticBox(), wxID_ANY, _("House Numbers"));
-	sizer_colors->Add(check_use_house_colors, 0, wxALL|wxEXPAND, 3);
+	check_use_planetcolors = new wxCheckBox(sizer_colors->GetStaticBox(), wxID_ANY, _("Planets"));
+	sizer_colors->Add(check_use_planetcolors, 0, wxALL, 3);
+	check_use_signcolors = new wxCheckBox(sizer_colors->GetStaticBox(), wxID_ANY, _("Signs"));
+	sizer_colors->Add(check_use_signcolors, 0, wxALL|wxEXPAND, 3);
+	check_use_housecolors = new wxCheckBox(sizer_colors->GetStaticBox(), wxID_ANY, _("House Numbers"));
+	sizer_colors->Add(check_use_housecolors, 0, wxALL|wxEXPAND, 3);
 	
 	grid_options->AddGrowableCol(1);
 	SetSizer(sizer_main);
@@ -119,9 +119,9 @@ ChartOptionsWestern::ChartOptionsWestern(  wxWindow *parent, ContextProps_ptr pr
 	choice_leftside->SetValidator( wxGenericValidator( (int*)&cfg->chartOrientation ));
 
 	// other options
-	check_coloredplanets->SetValidator( wxGenericValidator( &cfg->showPlanetColors ));
-	check_use_sign_colors->SetValidator( wxGenericValidator( &cfg->showSignColors ));
-	check_use_house_colors->SetValidator( wxGenericValidator( &cfg->showHouseColors ));
+	check_use_planetcolors->SetValidator( wxGenericValidator( &cfg->showPlanetColors ));
+	check_use_signcolors->SetValidator( wxGenericValidator( &cfg->showSignColors ));
+	check_use_housecolors->SetValidator( wxGenericValidator( &cfg->showHouseColors ));
 }
 
 /*****************************************************
@@ -134,7 +134,7 @@ void ChartOptionsWestern::updateUi()
 	debuglog << "ChartOptionsWestern::updateUi";
 
 	const bool hasHouses = choice_house_number_style->GetSelection() != 0;
-	check_use_house_colors->Enable( hasHouses );
+	check_use_housecolors->Enable( hasHouses );
 }
 
 

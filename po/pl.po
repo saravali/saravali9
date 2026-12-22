@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Maitreya 6\n"
 "Report-Msgid-Bugs-To: http://saravali.github.io/about.html\n"
-"POT-Creation-Date: 2026-12-18 07:54+0100\n"
+"POT-Creation-Date: 2026-12-22 16:48+0100\n"
 "PO-Revision-Date: 2012-07-18 20:46+0100\n"
 "Last-Translator: Mariusz Gajowniczek <yogamaya@yogamaya.pl>\n"
 "Language-Team: http://yogamaya.pl <yogamaya@yogamaya.pl>\n"
@@ -176,7 +176,7 @@ msgstr "Młodzian"
 msgid "Bride"
 msgstr "Pomost"
 
-#: src/astro/Ashtakoota.cpp:310 src/dialogs/Sidebar.cpp:898
+#: src/astro/Ashtakoota.cpp:310 src/dialogs/Sidebar.cpp:931
 msgid "Result"
 msgstr ""
 
@@ -748,7 +748,7 @@ msgstr "Koniunkcje"
 
 #: src/astro/Formulary.cpp:111 src/astro/MatchWriter.cpp:202
 #: src/base/Lang.cpp:290 src/base/Lang.cpp:313
-#: src/dialogs/ChartColorConflet.cpp:156
+#: src/dialogs/ChartColorConflet.cpp:156 src/dialogs/ChartOptionsUranian.cpp:84
 #: src/dialogs/ChartOptionsWestern.cpp:103 src/gui/MenuProvider.cpp:643
 #: src/gui/MenuProvider.cpp:790
 msgid "Planets"
@@ -912,7 +912,7 @@ msgstr "Grupa"
 msgid "No Matches"
 msgstr "Nic"
 
-#: src/astro/MatchWriter.cpp:165 src/dialogs/Sidebar.cpp:165
+#: src/astro/MatchWriter.cpp:165 src/dialogs/Sidebar.cpp:167
 #, fuzzy
 msgid "Matches"
 msgstr "Dopasuj"
@@ -923,12 +923,12 @@ msgid "filtered"
 msgstr "Filter"
 
 #: src/astro/MatchWriter.cpp:207 src/astro/WesternAspect.cpp:432
-#: src/dialogs/Sidebar.cpp:670 src/dialogs/UranianControls.cpp:151
+#: src/dialogs/Sidebar.cpp:674 src/dialogs/UranianControls.cpp:151
 #: src/dialogs/WesternAspectConflet.cpp:153
 msgid "Orbis"
 msgstr "Orby"
 
-#: src/astro/MatchWriter.cpp:208 src/dialogs/Sidebar.cpp:543
+#: src/astro/MatchWriter.cpp:208 src/dialogs/Sidebar.cpp:545
 msgid "Residuum"
 msgstr ""
 
@@ -937,7 +937,7 @@ msgstr ""
 msgid "deg/day"
 msgstr "Szybkość (stopni/dzień)"
 
-#: src/astro/MatchWriter.cpp:210 src/dialogs/Sidebar.cpp:531
+#: src/astro/MatchWriter.cpp:210 src/dialogs/Sidebar.cpp:533
 #: src/dialogs/UranianControls.cpp:172
 #, fuzzy
 msgid "Due Date"
@@ -1292,7 +1292,7 @@ msgstr ""
 
 #: src/astro/SpWriter.cpp:111 src/base/Commands.cpp:300 src/base/Lang.cpp:156
 #: src/base/Lang.cpp:222 src/dialogs/PlanetPropertyConflet.cpp:146
-#: src/dialogs/Sidebar.cpp:548 src/dialogs/ToolbarConflet.cpp:115
+#: src/dialogs/Sidebar.cpp:550 src/dialogs/ToolbarConflet.cpp:115
 #: src/widgets/AshtakavargaWidget.cpp:108 src/widgets/ShadbalaWidget.cpp:145
 msgid "Text"
 msgstr "Tekst"
@@ -2420,7 +2420,7 @@ msgstr "Pierścień zamknięty"
 msgid "unknown"
 msgstr "nieznane"
 
-#: src/base/ChartGeometry.cpp:568
+#: src/base/ChartGeometry.cpp:569
 #, fuzzy
 msgid "Unknown"
 msgstr "nieznane"
@@ -2798,7 +2798,7 @@ msgid "Goto"
 msgstr "Rok"
 
 #: src/base/Commands.cpp:376 src/dialogs/AtlasDialog.cpp:297
-#: src/dialogs/Sidebar.cpp:176 src/dialogs/Sidebar.cpp:193
+#: src/dialogs/Sidebar.cpp:178 src/dialogs/Sidebar.cpp:195
 msgid "Filter"
 msgstr "Filter"
 
@@ -3033,9 +3033,9 @@ msgid "PP"
 msgstr "PPl"
 
 #: src/base/Lang.cpp:136 src/base/Lang.cpp:201
-#: src/dialogs/ChartOptionsUranian.cpp:86 src/dialogs/Sidebar.cpp:207
-#: src/dialogs/Sidebar.cpp:237 src/dialogs/Sidebar.cpp:261
-#: src/dialogs/Sidebar.cpp:339
+#: src/dialogs/ChartOptionsUranian.cpp:90 src/dialogs/Sidebar.cpp:209
+#: src/dialogs/Sidebar.cpp:239 src/dialogs/Sidebar.cpp:263
+#: src/dialogs/Sidebar.cpp:341
 #, fuzzy
 msgid "Events"
 msgstr "Zdarzenie"
@@ -4943,7 +4943,7 @@ msgstr "Koniunkcje"
 msgid "Declination"
 msgstr "Deklinacja"
 
-#: src/base/Viewpoint.cpp:636 src/dialogs/Sidebar.cpp:540
+#: src/base/Viewpoint.cpp:636 src/dialogs/Sidebar.cpp:542
 #: src/dialogs/UranianControls.cpp:166
 msgid "Speed"
 msgstr ""
@@ -5540,7 +5540,7 @@ msgstr "Promień kąta"
 
 #: src/dialogs/BardiagramConflet.cpp:233 src/dialogs/BasedataConflet.cpp:87
 #: src/dialogs/ChartColorConflet.cpp:174 src/dialogs/ChartColorConflet.cpp:199
-#: src/dialogs/ChartColorConflet.cpp:224 src/dialogs/ChartPreviewPanel.cpp:277
+#: src/dialogs/ChartColorConflet.cpp:224 src/dialogs/ChartPreviewPanel.cpp:283
 #: src/dialogs/PlanetConflet.cpp:148 src/dialogs/PlanetPropertyConflet.cpp:165
 #: src/dialogs/TableStyleConflet.cpp:164
 #: src/dialogs/UranianAspectConflet.cpp:173
@@ -5781,7 +5781,7 @@ msgstr ""
 msgid "Tropical (None)"
 msgstr "Graficznie"
 
-#: src/dialogs/ChartColorConflet.cpp:178
+#: src/dialogs/ChartColorConflet.cpp:178 src/dialogs/ChartOptionsUranian.cpp:86
 #: src/dialogs/ChartOptionsWestern.cpp:105
 msgid "Signs"
 msgstr "Znaki"
@@ -5796,7 +5796,7 @@ msgstr ""
 msgid "Change Brush ..."
 msgstr "Zmien kraj ..."
 
-#: src/dialogs/ChartColorConflet.cpp:203 src/dialogs/Sidebar.cpp:656
+#: src/dialogs/ChartColorConflet.cpp:203 src/dialogs/Sidebar.cpp:660
 msgid "Houses"
 msgstr "Domy"
 
@@ -5846,7 +5846,7 @@ msgstr "Wielkość pozioma"
 msgid "Retrogression Style"
 msgstr "Retrogradacja (R)"
 
-#: src/dialogs/ChartConflet.cpp:163 src/dialogs/ChartOptionsUranian.cpp:78
+#: src/dialogs/ChartConflet.cpp:163 src/dialogs/ChartOptionsUranian.cpp:74
 #: src/dialogs/ChartOptionsVarga.cpp:95
 msgid "Nothing"
 msgstr "Nic"
@@ -5894,41 +5894,43 @@ msgstr "Korzystne/niekorzystne Nakszatry"
 
 #: src/dialogs/ChartOptionsUranian.cpp:62
 #, fuzzy
-msgid "Uranian Options"
+msgid "UranianChart Options"
 msgstr "Ustawienia grafiki"
 
-#: src/dialogs/ChartOptionsUranian.cpp:64
-#, fuzzy
-msgid "Use Colors for Planets"
-msgstr "Użyj kolorów dla symboli planet"
-
 #: src/dialogs/ChartOptionsUranian.cpp:66
-#, fuzzy
-msgid "Use Colors for Signs"
-msgstr "Użyj kolorów dla symboli planet"
-
-#: src/dialogs/ChartOptionsUranian.cpp:70
 msgid "Origin for Higher Divisions"
 msgstr ""
 
-#: src/dialogs/ChartOptionsUranian.cpp:75 src/dialogs/ChartOptionsVarga.cpp:92
+#: src/dialogs/ChartOptionsUranian.cpp:71 src/dialogs/ChartOptionsVarga.cpp:92
 msgid "Center of Chart"
 msgstr "Centralny punkt diagramu"
 
-#: src/dialogs/ChartOptionsUranian.cpp:79
+#: src/dialogs/ChartOptionsUranian.cpp:75
 msgid "Division D-N"
 msgstr "Diagram podziałowy D-N"
 
-#: src/dialogs/ChartOptionsUranian.cpp:80
+#: src/dialogs/ChartOptionsUranian.cpp:76
 #, fuzzy
 msgid "Total Degrees"
 msgstr "stopnie"
 
-#: src/dialogs/ChartOptionsUranian.cpp:81
+#: src/dialogs/ChartOptionsUranian.cpp:77
 msgid "D-N + Total Degrees"
 msgstr ""
 
+#: src/dialogs/ChartOptionsUranian.cpp:82
+#: src/dialogs/ChartOptionsWestern.cpp:101
+#, fuzzy
+msgid "Use Colors for"
+msgstr "Użyj kolorów dla symboli planet"
+
 #: src/dialogs/ChartOptionsUranian.cpp:88
+#: src/dialogs/ChartOptionsWestern.cpp:107
+#, fuzzy
+msgid "House Numbers"
+msgstr "System domów"
+
+#: src/dialogs/ChartOptionsUranian.cpp:92
 #, fuzzy
 msgid "Show Matches on Mouseover"
 msgstr "Pokaż pasek stanu"
@@ -6137,16 +6139,6 @@ msgstr "Podział Arabski"
 msgid "Roman"
 msgstr "Romanian"
 
-#: src/dialogs/ChartOptionsWestern.cpp:101
-#, fuzzy
-msgid "Use Colors for"
-msgstr "Użyj kolorów dla symboli planet"
-
-#: src/dialogs/ChartOptionsWestern.cpp:107
-#, fuzzy
-msgid "House Numbers"
-msgstr "System domów"
-
 #: src/dialogs/ChartPreviewPanel.cpp:94
 #, fuzzy
 msgid "Show Secondary Chart"
@@ -6290,8 +6282,8 @@ msgid "Western Planets"
 msgstr "Zachodnie planety"
 
 #: src/dialogs/ConfletFactory.cpp:143 src/dialogs/ConfletFactory.cpp:151
-#: src/dialogs/Sidebar.cpp:199 src/dialogs/Sidebar.cpp:229
-#: src/dialogs/Sidebar.cpp:252 src/dialogs/Sidebar.cpp:331
+#: src/dialogs/Sidebar.cpp:201 src/dialogs/Sidebar.cpp:231
+#: src/dialogs/Sidebar.cpp:254 src/dialogs/Sidebar.cpp:333
 msgid "Chart"
 msgstr "Diagram"
 
@@ -6458,7 +6450,7 @@ msgstr ""
 msgid "Choose a directory"
 msgstr "Wybierz katalog"
 
-#: src/dialogs/ExportDialog.cpp:58 src/widgets/BasicWidget.cpp:1161
+#: src/dialogs/ExportDialog.cpp:58 src/widgets/BasicWidget.cpp:1147
 msgid "Export Picture"
 msgstr "Eksportuj grafikę"
 
@@ -7042,7 +7034,7 @@ msgstr "Wszystko"
 msgid "Matching Side"
 msgstr "Dopasuj"
 
-#: src/dialogs/PlanetFilterDialog.cpp:91 src/dialogs/Sidebar.cpp:649
+#: src/dialogs/PlanetFilterDialog.cpp:91 src/dialogs/Sidebar.cpp:653
 msgid "Both"
 msgstr "Obydwie"
 
@@ -7071,7 +7063,7 @@ msgstr "Zastosuj filtr"
 msgid "Configure active planets"
 msgstr "Zastosuj filtr"
 
-#: src/dialogs/PlanetPropertyConflet.cpp:80 src/dialogs/Sidebar.cpp:524
+#: src/dialogs/PlanetPropertyConflet.cpp:80 src/dialogs/Sidebar.cpp:526
 #: src/gui/MenuProvider.cpp:661 src/gui/MenuProvider.cpp:812
 msgid "Columns"
 msgstr "Kolumny"
@@ -7233,128 +7225,128 @@ msgstr "Przesuń wybraną Yogę w górę"
 msgid "Move current item down"
 msgstr "Przesuń wybraną Yogę w dół"
 
-#: src/dialogs/Sidebar.cpp:143 src/dialogs/Sidebar.cpp:182
-#: src/dialogs/Sidebar.cpp:275 src/dialogs/Sidebar.cpp:294
-#: src/dialogs/Sidebar.cpp:313 src/dialogs/Sidebar.cpp:354
-#: src/dialogs/Sidebar.cpp:372 src/dialogs/Sidebar.cpp:390
+#: src/dialogs/Sidebar.cpp:145 src/dialogs/Sidebar.cpp:184
+#: src/dialogs/Sidebar.cpp:277 src/dialogs/Sidebar.cpp:296
+#: src/dialogs/Sidebar.cpp:315 src/dialogs/Sidebar.cpp:356
+#: src/dialogs/Sidebar.cpp:374 src/dialogs/Sidebar.cpp:392
 msgid "Options"
 msgstr "Ustawienia"
 
-#: src/dialogs/Sidebar.cpp:155
+#: src/dialogs/Sidebar.cpp:157
 #, fuzzy
 msgid "Calculation Filters"
 msgstr "Sposoby obliczeń"
 
-#: src/dialogs/Sidebar.cpp:159
+#: src/dialogs/Sidebar.cpp:161
 #, fuzzy
 #| msgid "Event date"
 msgid "Update"
 msgstr "Czas zdarzenia"
 
-#: src/dialogs/Sidebar.cpp:215 src/dialogs/Sidebar.cpp:245
-#: src/dialogs/Sidebar.cpp:269 src/dialogs/Sidebar.cpp:288
-#: src/dialogs/Sidebar.cpp:306 src/dialogs/Sidebar.cpp:324
-#: src/dialogs/Sidebar.cpp:384 src/dialogs/Sidebar.cpp:401
+#: src/dialogs/Sidebar.cpp:217 src/dialogs/Sidebar.cpp:247
+#: src/dialogs/Sidebar.cpp:271 src/dialogs/Sidebar.cpp:290
+#: src/dialogs/Sidebar.cpp:308 src/dialogs/Sidebar.cpp:326
+#: src/dialogs/Sidebar.cpp:386 src/dialogs/Sidebar.cpp:403
 #, fuzzy
 msgid "Display filter"
 msgstr "Wyświetlanie aspektów"
 
-#: src/dialogs/Sidebar.cpp:220
+#: src/dialogs/Sidebar.cpp:222
 #, fuzzy
 msgid "Offset"
 msgstr "Przesunięcie strefy czasowej"
 
-#: src/dialogs/Sidebar.cpp:347 src/dialogs/Sidebar.cpp:365
+#: src/dialogs/Sidebar.cpp:349 src/dialogs/Sidebar.cpp:367
 #, fuzzy
 #| msgid "Filter"
 msgid "Filters"
 msgstr "Filter"
 
-#: src/dialogs/Sidebar.cpp:488
+#: src/dialogs/Sidebar.cpp:490
 #, fuzzy
 msgid "Include Antiscia"
 msgstr "Uwzględnij obiekty"
 
-#: src/dialogs/Sidebar.cpp:491
+#: src/dialogs/Sidebar.cpp:493
 #, fuzzy
 msgid "LR Permutations"
 msgstr "Kara"
 
-#: src/dialogs/Sidebar.cpp:508
+#: src/dialogs/Sidebar.cpp:510
 msgid "Activate Offset"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:535
+#: src/dialogs/Sidebar.cpp:537
 #, fuzzy
 msgid "Show Time in Due Date"
 msgstr "Pokaż w diagramie"
 
-#: src/dialogs/Sidebar.cpp:544
+#: src/dialogs/Sidebar.cpp:546
 msgid "Roles"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:557
+#: src/dialogs/Sidebar.cpp:559
 #, fuzzy
 msgid "Pp Options"
 msgstr "Ustawienia"
 
-#: src/dialogs/Sidebar.cpp:558
+#: src/dialogs/Sidebar.cpp:560
 #, fuzzy
 #| msgid "Longitude"
 msgid "Show Longitude"
 msgstr "Długość"
 
-#: src/dialogs/Sidebar.cpp:559
+#: src/dialogs/Sidebar.cpp:561
 #, fuzzy
 msgid "Show Score"
 msgstr "Pokaż specjalne ASC"
 
-#: src/dialogs/Sidebar.cpp:582 src/widgets/EventFinderWidget.cpp:189
+#: src/dialogs/Sidebar.cpp:584 src/widgets/EventFinderWidget.cpp:189
 #: src/widgets/EventFinderWidget.cpp:237
 #, fuzzy
 #| msgid "Start Date"
 msgid "Start Update"
 msgstr "Data początkowa"
 
-#: src/dialogs/Sidebar.cpp:621
+#: src/dialogs/Sidebar.cpp:625
 msgid "Dial"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:629 src/dialogs/UranianConflet.cpp:298
+#: src/dialogs/Sidebar.cpp:633 src/dialogs/UranianConflet.cpp:298
 #: src/dialogs/UranianControls.cpp:160 src/dialogs/UranianControls.cpp:478
 #: src/gui/ToolPanel.cpp:273
 msgid "Division"
 msgstr "Diagram podziałowy"
 
-#: src/dialogs/Sidebar.cpp:637
+#: src/dialogs/Sidebar.cpp:641
 msgid "Order"
 msgstr "Kolejność"
 
-#: src/dialogs/Sidebar.cpp:644
+#: src/dialogs/Sidebar.cpp:648
 #, fuzzy
 msgid "Progression Mode"
 msgstr "Stopniowo"
 
-#: src/dialogs/Sidebar.cpp:647
+#: src/dialogs/Sidebar.cpp:651
 #, fuzzy
 msgid "Radix-Progression"
 msgstr "Retrogradacja (R)"
 
-#: src/dialogs/Sidebar.cpp:648
+#: src/dialogs/Sidebar.cpp:652
 #, fuzzy
 msgid "Progression only"
 msgstr "Stopniowo"
 
-#: src/dialogs/Sidebar.cpp:675
+#: src/dialogs/Sidebar.cpp:679
 msgid "min"
 msgstr "minut"
 
-#: src/dialogs/Sidebar.cpp:898
+#: src/dialogs/Sidebar.cpp:931
 #, fuzzy
 msgid "matches"
 msgstr "Dopasuj"
 
-#: src/dialogs/Sidebar.cpp:902
+#: src/dialogs/Sidebar.cpp:935
 #, fuzzy
 msgid "WARN: too many matches"
 msgstr "Brak wyniku"
@@ -8257,21 +8249,21 @@ msgstr "Diagram Rasi"
 msgid "Pinda Diagram"
 msgstr "Pinda Diagram"
 
-#: src/widgets/BasicWidget.cpp:1037
+#: src/widgets/BasicWidget.cpp:1023
 #, fuzzy
 msgid "Export as Pdf"
 msgstr "Eksportuj diagram"
 
-#: src/widgets/BasicWidget.cpp:1120
+#: src/widgets/BasicWidget.cpp:1106
 #, fuzzy
 msgid "Image exported to clipboard"
 msgstr "Tekst eksportowano do %s"
 
-#: src/widgets/BasicWidget.cpp:1180
+#: src/widgets/BasicWidget.cpp:1166
 msgid "Cannot export image, wrong image extension"
 msgstr ""
 
-#: src/widgets/BasicWidget.cpp:1192
+#: src/widgets/BasicWidget.cpp:1178
 #, fuzzy
 msgid "Image exported to"
 msgstr "Tekst eksportowano do %s"
@@ -8431,6 +8423,14 @@ msgstr "Wszystkie grupy"
 #: src/widgets/YogaWidget.cpp:84
 msgid "All Sources"
 msgstr "Wszystkie źródła"
+
+#, fuzzy
+#~ msgid "Use Colors for Planets"
+#~ msgstr "Użyj kolorów dla symboli planet"
+
+#, fuzzy
+#~ msgid "Use Colors for Signs"
+#~ msgstr "Użyj kolorów dla symboli planet"
 
 #~ msgid "Change Countries ..."
 #~ msgstr "Zmien kraj ..."

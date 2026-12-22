@@ -50,7 +50,7 @@
 extern Astroconfig *astroconfig;
 extern Gdiconfig *gdiconfig;
 
-//#define DEBUG_HYBRIDCHART
+#define DEBUG_HYBRIDCHART
 
 /*****************************************************
 **
@@ -194,7 +194,7 @@ void HybridChart::setupWidgets()
 {
 	const ChartGeometry &geom = getGeometry();
 #ifdef DEBUG_HYBRIDCHART
-	debuglog << "HybridChart::setupWidgets (1) element size: " << geom.elements.size();
+	debuglog << "HybridChart::setupWidgets (1) element size: " << geom.elements.size() << " geom " << geom.geometryType;
 #endif
 
 	elements = ChartElementFactory( this ).createElements( geom );
@@ -678,9 +678,10 @@ ChartConfig *HybridChart::getChartConfig( const CgElementType &type )
 	const ChartConfigId id = getChartConfigId( type );
 	assert_valid_enum( id );
 
-	if ( overiddenChartConfig.first == id )
+	const auto a = overiddenChartConfig.find( id );
+	if ( a != overiddenChartConfig.end())
 	{
-		return overiddenChartConfig.second;
+		return a->second;
 	}
 	return gdiconfig->getChartConfig( id );
 }

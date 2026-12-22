@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Maitreya Sinhala\n"
 "Report-Msgid-Bugs-To: http://saravali.github.io/about.html\n"
-"POT-Creation-Date: 2026-12-18 07:54+0100\n"
+"POT-Creation-Date: 2026-12-22 16:48+0100\n"
 "PO-Revision-Date: 2013-11-28 14:51+0530\n"
 "Last-Translator: Pitiye Appu <pitiye.appuwa@gmail.com>\n"
 "Language-Team: Si <pitiye.appuiwa@gmail.com>\n"
@@ -171,7 +171,7 @@ msgstr ""
 msgid "Bride"
 msgstr ""
 
-#: src/astro/Ashtakoota.cpp:310 src/dialogs/Sidebar.cpp:898
+#: src/astro/Ashtakoota.cpp:310 src/dialogs/Sidebar.cpp:931
 msgid "Result"
 msgstr ""
 
@@ -708,7 +708,7 @@ msgstr ""
 
 #: src/astro/Formulary.cpp:111 src/astro/MatchWriter.cpp:202
 #: src/base/Lang.cpp:290 src/base/Lang.cpp:313
-#: src/dialogs/ChartColorConflet.cpp:156
+#: src/dialogs/ChartColorConflet.cpp:156 src/dialogs/ChartOptionsUranian.cpp:84
 #: src/dialogs/ChartOptionsWestern.cpp:103 src/gui/MenuProvider.cpp:643
 #: src/gui/MenuProvider.cpp:790
 msgid "Planets"
@@ -868,7 +868,7 @@ msgstr ""
 msgid "No Matches"
 msgstr ""
 
-#: src/astro/MatchWriter.cpp:165 src/dialogs/Sidebar.cpp:165
+#: src/astro/MatchWriter.cpp:165 src/dialogs/Sidebar.cpp:167
 msgid "Matches"
 msgstr ""
 
@@ -877,12 +877,12 @@ msgid "filtered"
 msgstr ""
 
 #: src/astro/MatchWriter.cpp:207 src/astro/WesternAspect.cpp:432
-#: src/dialogs/Sidebar.cpp:670 src/dialogs/UranianControls.cpp:151
+#: src/dialogs/Sidebar.cpp:674 src/dialogs/UranianControls.cpp:151
 #: src/dialogs/WesternAspectConflet.cpp:153
 msgid "Orbis"
 msgstr ""
 
-#: src/astro/MatchWriter.cpp:208 src/dialogs/Sidebar.cpp:543
+#: src/astro/MatchWriter.cpp:208 src/dialogs/Sidebar.cpp:545
 msgid "Residuum"
 msgstr ""
 
@@ -890,7 +890,7 @@ msgstr ""
 msgid "deg/day"
 msgstr ""
 
-#: src/astro/MatchWriter.cpp:210 src/dialogs/Sidebar.cpp:531
+#: src/astro/MatchWriter.cpp:210 src/dialogs/Sidebar.cpp:533
 #: src/dialogs/UranianControls.cpp:172
 msgid "Due Date"
 msgstr ""
@@ -1220,7 +1220,7 @@ msgstr ""
 
 #: src/astro/SpWriter.cpp:111 src/base/Commands.cpp:300 src/base/Lang.cpp:156
 #: src/base/Lang.cpp:222 src/dialogs/PlanetPropertyConflet.cpp:146
-#: src/dialogs/Sidebar.cpp:548 src/dialogs/ToolbarConflet.cpp:115
+#: src/dialogs/Sidebar.cpp:550 src/dialogs/ToolbarConflet.cpp:115
 #: src/widgets/AshtakavargaWidget.cpp:108 src/widgets/ShadbalaWidget.cpp:145
 msgid "Text"
 msgstr ""
@@ -2309,7 +2309,7 @@ msgstr ""
 msgid "unknown"
 msgstr ""
 
-#: src/base/ChartGeometry.cpp:568
+#: src/base/ChartGeometry.cpp:569
 msgid "Unknown"
 msgstr ""
 
@@ -2644,7 +2644,7 @@ msgid "Goto"
 msgstr ""
 
 #: src/base/Commands.cpp:376 src/dialogs/AtlasDialog.cpp:297
-#: src/dialogs/Sidebar.cpp:176 src/dialogs/Sidebar.cpp:193
+#: src/dialogs/Sidebar.cpp:178 src/dialogs/Sidebar.cpp:195
 msgid "Filter"
 msgstr ""
 
@@ -2855,9 +2855,9 @@ msgid "PP"
 msgstr ""
 
 #: src/base/Lang.cpp:136 src/base/Lang.cpp:201
-#: src/dialogs/ChartOptionsUranian.cpp:86 src/dialogs/Sidebar.cpp:207
-#: src/dialogs/Sidebar.cpp:237 src/dialogs/Sidebar.cpp:261
-#: src/dialogs/Sidebar.cpp:339
+#: src/dialogs/ChartOptionsUranian.cpp:90 src/dialogs/Sidebar.cpp:209
+#: src/dialogs/Sidebar.cpp:239 src/dialogs/Sidebar.cpp:263
+#: src/dialogs/Sidebar.cpp:341
 msgid "Events"
 msgstr ""
 
@@ -4697,7 +4697,7 @@ msgstr ""
 msgid "Declination"
 msgstr ""
 
-#: src/base/Viewpoint.cpp:636 src/dialogs/Sidebar.cpp:540
+#: src/base/Viewpoint.cpp:636 src/dialogs/Sidebar.cpp:542
 #: src/dialogs/UranianControls.cpp:166
 msgid "Speed"
 msgstr ""
@@ -5261,7 +5261,7 @@ msgstr ""
 
 #: src/dialogs/BardiagramConflet.cpp:233 src/dialogs/BasedataConflet.cpp:87
 #: src/dialogs/ChartColorConflet.cpp:174 src/dialogs/ChartColorConflet.cpp:199
-#: src/dialogs/ChartColorConflet.cpp:224 src/dialogs/ChartPreviewPanel.cpp:277
+#: src/dialogs/ChartColorConflet.cpp:224 src/dialogs/ChartPreviewPanel.cpp:283
 #: src/dialogs/PlanetConflet.cpp:148 src/dialogs/PlanetPropertyConflet.cpp:165
 #: src/dialogs/TableStyleConflet.cpp:164
 #: src/dialogs/UranianAspectConflet.cpp:173
@@ -5479,7 +5479,7 @@ msgstr ""
 msgid "Tropical (None)"
 msgstr ""
 
-#: src/dialogs/ChartColorConflet.cpp:178
+#: src/dialogs/ChartColorConflet.cpp:178 src/dialogs/ChartOptionsUranian.cpp:86
 #: src/dialogs/ChartOptionsWestern.cpp:105
 msgid "Signs"
 msgstr ""
@@ -5492,7 +5492,7 @@ msgstr ""
 msgid "Change Brush ..."
 msgstr ""
 
-#: src/dialogs/ChartColorConflet.cpp:203 src/dialogs/Sidebar.cpp:656
+#: src/dialogs/ChartColorConflet.cpp:203 src/dialogs/Sidebar.cpp:660
 msgid "Houses"
 msgstr ""
 
@@ -5536,7 +5536,7 @@ msgstr ""
 msgid "Retrogression Style"
 msgstr ""
 
-#: src/dialogs/ChartConflet.cpp:163 src/dialogs/ChartOptionsUranian.cpp:78
+#: src/dialogs/ChartConflet.cpp:163 src/dialogs/ChartOptionsUranian.cpp:74
 #: src/dialogs/ChartOptionsVarga.cpp:95
 msgid "Nothing"
 msgstr ""
@@ -5578,39 +5578,42 @@ msgid "Benefic/Malefic (B/M) in Nakshatras Names"
 msgstr ""
 
 #: src/dialogs/ChartOptionsUranian.cpp:62
-msgid "Uranian Options"
-msgstr ""
-
-#: src/dialogs/ChartOptionsUranian.cpp:64
 #, fuzzy
-msgid "Use Colors for Planets"
+msgid "UranianChart Options"
 msgstr " බෙරණ"
 
 #: src/dialogs/ChartOptionsUranian.cpp:66
-msgid "Use Colors for Signs"
-msgstr ""
-
-#: src/dialogs/ChartOptionsUranian.cpp:70
 msgid "Origin for Higher Divisions"
 msgstr ""
 
-#: src/dialogs/ChartOptionsUranian.cpp:75 src/dialogs/ChartOptionsVarga.cpp:92
+#: src/dialogs/ChartOptionsUranian.cpp:71 src/dialogs/ChartOptionsVarga.cpp:92
 msgid "Center of Chart"
 msgstr ""
 
-#: src/dialogs/ChartOptionsUranian.cpp:79
+#: src/dialogs/ChartOptionsUranian.cpp:75
 msgid "Division D-N"
 msgstr ""
 
-#: src/dialogs/ChartOptionsUranian.cpp:80
+#: src/dialogs/ChartOptionsUranian.cpp:76
 msgid "Total Degrees"
 msgstr ""
 
-#: src/dialogs/ChartOptionsUranian.cpp:81
+#: src/dialogs/ChartOptionsUranian.cpp:77
 msgid "D-N + Total Degrees"
 msgstr ""
 
+#: src/dialogs/ChartOptionsUranian.cpp:82
+#: src/dialogs/ChartOptionsWestern.cpp:101
+#, fuzzy
+msgid "Use Colors for"
+msgstr " බෙරණ"
+
 #: src/dialogs/ChartOptionsUranian.cpp:88
+#: src/dialogs/ChartOptionsWestern.cpp:107
+msgid "House Numbers"
+msgstr ""
+
+#: src/dialogs/ChartOptionsUranian.cpp:92
 msgid "Show Matches on Mouseover"
 msgstr ""
 
@@ -5795,15 +5798,6 @@ msgstr ""
 msgid "Roman"
 msgstr ""
 
-#: src/dialogs/ChartOptionsWestern.cpp:101
-#, fuzzy
-msgid "Use Colors for"
-msgstr " බෙරණ"
-
-#: src/dialogs/ChartOptionsWestern.cpp:107
-msgid "House Numbers"
-msgstr ""
-
 #: src/dialogs/ChartPreviewPanel.cpp:94
 msgid "Show Secondary Chart"
 msgstr ""
@@ -5935,8 +5929,8 @@ msgid "Western Planets"
 msgstr ""
 
 #: src/dialogs/ConfletFactory.cpp:143 src/dialogs/ConfletFactory.cpp:151
-#: src/dialogs/Sidebar.cpp:199 src/dialogs/Sidebar.cpp:229
-#: src/dialogs/Sidebar.cpp:252 src/dialogs/Sidebar.cpp:331
+#: src/dialogs/Sidebar.cpp:201 src/dialogs/Sidebar.cpp:231
+#: src/dialogs/Sidebar.cpp:254 src/dialogs/Sidebar.cpp:333
 msgid "Chart"
 msgstr ""
 
@@ -6089,7 +6083,7 @@ msgstr ""
 msgid "Choose a directory"
 msgstr ""
 
-#: src/dialogs/ExportDialog.cpp:58 src/widgets/BasicWidget.cpp:1161
+#: src/dialogs/ExportDialog.cpp:58 src/widgets/BasicWidget.cpp:1147
 msgid "Export Picture"
 msgstr ""
 
@@ -6620,7 +6614,7 @@ msgstr ""
 msgid "Matching Side"
 msgstr ""
 
-#: src/dialogs/PlanetFilterDialog.cpp:91 src/dialogs/Sidebar.cpp:649
+#: src/dialogs/PlanetFilterDialog.cpp:91 src/dialogs/Sidebar.cpp:653
 msgid "Both"
 msgstr ""
 
@@ -6645,7 +6639,7 @@ msgstr ""
 msgid "Configure active planets"
 msgstr ""
 
-#: src/dialogs/PlanetPropertyConflet.cpp:80 src/dialogs/Sidebar.cpp:524
+#: src/dialogs/PlanetPropertyConflet.cpp:80 src/dialogs/Sidebar.cpp:526
 #: src/gui/MenuProvider.cpp:661 src/gui/MenuProvider.cpp:812
 msgid "Columns"
 msgstr ""
@@ -6787,113 +6781,113 @@ msgstr ""
 msgid "Move current item down"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:143 src/dialogs/Sidebar.cpp:182
-#: src/dialogs/Sidebar.cpp:275 src/dialogs/Sidebar.cpp:294
-#: src/dialogs/Sidebar.cpp:313 src/dialogs/Sidebar.cpp:354
-#: src/dialogs/Sidebar.cpp:372 src/dialogs/Sidebar.cpp:390
+#: src/dialogs/Sidebar.cpp:145 src/dialogs/Sidebar.cpp:184
+#: src/dialogs/Sidebar.cpp:277 src/dialogs/Sidebar.cpp:296
+#: src/dialogs/Sidebar.cpp:315 src/dialogs/Sidebar.cpp:356
+#: src/dialogs/Sidebar.cpp:374 src/dialogs/Sidebar.cpp:392
 msgid "Options"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:155
+#: src/dialogs/Sidebar.cpp:157
 msgid "Calculation Filters"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:159
+#: src/dialogs/Sidebar.cpp:161
 msgid "Update"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:215 src/dialogs/Sidebar.cpp:245
-#: src/dialogs/Sidebar.cpp:269 src/dialogs/Sidebar.cpp:288
-#: src/dialogs/Sidebar.cpp:306 src/dialogs/Sidebar.cpp:324
-#: src/dialogs/Sidebar.cpp:384 src/dialogs/Sidebar.cpp:401
+#: src/dialogs/Sidebar.cpp:217 src/dialogs/Sidebar.cpp:247
+#: src/dialogs/Sidebar.cpp:271 src/dialogs/Sidebar.cpp:290
+#: src/dialogs/Sidebar.cpp:308 src/dialogs/Sidebar.cpp:326
+#: src/dialogs/Sidebar.cpp:386 src/dialogs/Sidebar.cpp:403
 #, fuzzy
 msgid "Display filter"
 msgstr " බෙරණ"
 
-#: src/dialogs/Sidebar.cpp:220
+#: src/dialogs/Sidebar.cpp:222
 msgid "Offset"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:347 src/dialogs/Sidebar.cpp:365
+#: src/dialogs/Sidebar.cpp:349 src/dialogs/Sidebar.cpp:367
 msgid "Filters"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:488
+#: src/dialogs/Sidebar.cpp:490
 msgid "Include Antiscia"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:491
+#: src/dialogs/Sidebar.cpp:493
 msgid "LR Permutations"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:508
+#: src/dialogs/Sidebar.cpp:510
 msgid "Activate Offset"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:535
+#: src/dialogs/Sidebar.cpp:537
 msgid "Show Time in Due Date"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:544
+#: src/dialogs/Sidebar.cpp:546
 msgid "Roles"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:557
+#: src/dialogs/Sidebar.cpp:559
 msgid "Pp Options"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:558
+#: src/dialogs/Sidebar.cpp:560
 msgid "Show Longitude"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:559
+#: src/dialogs/Sidebar.cpp:561
 #, fuzzy
 msgid "Show Score"
 msgstr " වෘශ්චික"
 
-#: src/dialogs/Sidebar.cpp:582 src/widgets/EventFinderWidget.cpp:189
+#: src/dialogs/Sidebar.cpp:584 src/widgets/EventFinderWidget.cpp:189
 #: src/widgets/EventFinderWidget.cpp:237
 #, fuzzy
 msgid "Start Update"
 msgstr "ශනි"
 
-#: src/dialogs/Sidebar.cpp:621
+#: src/dialogs/Sidebar.cpp:625
 msgid "Dial"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:629 src/dialogs/UranianConflet.cpp:298
+#: src/dialogs/Sidebar.cpp:633 src/dialogs/UranianConflet.cpp:298
 #: src/dialogs/UranianControls.cpp:160 src/dialogs/UranianControls.cpp:478
 #: src/gui/ToolPanel.cpp:273
 msgid "Division"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:637
+#: src/dialogs/Sidebar.cpp:641
 msgid "Order"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:644
+#: src/dialogs/Sidebar.cpp:648
 #, fuzzy
 msgid "Progression Mode"
 msgstr "මේෂ"
 
-#: src/dialogs/Sidebar.cpp:647
+#: src/dialogs/Sidebar.cpp:651
 msgid "Radix-Progression"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:648
+#: src/dialogs/Sidebar.cpp:652
 msgid "Progression only"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:675
+#: src/dialogs/Sidebar.cpp:679
 #, fuzzy
 msgid "min"
 msgstr "මිථුන"
 
-#: src/dialogs/Sidebar.cpp:898
+#: src/dialogs/Sidebar.cpp:931
 msgid "matches"
 msgstr ""
 
-#: src/dialogs/Sidebar.cpp:902
+#: src/dialogs/Sidebar.cpp:935
 msgid "WARN: too many matches"
 msgstr ""
 
@@ -7689,19 +7683,19 @@ msgstr ""
 msgid "Pinda Diagram"
 msgstr ""
 
-#: src/widgets/BasicWidget.cpp:1037
+#: src/widgets/BasicWidget.cpp:1023
 msgid "Export as Pdf"
 msgstr ""
 
-#: src/widgets/BasicWidget.cpp:1120
+#: src/widgets/BasicWidget.cpp:1106
 msgid "Image exported to clipboard"
 msgstr ""
 
-#: src/widgets/BasicWidget.cpp:1180
+#: src/widgets/BasicWidget.cpp:1166
 msgid "Cannot export image, wrong image extension"
 msgstr ""
 
-#: src/widgets/BasicWidget.cpp:1192
+#: src/widgets/BasicWidget.cpp:1178
 msgid "Image exported to"
 msgstr ""
 
@@ -7846,6 +7840,10 @@ msgstr ""
 #: src/widgets/YogaWidget.cpp:84
 msgid "All Sources"
 msgstr ""
+
+#, fuzzy
+#~ msgid "Use Colors for Planets"
+#~ msgstr " බෙරණ"
 
 #, fuzzy
 #~ msgid "Vedic Factors"

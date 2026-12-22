@@ -43,7 +43,7 @@
 #include "mathbase.h"
 #include "Painter.h"
 
-//#define DEBUG_CHARTELEMENT
+#define DEBUG_CHARTELEMENT
 
 /*****************************************************
 **
@@ -491,14 +491,40 @@ void ChartElementBase::paintAnnulusConnector( Painter *painter, const double &an
 **   ChartElementBase   ---   paintDegreeScale
 **
 ******************************************************/
-void ChartElementBase::paintDegreeScale( Painter *painter, const double &radius, const DegreeMarkerConfig &cfg,
+void ChartElementBase::paintDegreeScale( Painter *painter, const DegreeMarkerConfig &cfg, const wxPen &defaultPen,
 	const int division, const bool paintDegreeNumbers )
 {
 	assert( painter );
 	assert( division > 0 );
 
 	if ( ! cfg.show ) return;
-	
+
+	// find out if pens must be selected. define these pens (they are only set if relevant - save gdi resources)
+	bool doChangePen1 = false;
+	wxPen pen1 = defaultPen;
+	if ( cfg.pen1.IsOk() )
+	{
+		doChangePen1 = true;
+		softOverridePen( pen1, cfg.pen1 );
+	}
+
+	bool doChangePen5 = false;
+	wxPen pen5 = defaultPen;
+	if ( cfg.pen5.IsOk() )
+	{
+		doChangePen5 = true;
+		softOverridePen( pen5, cfg.pen5 );
+	}
+
+	bool doChangePen10 = false;
+	wxPen pen10 = defaultPen;
+	if ( cfg.pen10.IsOk() )
+	{
+		doChangePen10 = true;
+		softOverridePen( pen10, cfg.pen10 );
+	}
+	// end of set pen scenario
+
 	const double origin = getChartOrigin();
 	const double stepWidth = division;
 	const ChartShape shape = ChartShape::Inherited;
@@ -514,48 +540,61 @@ void ChartElementBase::paintDegreeScale( Painter *painter, const double &radius,
 	}
 
 #ifdef DEBUG_CHARTELEMENT
-	debuglog << "ChartElementBase::paintDegreeScale radius " << radius << " division " << division
-		<< " stepWidth " << stepWidth;
+	debuglog << "ChartElementBase::paintDegreeScale radius " << cfg.radius << " division " << division
+		<< " stepWidth " << stepWidth
+		<< " doChangePen1 " << std::boolalpha << doChangePen1
+		<< " doChangePen5 " << doChangePen5
+		<< " doChangePen10 " << doChangePen10;
 #endif
+
+	painter->setPen( defaultPen );
 	double l = 0;
 	int step = 0;
 	while( l < 360 )
 	{
 		if ( ! ( step % 10 ))
 		{
-			paintAnnulusConnector( painter, l + origin, radius, radius - cfg.wDegree10, shape );
+			if ( doChangePen10 ) painter->setPen( pen10 );
+			paintAnnulusConnector( painter, l + origin, cfg.radius, cfg.radius + cfg.wDegree10, shape );
+			if ( doChangePen10 ) painter->setPen( defaultPen );
 		}
 		else if ( ! ( step % 5 ))
 		{
-			paintAnnulusConnector( painter, l + origin, radius, radius - cfg.wDegree5, shape );
+			if ( doChangePen5 ) painter->setPen( pen5 );
+			paintAnnulusConnector( painter, l + origin, cfg.radius, cfg.radius + cfg.wDegree5, shape );
+			if ( doChangePen5 ) painter->setPen( defaultPen );
 		}
 		else
 		{
-			paintAnnulusConnector( painter, l + origin, radius, radius - cfg.wDegree1, shape );
+			if ( doChangePen1 ) painter->setPen( pen1 );
+			paintAnnulusConnector( painter, l + origin, cfg.radius, cfg.radius + cfg.wDegree1, shape );
+			if ( doChangePen1 ) painter->setPen( defaultPen );
 		}
 
 		if ( paintDegreeNumbers && ! ( step % numberStepWidth ))
 		{
-			MComplex p = diskPointToXy( l + origin, radius - cfg.wDegree10, shape );
+			MComplex p = diskPointToXy( l + origin, cfg.radius + 1.5 * cfg.wDegree10, shape );
 			painter->drawRotatedText( std::format( "{}", step ), p.real(), p.imag(), l + origin - 90 );
 		}
 
 		step++;
 		l += stepWidth;
 	}
+
+	// paint circles if necessary
+	painter->setPen( defaultPen );
 	if ( cfg.show1DegreeFrame )
 	{
-		paintDisk( painter, radius - cfg.wDegree1, shape );
+		paintDisk( painter, cfg.radius + cfg.wDegree1, shape );
 	}
 	if ( cfg.show5DegreeFrame )
 	{
-		paintDisk( painter, radius - cfg.wDegree5, shape );
+		paintDisk( painter, cfg.radius + cfg.wDegree5, shape );
 	}
 	if ( cfg.show10DegreeFrame )
 	{
-		paintDisk( painter, radius - cfg.wDegree10, shape );
+		paintDisk( painter, cfg.radius + cfg.wDegree10, shape );
 	}
-
 }
 
 /*****************************************************
@@ -715,7 +754,7 @@ ChartElementBase_ptr ChartElementFactory::createChartElement( CgElement *cge ) c
 {
 	assert( cge );
 #ifdef DEBUG_CHARTELEMENT
-	debuglog << "ChartElementFactory::createChartElement type " << (int)cge->getElementType();
+	debuglog << "ChartElementFactory::createChartElement type " << cge->getElementType();
 #endif
 	ChartElementBase *elem = nullptr;
 

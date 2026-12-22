@@ -47,7 +47,7 @@
 
 extern Gdiconfig *gdiconfig;
 
-#define DEBUG_CEFIELDGRID
+//#define DEBUG_CEFIELDGRID
 
 /*****************************************************
 **
@@ -141,17 +141,15 @@ void CeFieldGrid::paint( Painter *painter, const MRect &refreshRect )
 	painter->setTransparentBrush();
 	if ( geom->showOuterFrame )
 	{
-		if ( geom->outerFramePen.IsOk())
-		{
-			painter->setPen( geom->outerFramePen );
-		}
+		wxPen outerFramePen = getPen();
+		softOverridePen( outerFramePen, geom->outerFramePen );
+		painter->setPen( outerFramePen );
 		paintDisk( painter, *geom );
 	}
 	painter->setPen( getPen() );
 
 	// zoom av
 	double zoom = chart->isAshtakavargaChart() ? 150 : 100;
-	//chart->setGraphicFont( painter, zoom );
 	chart->setGraphicFont( painter, zoom * cfg->relativeFontSize / 100.0 );
 
 	const bool isDoubleChart = chart->isDoubleChart();

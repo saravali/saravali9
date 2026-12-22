@@ -66,7 +66,7 @@ TabbedViewConflet::TabbedViewConflet( wxWindow *parent, const DataContext &ctx,
 	wxBoxSizer* sizer_main = new wxBoxSizer(wxHORIZONTAL);
 	sizer_tabs = new wxStaticBoxSizer(new wxStaticBox(this, wxID_ANY, _("Tabs")), wxHORIZONTAL);
 	sizer_main->Add(sizer_tabs, 1, wxEXPAND, 0);
-	listctrl = new RearrangableListCtrlWidgetCategory(sizer_tabs->GetStaticBox(), CD_LIST, cfg);
+	listctrl = new RearrangableListCtrl<WidgetCategory>(sizer_tabs->GetStaticBox(), CD_LIST, cfg);
 	sizer_tabs->Add(listctrl, 1, wxALL|wxEXPAND, 3);
 	
 	SetSizer(sizer_main);

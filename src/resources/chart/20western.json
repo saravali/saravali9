@@ -1,6 +1,29 @@
 {
     "configs": [
         {
+            "name": "Western alternative",
+            "extends": "Default Western Chart",
+            "Signs": {
+								"radius" : 95,
+								"rLabels" : 89,
+								"labelSize" : 150,
+								"degreeMarkerCfg" : {
+										"wDegree1": 2,
+										"wDegree5": 4,
+										"wDegree10": 4,
+										"show1DegreeFrame": true,
+										"show10DegreeFrame": true
+								}
+            }
+        },
+        {
+            "name": "Western alternative/ rotated signs",
+            "extends": "Western alternative",
+            "Signs": {
+								"rotateLabels" : true
+            }
+        },
+        {
             "name": "Default chart with rotated sign symbols",
             "extends": "Default Western Chart",
             "Signs": {
@@ -8,7 +31,7 @@
             }
         },
         {
-            "name": "Default chart with sign names in short text",
+            "name": "Western default chart with sign names in short text",
             "extends": "Default Western Chart",
             "Signs": {
                 "useSymbols": false,
@@ -16,7 +39,7 @@
             }
         },
         {
-            "name": "Default chart with sign names in long text",
+            "name": "Western default chart with sign names in long text",
             "extends": "Default Western Chart",
             "Signs": {
                 "useSymbols": false,
@@ -51,7 +74,7 @@
             "WesternPlanetRing": {
                 "radius": 92,
                 "innerRadius": 69,
-                "rLabels": 60
+                "rLabels": 58
             },
             "Signs": {
                 "radius": 92,
@@ -67,7 +90,7 @@
             "Aspects": {
                 "radius": 40
             },
-            "Angles": {
+            "WesternAngles": {
                 "radius": 100,
                 "innerRadius": 40,
                 "rLabels": 95
@@ -77,6 +100,11 @@
                 "innerRadius": 40,
                 "rLabels": 45
             }
+        },
+        {
+            "name": "Elliptic western chart DOES NOT WORK",
+            "extends": "Default Western Chart",
+						"geometryType": "Ellipse"
         },
         {
             "name": "Large Aspects",

@@ -45,7 +45,6 @@ class wxChoice;
 class wxStaticText;
 
 template<class E> class RearrangableListCtrl;
-typedef RearrangableListCtrl<ColumnGroup> RearrangableListCtrlColumnGroup;
 
 // begin wxGlade: ::dependencies
 // end wxGlade
@@ -82,7 +81,7 @@ private:
 
 protected:
 	// begin wxGlade: PlanetPropertyConflet::attributes
-	RearrangableListCtrlColumnGroup* listctrl;
+	RearrangableListCtrl<ColumnGroup>* listctrl;
 	wxStaticText* label_sign_textformat;
 	wxChoice* choice_textformat;
 	wxStaticText* label_capricorn;

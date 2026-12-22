@@ -78,7 +78,7 @@ BasedataConflet::BasedataConflet( wxWindow* parent, const Viewpoint &viewpoint )
 	sizer_main->Add(sizer_left, 1, wxEXPAND, 0);
 	sizer_list = new wxStaticBoxSizer(new wxStaticBox(this, wxID_ANY, _("Tabs")), wxHORIZONTAL);
 	sizer_left->Add(sizer_list, 1, wxEXPAND, 0);
-	listctrl = new RearrangableListCtrlBasedata(sizer_list->GetStaticBox(), CD_LIST, cfg.basedataItems);
+	listctrl = new RearrangableListCtrl<BasedataAttribute>(sizer_list->GetStaticBox(), CD_LIST, cfg.basedataItems);
 	sizer_list->Add(listctrl, 1, wxALL|wxEXPAND, 3);
 	check_factorlist = new wxCheckBox(this, wxID_ANY, _("Show in Planet List Widget"));
 	sizer_left->Add(check_factorlist, 0, wxALL, 3);
@@ -86,7 +86,7 @@ BasedataConflet::BasedataConflet( wxWindow* parent, const Viewpoint &viewpoint )
 	sizer_main->Add(sizer_1, 1, wxEXPAND, 0);
 	wxStaticBoxSizer* sizer_preview = new wxStaticBoxSizer(new wxStaticBox(this, wxID_ANY, _("Preview")), wxVERTICAL);
 	sizer_1->Add(sizer_preview, 1, wxALL|wxEXPAND, 3);
-	panel_preview = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SUNKEN|wxTAB_TRAVERSAL);
+	panel_preview = new wxPanel(sizer_preview->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SUNKEN|wxTAB_TRAVERSAL);
 	sizer_preview->Add(panel_preview, 1, wxALL|wxEXPAND, 3);
 	wxFlexGridSizer* grid_previewpanel = new wxFlexGridSizer(1, 1, 3, 3);
 	preview = new TextWidget(panel_preview, props, WidgetCategory::TextGeneric);
