@@ -49,11 +49,11 @@
 #include <wx/sizer.h>
 #include <wx/textdlg.h>
 
-#include<format>
+#include <format>
 
 extern Gdiconfig *gdiconfig;
 
-#define DEBUG_DASACHART
+//#define DEBUG_DASACHART
 
 /*************************************************//**
 *
@@ -94,6 +94,8 @@ public:
 		Connect( wxID_ANY, MOUSE_WHEEL_DOWN, wxCommandEventHandler( DasaChartWidget::OnDasaLevelDown ));
 		Connect( (int)ToolbarCmd::ChoiceAntardasa, wxEVT_COMMAND_CHOICE_SELECTED,
 			wxCommandEventHandler( DasaChartWidget::OnChoiceAntardasa ));
+
+		Connect( wxEVT_PAINT, wxPaintEventHandler( DasaChartWidget::OnPaint ));
 	}
 
 	/*****************************************************
@@ -135,14 +137,23 @@ public:
 	virtual void OnDataChanged() override
 	{
 #ifdef DEBUG_DASACHART
-		debuglog << "DasaChartWidget::OnDataChanged() zoom " << props->getLogZoom();
+		debuglog << "DasaChartWidget::OnDataChanged() zoom " << props->getLogZoom() << " widget viewport x " << gdiwidget->getSheetRect().width;
 #endif
-		
-#ifdef DEBUG_DASACHART
+
+		//const bool doScroll = lastZoom != props->getLogZoom();
+		double currentJD = 0;
+		const wxPoint scrollPos = wrapper->GetViewStart();
+
+		wrapper->invalidateLayout();
+
 		if ( lastZoom != props->getLogZoom() )
 		{
-			const wxPoint scrollPos = wrapper->GetViewStart();
 			const wxPoint mousePos = wxGetMousePosition();
+			const wxPoint relativeMousePos = ScreenToClient( mousePos );
+			const double currentX = scrollPos.x + relativeMousePos.x;
+			currentJD = gdiwidget->x2jd( currentX );
+		
+#ifdef DEBUG_DASACHART
 			const wxPoint viewStart = GetViewStart();
 			const wxSize clientSize = GetClientSize();
 			const MComplex mp2 = getMousePosition();
@@ -150,17 +161,46 @@ public:
 			debuglog << "DasaChartWidget::OnDataChanged Zoom changed view start " << scrollPos.x << "/" << scrollPos.y
 				<< " mouse pos " << mousePos.x << "/" << mousePos.y
 				<< " view start " << viewStart.x << "/" << viewStart.y 
-				<< " client size " << clientSize.x << "/" << clientSize.y 
+				<< " relativeMousePos " << relativeMousePos.x << "/" << relativeMousePos.y
+				<< " client size " << clientSize
+				<< " currentX " << currentX
+				<< " currentJD " << currentJD << " = " << DateFormatter::get()->formatUTDate( currentJD )
 				<< " scrollx " << scrollx
 				<< " mouse date " << DateFormatter::get()->formatUTDate( gdiwidget->x2jd( mousePos.x ))
 				<< " mouse pos2 " << mp2;
-		}
 #endif
+		}
 
-		wrapper->invalidateLayout();
 		gdiwidget->OnDataChanged();
+		if ( currentJD )
+		{
+			gdiwidget->calculateViewport();
+			const double newx = gdiwidget->jd2x( currentJD );
+			newScrollPosition = wxPoint( newx, scrollPos.y );
+		}
+
 		BasicWidget::OnDataChanged();
 		lastZoom = props->getLogZoom();
+	}
+
+	/*****************************************************
+	**
+	**   DasaChartWidget   ---   OnPaint
+	**
+	******************************************************/
+	void OnPaint( wxPaintEvent& )
+	{
+#ifdef DEBUG_DASACHART
+		const int scrollx = GetScrollPos( wxHORIZONTAL );
+		const int scrolly = GetScrollPos( wxVERTICAL );
+		debuglog << "DasaChartWidget::OnPaint() scrollpos " << scrollx << "/" << scrolly
+			<< " new scrool pos " << newScrollPosition.x << "/" << newScrollPosition.y;
+#endif
+		if ( newScrollPosition.x )
+		{
+			wrapper->Scroll( newScrollPosition.x - xoffset_on_set_jd, newScrollPosition.y );
+			newScrollPosition = wxPoint();
+		}
 	}
 
 	/*****************************************************
@@ -195,7 +235,8 @@ public:
 	void gotoJD( const double &jd )
 	{
 #ifdef DEBUG_DASACHART
-		//debuglog << "gotoJD ->Scroll " << gdiwidget->jd2x( jd ) << " -- " <<  gdiwidget->jd2x( jd ) - xoffset_on_set_jd;
+		debuglog << "DasaChartWidget::gotoJD ->Scroll JD " << DateFormatter::get()->formatUTDate( jd )
+			<< " converted to x " << gdiwidget->jd2x( jd ) << " x with offset " <<  gdiwidget->jd2x( jd ) - xoffset_on_set_jd;
 #endif
 		wrapper->Scroll( gdiwidget->jd2x( jd ) - xoffset_on_set_jd, 0 );
 	}

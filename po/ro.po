@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: http://saravali.github.io/about.html\n"
-"POT-Creation-Date: 2026-12-22 16:48+0100\n"
+"POT-Creation-Date: 2026-12-26 13:04+0100\n"
 "PO-Revision-Date: 2010-08-19 00:09+0200\n"
 "Last-Translator: Gabriel Bente <alter_idem@freemail.hu>\n"
 "Language-Team: LANGUAGE <alter.idem@freemail.hu>\n"
@@ -315,7 +315,7 @@ msgid "Value"
 msgstr "Valoare"
 
 #: src/astro/Ashtakoota.cpp:513 src/astro/Ashtakoota.cpp:543
-#: src/astro/Dasa.cpp:287 src/astro/KalachakraDasa.cpp:392
+#: src/astro/Dasa.cpp:287 src/astro/KalachakraDasa.cpp:394
 #: src/astro/Nakshatra.cpp:245 src/astro/Nakshatra.cpp:339
 #: src/base/Viewpoint.cpp:643
 msgid "Nakshatra"
@@ -326,7 +326,7 @@ msgstr "Nakshatra"
 msgid "year"
 msgstr "ani"
 
-#: src/astro/astrobase.cpp:90 src/astro/KalachakraDasa.cpp:410
+#: src/astro/astrobase.cpp:90 src/astro/KalachakraDasa.cpp:412
 #: src/dialogs/AnimationConflet.cpp:94 src/dialogs/DasaConflet.cpp:83
 msgid "years"
 msgstr "ani"
@@ -349,7 +349,7 @@ msgstr "zile"
 msgid "days"
 msgstr "zile"
 
-#: src/astro/Dasa.cpp:293 src/astro/KalachakraDasa.cpp:410
+#: src/astro/Dasa.cpp:293 src/astro/KalachakraDasa.cpp:412
 msgid "Paramayus"
 msgstr ""
 
@@ -358,23 +358,23 @@ msgstr ""
 msgid "Balance at birth"
 msgstr "Obiecte pierdute"
 
-#: src/astro/Dasa.cpp:299 src/astro/KalachakraDasa.cpp:429
+#: src/astro/Dasa.cpp:299 src/astro/KalachakraDasa.cpp:431
 #, fuzzy
 msgid "Lords"
 msgstr "Stăpân"
 
 #: src/astro/Dasa.cpp:304 src/astro/DasaTool.cpp:701 src/astro/DasaTool.cpp:727
-#: src/astro/KalachakraDasa.cpp:434
+#: src/astro/KalachakraDasa.cpp:436
 msgid "Start Date"
 msgstr "Data de începere"
 
 #: src/astro/Dasa.cpp:306 src/astro/DasaTool.cpp:705 src/astro/DasaTool.cpp:728
-#: src/astro/KalachakraDasa.cpp:436
+#: src/astro/KalachakraDasa.cpp:438
 msgid "End Date"
 msgstr "Data sfârşitului"
 
 #: src/astro/Dasa.cpp:307 src/astro/DasaTool.cpp:709 src/astro/DasaTool.cpp:729
-#: src/astro/KalachakraDasa.cpp:437 src/dialogs/UranianControls.cpp:635
+#: src/astro/KalachakraDasa.cpp:439 src/dialogs/UranianControls.cpp:635
 #: src/gui/ToolPanel.cpp:295 src/widgets/DasaTreeWidget.cpp:116
 msgid "Duration"
 msgstr "Duraţie"
@@ -877,38 +877,38 @@ msgstr "Arudha Padas"
 msgid "Years"
 msgstr "Ani"
 
-#: src/astro/KalachakraDasa.cpp:351 src/astro/KalachakraDasa.cpp:423
+#: src/astro/KalachakraDasa.cpp:353 src/astro/KalachakraDasa.cpp:425
 msgid "Jeeva"
 msgstr ""
 
-#: src/astro/KalachakraDasa.cpp:352 src/astro/KalachakraDasa.cpp:419
+#: src/astro/KalachakraDasa.cpp:354 src/astro/KalachakraDasa.cpp:421
 msgid "Deha"
 msgstr ""
 
-#: src/astro/KalachakraDasa.cpp:353 src/astro/KalachakraDasa.cpp:415
+#: src/astro/KalachakraDasa.cpp:355 src/astro/KalachakraDasa.cpp:417
 msgid "Amsa"
 msgstr ""
 
-#: src/astro/KalachakraDasa.cpp:395 src/base/Viewpoint.cpp:644
+#: src/astro/KalachakraDasa.cpp:397 src/base/Viewpoint.cpp:644
 msgid "Pada"
 msgstr "Pada"
 
-#: src/astro/KalachakraDasa.cpp:399
+#: src/astro/KalachakraDasa.cpp:401
 #, fuzzy
 msgid "Pada Balance"
 msgstr "Kala Vela"
 
-#: src/astro/KalachakraDasa.cpp:400
+#: src/astro/KalachakraDasa.cpp:402
 #, fuzzy
 msgid "First MD Balance"
 msgstr "Obiect"
 
-#: src/astro/KalachakraDasa.cpp:403 src/astro/Yoga.cpp:227
+#: src/astro/KalachakraDasa.cpp:405 src/astro/Yoga.cpp:227
 #: src/dialogs/YogaEditorPanel.cpp:111
 msgid "Group"
 msgstr "Grup"
 
-#: src/astro/KalachakraDasa.cpp:406
+#: src/astro/KalachakraDasa.cpp:408
 #, fuzzy
 msgid "Subgroup"
 msgstr "Grup"
@@ -6490,7 +6490,7 @@ msgstr "Atenţie: modificările efectuate în setări pot aduce erori de calcul!
 msgid "Choose a directory"
 msgstr "Alege folder"
 
-#: src/dialogs/ExportDialog.cpp:58 src/widgets/BasicWidget.cpp:1147
+#: src/dialogs/ExportDialog.cpp:58 src/widgets/BasicWidget.cpp:1133
 msgid "Export Picture"
 msgstr "Exportează imaginea"
 
@@ -8288,31 +8288,31 @@ msgstr "Diagramă Rasi"
 msgid "Pinda Diagram"
 msgstr "Diagramă Pinda"
 
-#: src/widgets/BasicWidget.cpp:1023
+#: src/widgets/BasicWidget.cpp:1009
 #, fuzzy
 msgid "Export as Pdf"
 msgstr "Bază de date cu locaţii"
 
-#: src/widgets/BasicWidget.cpp:1106
+#: src/widgets/BasicWidget.cpp:1092
 #, fuzzy
 msgid "Image exported to clipboard"
 msgstr "Textul exportat la %s"
 
-#: src/widgets/BasicWidget.cpp:1166
+#: src/widgets/BasicWidget.cpp:1152
 msgid "Cannot export image, wrong image extension"
 msgstr ""
 
-#: src/widgets/BasicWidget.cpp:1178
+#: src/widgets/BasicWidget.cpp:1164
 #, fuzzy
 msgid "Image exported to"
 msgstr "Textul exportat la %s"
 
-#: src/widgets/DasaChartWidget.cpp:174
+#: src/widgets/DasaChartWidget.cpp:214
 #, fuzzy
 msgid "Please enter a year"
 msgstr "Introduce un an între %d şi %d"
 
-#: src/widgets/DasaChartWidget.cpp:217
+#: src/widgets/DasaChartWidget.cpp:258
 msgid "Choose Dasas"
 msgstr "Alege Dasa-urile"
 

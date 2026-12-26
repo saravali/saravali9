@@ -169,7 +169,8 @@ private:
 
 	std::map<DasaId, DasaExpert_ptr> experts;
 
-	double jdtotalduration = 36500.0;
+	// 
+	double totalDurationDays = 36500.0;
 
 	inline static constexpr int hborder = 10;
 

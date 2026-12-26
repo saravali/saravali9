@@ -100,6 +100,23 @@ DasaChart::~DasaChart()
 
 /*****************************************************
 **
+**   DasaChart   ---   OnDataChanged
+**
+******************************************************/
+void DasaChart::OnDataChanged()
+{
+#ifdef DEBUG_DASACHART
+	static int count = 0;
+	debuglog << "DasaChart::OnDataChanged START " << ++count << " log zoom " << props->getLogZoom();
+#endif
+
+	currentItem  = nullptr;
+	calculateRawLevels();
+	calculateViewport();
+}
+
+/*****************************************************
+**
 **   DasaChart   ---   calculateViewport
 **
 ******************************************************/
@@ -107,33 +124,33 @@ MComplex DasaChart::calculateViewport()
 {
 	// x position of birth and the last date that will be displayed (100 years)
 	endjdx = xviewport - hborder;
-	const double duration = endjd - props->getRadixHoroscope()->getJD();
 
 #ifdef DEBUG_DASACHART
 	static int count = 0;
 	debuglog << "DasaChart::calculateViewport START " << ++count << " zoom " << props->getZoom() << " log zoom " << props->getLogZoom()
-		<< " total duration " << duration << " jdtotalduration " << jdtotalduration << " xviewport " << xviewport;
+		<< " totalDurationDays " << totalDurationDays << " = " << ( totalDurationDays / 365.25 )
+		<< " years, xviewport " << xviewport;
 #endif
 
 	viewportZoom = props->getLogZoom();
 	const double zoom = props->getZoom();
 #ifdef DEBUG_DASACHART
-	debuglog << " percentual zoom " << zoom << " props log zoom " << props->getLogZoom();
+	debuglog << "DasaChart::calculateViewport percentual zoom " << zoom << " props log zoom " << props->getLogZoom();
 #endif
 
 	//xviewport = 10000 * zoom;
-	xviewport = zoom * duration;
+	xviewport = zoom * totalDurationDays;
 	yviewport = 5 * ybar +  ybar * ( adlevel + 2 ) * dasas.size();
 
 	rect = MRect( 0, 0, xviewport, yviewport );
 	sheetRect = MRect( 0, 0, xviewport, yviewport );
 #ifdef DEBUG_DASACHART
 	debuglog << "DasaChart::calculateViewport FINISHED " << count << " log zoom " << props->getLogZoom()
-		<< " sheetRect " << sheetRect;
+		<< " sheetRect " << sheetRect
+		<< " viewport size " << xviewport << "/" << yviewport << " endjdx " << endjdx;
 #endif
 
 #ifdef DEBUG_DASACHART
-	debuglog << "DasaChart::doLayout viewport size " << xviewport << "/" << yviewport << " endjdx " << endjdx;
 #endif
 	return MComplex( xviewport, yviewport );
 }
@@ -165,30 +182,43 @@ int DasaChart::calculateRawLevels()
 
 		for( auto &d : expert->getFirstLevel( props, item->dasa ))
 		{
+#ifdef DEBUG_DASACHART
+	debuglog << "DasaChart::calculateRawLevels ROOT dasa " << item->dasa->getDasaId()
+		<< " startjd " << DateFormatter::get()->formatUTDate( item->dasa->getStartJD())
+		<< " endjd " << DateFormatter::get()->formatUTDate( item->dasa->getEndJD())
+		<< " duration " << ( item->dasa->getEndJD() - item->dasa->getStartJD() );
+#endif
 			dasaCount++;
 			endjd = std::max( endjd, d->getEndJD());
 			GraphicalDasa_ptr child( new GraphicalDasa( d ));
-			item->children.push_back( child );
 
 			// Antardasas
 			if ( adlevel > 0 )
 			{
 				dasaCount += calculateNextRawLevel( child, expert );
 			}
+
+			item->children.push_back( child );
+
+#ifdef DEBUG_DASACHART
+	debuglog << "DasaChart::calculateRawLevels dasa " << item->dasa->getDasaId() << " children count " << item->children.size()
+		<< " duration " << ( child->dasa->getEndJD() - child->dasa->getStartJD() );
+#endif
 		}
 		rootItems.push_back( item );
 
 	}
 
 	endjd += 10.0;
-	jdtotalduration = endjd - props->getRadixHoroscope()->getJD();
+	totalDurationDays = endjd - props->getRadixHoroscope()->getJD();
 
 #ifdef DEBUG_DASACHART
 	debuglog << "DasaChart::calculateRawLevels FINISHED " << count
 		<< " calculation time " << sw.getElapsedMillisec() << " millisec, totally "
 		<< dasaCount << " raw dasas calculated end date "
 		<< DateFormatter::get()->formatUTDate( endjd )
-		<< " totalduration " << jdtotalduration << " days";
+		<< " totalduration " << totalDurationDays << " days"
+		<< " = " << ( totalDurationDays / 365.25 ) << " years";
 #endif
 
 	return dasaCount;
@@ -235,22 +265,6 @@ int DasaChart::calculateNextRawLevel( GraphicalDasa_ptr item, DasaExpert_ptr exp
 
 /*****************************************************
 **
-**   DasaChart   ---   OnDataChanged
-**
-******************************************************/
-void DasaChart::OnDataChanged()
-{
-#ifdef DEBUG_DASACHART
-	static int count = 0;
-	debuglog << "DasaChart::OnDataChanged START " << ++count << " log zoom " << props->getLogZoom();
-#endif
-
-	currentItem  = nullptr;
-	calculateRawLevels();
-}
-
-/*****************************************************
-**
 **   DasaChart   ---   doPaint
 **
 ******************************************************/
@@ -289,12 +303,23 @@ void DasaChart::doPaint( Painter *painter, const MRect &refreshRect )
 		}
 		else
 		{
+			//auto child1 = item->children.front();
+			//if ( child1->rect.isNil())
+			if ( item->rect.isNil())
+			{
+				const int count = calcItemRectangles( item );
+#ifdef DEBUG_DASACHART
+				debuglog << "DasaChart::doPaint " << count << " rectangles calculated for Dasa " << s;
+#endif
+			}
+			#if 0
 			auto child1 = item->children.begin();
 			if ( (*child1)->rect.isNil())
 			{
 				const int count = calcItemRectangles( item );
 				debuglog << "DasaChart::doPaint " << count << " rectangles calculated for Dasa " << s;
 			}
+			#endif
 		}
 
 		// repeat set font because it will be set during Dasa paint
@@ -305,6 +330,9 @@ void DasaChart::doPaint( Painter *painter, const MRect &refreshRect )
 		y = calcYTopForDasa( item );
 		x = 100;
 		const double xMax = jd2x( item->dasa->getEndJD());
+#ifdef DEBUG_DASACHART
+			debuglog << "DasaChart::doPaint xMax " << xMax << " end date " << DateFormatter::get()->formatUTDate( item->dasa->getEndJD());
+#endif
 
 		//while( x + (int)p.real() < xviewport )
 		while( x + (int)p.real() < xMax )
@@ -741,7 +769,7 @@ WidgetResponse DasaChart::onResponsiveChartEvent( const MComplex &p, const int& 
 double DasaChart::x2jd( const double &x )
 {
 	assert( endjd != birthx );
-	return props->getRadixHoroscope()->getJD() + jdtotalduration * ( x - birthx ) / ( endjdx - birthx );
+	return props->getRadixHoroscope()->getJD() + totalDurationDays * ( x - birthx ) / ( endjdx - birthx );
 }
 
 /*****************************************************
@@ -751,16 +779,16 @@ double DasaChart::x2jd( const double &x )
 ******************************************************/
 double DasaChart::jd2x( const double &jd )
 {
-	assert( jdtotalduration > 0 );
+	assert( totalDurationDays > 0 );
 	assert( endjd != birthx );
 
-	const double portion = std::max( 0.0, jd - props->getRadixHoroscope()->getJD()) / jdtotalduration;
+	const double portion = std::max( 0.0, jd - props->getRadixHoroscope()->getJD()) / totalDurationDays;
 	const double x = birthx + portion * ( endjdx - birthx );
 
 #ifdef DEBUG_DASACHART
 	const double duration = jd - props->getRadixHoroscope()->getJD();
 	debuglog << std::format( "DasaChart::jd2x jd {:.12f}", jd )
-		<< " jdtotalduration " << jdtotalduration
+		<< " totalDurationDays " << totalDurationDays
 		<< " birthjd " << props->getRadixHoroscope()->getJD()
 		<< " duration " << duration
 		<< " endjd " << endjd

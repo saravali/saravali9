@@ -44,7 +44,7 @@
 
 extern Gdiconfig *gdiconfig;
 
-#define DEBUG_GDIWIDGETWRAPPER
+//#define DEBUG_GDIWIDGETWRAPPER
 
 /*****************************************************
 **
@@ -96,7 +96,6 @@ void GdiWidgetWrapper::init()
 	Connect( wxEVT_SIZE, wxSizeEventHandler( GdiWidgetWrapper::OnSize ));
 	Connect( wxEVT_PAINT, wxPaintEventHandler( BasicWidget::OnPaint ));
 	Connect( wxEVT_CLOSE_WINDOW, wxCloseEventHandler( GdiWidgetWrapper::OnClose ));
-	Connect( wxEVT_ERASE_BACKGROUND, wxEraseEventHandler( BasicWidget::OnEraseBackground ));
 }
 
 /*****************************************************
@@ -204,14 +203,17 @@ WidgetResponse GdiWidgetWrapper::handleResponsiveChartEvent( const MComplex &p, 
 **   GdiWidgetWrapper   ---   OnSize
 **
 ******************************************************/
+#ifdef DEBUG_GDIWIDGETWRAPPER
 void GdiWidgetWrapper::OnSize( wxSizeEvent &event )
 {
 	const wxSize oldsize = GetSize();
 	const wxSize vsize = GetVirtualSize();
-#ifdef DEBUG_GDIWIDGETWRAPPER
 	debuglog << "GdiWidgetWrapper::OnSize x " << event.GetSize().x << " y " << event.GetSize().y
 		<< " old size " << oldsize.x << "/" << oldsize.y
 		<< " virtual size " << vsize.x << "/" << vsize.y;
+#else
+void GdiWidgetWrapper::OnSize( wxSizeEvent& )
+{
 #endif
 
 	layoutValid = false;
@@ -221,7 +223,7 @@ void GdiWidgetWrapper::OnSize( wxSizeEvent &event )
 
 /*****************************************************
 **
-**   GdiWidgetWrapper   ---   onPaint
+**   GdiWidgetWrapper   ---   doPaint
 **
 ******************************************************/
 void GdiWidgetWrapper::doPaint( Painter *painter, const MRect &refreshRect )
@@ -241,23 +243,26 @@ void GdiWidgetWrapper::doPaint( Painter *painter, const MRect &refreshRect )
 	{
 		const wxSize size = GetSize();
 		MComplex a = widget->doLayout( painter, MRect( 0, 0, size.x, size.y ));
+
 #ifdef DEBUG_GDIWIDGETWRAPPER
-		debuglog << "GdiWidgetWrapper::doPaint size " << size << " layout from widget " << a;
+		debuglog << "GdiWidgetWrapper::doPaint size " << size << " layout from widget " << a
+			<< " newScrollPosition " << newScrollPosition.x << "/" << newScrollPosition.y;
 #endif
 
-		//SetVirtualSize( a.real(), a.imag());
 		SetVirtualSize( std::max( (int)a.real(), size.x ), std::max( (int)a.imag(), size.y ));
 		layoutValid = true;
 	}
 
-	if( doPaintBackground )
+	if ( doPaintBackground )
 	{
 		const uint skinId = props->getSkin( chartConfigId );
 		const WidgetSkin &skin = WidgetSkinLoader::get()->getConfig( skinId );
 
+#ifdef DEBUG_GDIWIDGETWRAPPER
 		debuglog << "GdiWidgetWrapper::onPaint chartConfigId " << chartConfigId << " skin " <<  props->getSkin( chartConfigId )
 			<< " brush ok " << skin.brush.isOk() << " brush transparent " << ( skin.brush.style != wxBRUSHSTYLE_TRANSPARENT )
 			<< " repaint background rect on " << refreshRect;
+#endif
 
 		painter->setTransparentPen();
 

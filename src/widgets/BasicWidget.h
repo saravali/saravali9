@@ -101,8 +101,6 @@ public:
 
 	void setWheelActions( const std::map<int, WidgetAction> &m ) { mouseWheelActions = m; }
 
-	void OnEraseBackground( wxEraseEvent& );
-
 	void OnPaint( wxPaintEvent& );
 
 	MComplex getMousePosition() const { return mousePosition; }
@@ -168,8 +166,14 @@ protected:
 
 	virtual void OnCommand( wxCommandEvent& );
 
-	bool dragMode, exportMode;
+	bool dragMode = false;
 
+	bool exportMode = false;
+
+	// scroll pos that can be used together with SetVirtualSize in paint method (DasaChart)
+	wxPoint newScrollPosition = wxPoint( 0, 0 );
+
+protected:
 	std::map<int, WidgetAction> mouseWheelActions;
 
 	wxToolBar *toolbar = nullptr;

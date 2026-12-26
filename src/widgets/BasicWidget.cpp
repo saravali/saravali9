@@ -115,8 +115,6 @@ BasicWidget::BasicWidget( wxWindow *parent, ContextProps_ptr props, const Widget
 	Connect( wxEVT_COMMAND_CHOICE_SELECTED, wxCommandEventHandler( BasicWidget::OnToolbarCommand ));
 	Connect( wxEVT_SPINCTRL, wxCommandEventHandler( BasicWidget::OnToolbarCommand ));
 
-	//Connect( wxEVT_ERASE_BACKGROUND, wxEraseEventHandler( BasicWidget::OnEraseBackground ));
-
 	Connect( COMMAND_DIALOGCTRL_CHANGED, wxCommandEventHandler( BasicWidget::OnToolbarCommand ));
 
 	Connect( wxEVT_KEY_DOWN, wxKeyEventHandler( BasicWidget::OnKeyDown ));
@@ -733,18 +731,6 @@ void BasicWidget::propagateAction( const int &offset )
 		wxCommandEvent event( MOUSE_WHEEL_UP, GetId() );
 		wxPostEvent( GetParent(), event );
 	}
-}
-
-/*****************************************************
-**
-**   BasicWidget   ---   OnEraseBackground
-**
-******************************************************/
-void BasicWidget::OnEraseBackground( wxEraseEvent& )
-{
-#ifdef DEBUG_BASICWIDGET
-	debuglog << "BasicWidget::OnEraseBackground";
-#endif
 }
 
 /*****************************************************
