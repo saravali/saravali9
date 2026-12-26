@@ -79,13 +79,12 @@ std::list<Dasa_ptr> GenericNakshatraDasaExpert::getFirstLevel( ContextProps_ptr 
 	root->paramayus = getParamayus();
 
 	root->start_jd = h->getJD() - p.first * getDasaDuration( pindex ) * getYearLength();
-	root->end_jd = root->start_jd + getParamayus() * getYearLength();
 
 	int lord = pindex;
 
 	std::list<std::shared_ptr<Dasa>> r;
 	double start_jd = root->getStartJD();
-	const double dasa_len = root->getEndJD() - start_jd;
+	const double dasa_len = getParamayus() * getYearLength();
 	assert( dasa_len > 0.0 );
 
 	double end_jd = 0.0;
@@ -120,6 +119,7 @@ std::list<Dasa_ptr> GenericNakshatraDasaExpert::getFirstLevel( ContextProps_ptr 
 			if (  start_jd > getMaxEndJD( h )) break;
 		}
 	}
+	root->end_jd = end_jd;
 
 	assert( 	r.size() > 0 );
 	root->balance = r.front()->getEndJD() - h->getJD();

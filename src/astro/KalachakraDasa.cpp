@@ -130,6 +130,7 @@ public:
 			assert( column++ < 8 );
 		}
 		double start_jd = h->getJD() - elapsed  * getYearLength();
+		kroot->start_jd = start_jd;
 		kroot->firstMdBalance = K_RASIYEARS[(int)K_KALA[(int)subgroup][pada][column]] - elapsed;
 		double end_jd = 0.0;
 
@@ -206,6 +207,7 @@ public:
 			}
 			dasa = Dasa_ptr( new KalachakraDasa( root ));
 		}
+		kroot->end_jd = end_jd;
 		if ( count > max_count )
 		{
 			errorlog << "KalachakraDasaExpert::getFirstLevel: loop level " << count << " too high";

@@ -137,7 +137,8 @@ public:
 
 		DasaLord dlord = dasa_lord[pindex];
 		double start_jd = horoscope->getJD() - portion * dasa_dur[pindex] * getYearLength();
-		double end_jd;
+		root->start_jd = start_jd;
+		double end_jd = 0;
 
 		std::list<std::shared_ptr<Dasa>> r;
 		Dasa_ptr mahadasa( new Dasa( root ));
@@ -168,6 +169,7 @@ public:
 			}
 			mahadasa = Dasa_ptr( new Dasa( root ));
 		}
+		root->end_jd = end_jd;
 
 		if ( count > max_count )
 		{
