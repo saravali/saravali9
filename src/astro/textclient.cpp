@@ -845,7 +845,7 @@ protected:
 *   CLASS TextClientApplication
 **
 ******************************************************/
-class TextClientApplication : public wxApp
+class TextClientApplication : public wxAppConsole
 {
 public:
 
